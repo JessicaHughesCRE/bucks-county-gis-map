@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bucks County Zoning and Parcel Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2733; }
+  header { background: #17324d; color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+  header h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+  header p { margin: 0; font-size: 0.85rem; color: #c3d2e0; }
+  #map { flex: 1; min-height: 0; }
+  #status { background: #fff4d6; color: #5a4300; padding: 8px 16px; font-size: 0.9rem; border-bottom: 1px solid #e6d29a; }
+  #status.error { background: #fde4e1; color: #7a1f14; border-color: #f0b4ac; }
+  #status[hidden] { display: none; }
+  footer { background: #f1f4f7; color: #44525f; font-size: 0.78rem; padding: 6px 16px; border-top: 1px solid #d5dce3; }
+  .leaflet-boundary-pane { pointer-events: none; }
+  .info h3 { margin: 6px 0 4px; font-size: 0.95rem; }
+  .info table { border-collapse: collapse; font-size: 0.82rem; }
+  .info th { text-align: left; padding: 2px 10px 2px 0; color: #44525f; font-weight: 600; vertical-align: top; }
+  .info td { padding: 2px 0; }
+  .info { max-height: 280px; overflow-y: auto; min-width: 240px; }
+  .zoomhint { background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bucks County zoning and parcels</h1>
+  <p>Zoom in to see zoning colors. Zoom in further to see parcel lines. Click the map for details.</p>
+</header>
+<div id="status">Loading county map data...</div>
+<div id="map"></div>
+<footer>
+  Parcel, boundary and zoning data: Bucks County Planning Commission (via PASDA). Verify zoning with the township before relying on it.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<script>
+(function () {
+  // The county's public map service. If the county moves it, this is the one line to change.
+  var BASE = 'https://services.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer';
+
+  var ZONING_MIN_ZOOM = 11;
+  var PARCEL_MIN_ZOOM = 16;
+
+  var statusBox = document.getElementById('status');
+  function showStatus(text, isError) {
+    statusBox.textContent = text;
+    statusBox.className = isError ? 'error' : '';
+    statusBox.hidden = false;
+  }
+  function hideStatus() { statusBox.hidden = true; }
+
+  // ---------- Base maps (free) ----------
+  var map = L.map('map', { preferCanvas: true, center: [40.34, -75.13], zoom: 10, minZoom: 9 });
+
+  var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  });
+  var satellite = L.layerGroup([
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Imagery &copy; Esri and contributors'
+    }),
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19
+    })
+  ]);
+  streets.addTo(map);
+
+  // Draw order: zoning and parcels share one pane, boundaries sit on top and let clicks pass through.
+  map.createPane('dataPane').style.zIndex = 410;
+  map.createPane('boundary').style.zIndex = 430;
+
+  // ---------- Styling ----------
+  function zoningColor(abbr) {
+    var text = String(abbr || '?');
+    var hue = 0;
+    for (var i = 0; i < text.length; i++) { hue = (hue * 31 + text.charCodeAt(i)) % 360; }
+    return 'hsl(' + hue + ',65%,50%)';
+  }
+  // Zoning color fades as you zoom closer so parcel lines stay easy to see.
+  function zoningOpacity(zoom) {
+    if (zoom >= 19) return 0.12;
+    if (zoom >= 18) return 0.18;
+    if (zoom >= 17) return 0.25;
+    if (zoom >= 16) return 0.35;
+    return 0.5;
+  }
+  function zoningStyle(feature) {
+    var color = zoningColor(feature.properties && feature.properties.ZoningAbbr);
+    return { stroke: true, color: color, weight: 0.5, fill: true, fillColor: color,
+             fillOpacity: zoningOpacity(map.getZoom()), interactive: false };
+  }
+  function parcelStyle() {
+    return { color: '#000000', weight: 1, fill: false, interactive: false };
+  }
+  function boundaryStyle() {
+    return { color: '#d00000', weight: 2, dashArray: '6 6', fill: false, interactive: false };
+  }
+
+  // ---------- Click popup ----------
+  function esc(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function rowsFor(props) {
+    var html = '<table>';
+    Object.keys(props || {}).forEach(function (key) {
+      var value = props[key];
+      if (/^(OBJECTID|Shape)/i.test(key) || value === null || value === '') { return; }
+      html += '<tr><th>' + esc(key) + '</th><td>' + esc(value) + '</td></tr>';
+    });
+    return html + '</table>';
+  }
+  function section(title, fc) {
+    var feature = fc && fc.features && fc.features[0];
+    return '<h3>' + title + '</h3>' + (feature ? rowsFor(feature.properties) : '<div>Nothing found here.</div>');
+  }
+
+  var layerIds = {};
+  map.on('click', function (e) {
+    if (layerIds.parcel == null && layerIds.zoning == null) { return; }
+    var parts = { parcel: null, zoning: null };
+    var waiting = 0;
+    function finish() {
+      waiting -= 1;
+      if (waiting > 0) { return; }
+      var html = '<div class="info">';
+      if (layerIds.parcel != null && map.getZoom() >= PARCEL_MIN_ZOOM - 2) { html += section('Parcel', parts.parcel); }
+      if (layerIds.zoning != null) { html += section('Zoning', parts.zoning); }
+      L.popup().setLatLng(e.latlng).setContent(html + '</div>').openOn(map);
+    }
+    ['parcel', 'zoning'].forEach(function (name) {
+      if (layerIds[name] == null) { return; }
+      waiting += 1;
+      L.esri.query({ url: BASE + '/' + layerIds[name] })
+        .intersects(e.latlng)
+        .returnGeometry(false)
+        .run(function (error, fc) { parts[name] = error ? null : fc; finish(); });
+    });
+  });
+
+  // ---------- Find the county layers by name, then draw them ----------
+  fetch(BASE + '/layers?f=pjson')
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      var layers = data.layers || [];
+      function find(test) {
+        for (var i = 0; i < layers.length; i++) { if (test(layers[i].name)) { return layers[i]; } }
+        return null;
+      }
+      var zoning = find(function (n) { return /Municipal Zoning/i.test(n); });
+      var boundary = find(function (n) { return /Municipal Boundary/i.test(n); });
+      var parcels = find(function (n) { return /Parcels/i.test(n) && !/Owned|Preserved/i.test(n); });
+
+      var missing = [];
+      if (!zoning) { missing.push('zoning'); }
+      if (!boundary) { missing.push('township boundaries'); }
+      if (!parcels) { missing.push('parcels'); }
+      if (missing.length) { showStatus('Could not find these county layers: ' + missing.join(', ') + '. Tell your helper what this message says.', true); }
+      else { hideStatus(); }
+
+      var overlays = {};
+      if (zoning) {
+        layerIds.zoning = zoning.id;
+        var zoningLayer = L.esri.featureLayer({
+          url: BASE + '/' + zoning.id, pane: 'dataPane', style: zoningStyle,
+          minZoom: ZONING_MIN_ZOOM, simplifyFactor: 0.5, precision: 5
+        }).addTo(map);
+        map.on('zoomend', function () { zoningLayer.setStyle(zoningStyle); });
+        overlays['Zoning colors'] = zoningLayer;
+      }
+      if (parcels) {
+        layerIds.parcel = parcels.id;
+        overlays['Parcels'] = L.esri.featureLayer({
+          url: BASE + '/' + parcels.id, pane: 'dataPane', style: parcelStyle,
+          minZoom: PARCEL_MIN_ZOOM, simplifyFactor: 0.2, precision: 6
+        }).addTo(map);
+      }
+      if (boundary) {
+        overlays['Township boundaries'] = L.esri.featureLayer({
+          url: BASE + '/' + boundary.id, pane: 'boundary', style: boundaryStyle,
+          simplifyFactor: 0.5, precision: 5
+        }).addTo(map);
+      }
+
+      L.control.layers({ 'Street map': streets, 'Satellite with roads': satellite }, overlays, { collapsed: false }).addTo(map);
+    })
+    .catch(function () {
+      showStatus('Could not reach the county map service. Check your internet connection, then reload the page.', true);
+    });
+
+  // Small hint that shows when zoomed out too far to see zoning or parcels.
+  var hint = L.control({ position: 'bottomleft' });
+  hint.onAdd = function () {
+    var div = L.DomUtil.create('div', 'zoomhint');
+    function update() {
+      var z = map.getZoom();
+      if (z < ZONING_MIN_ZOOM) { div.textContent = 'Zoom in to see zoning colors'; div.style.display = 'block'; }
+      else if (z < PARCEL_MIN_ZOOM) { div.textContent = 'Zoom in more to see parcel lines'; div.style.display = 'block'; }
+      else { div.style.display = 'none'; }
+    }
+    map.on('zoomend', update);
+    update();
+    return div;
+  };
+  hint.addTo(map);
+})();
+</script>
+</body>
+</html>
