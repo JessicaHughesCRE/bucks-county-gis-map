@@ -57,6 +57,21 @@
   .tab.active { background: #17324d; border-color: #17324d; color: #fff; }
   .tabpane p { margin: 4px 0; font-size: 0.85rem; }
   .leaflet-container a.linkbtn { display: inline-block; margin-top: 8px; padding: 6px 10px; background: #17324d; color: #fff; border-radius: 4px; text-decoration: none; font-size: 0.85rem; }
+  .uses { margin-top: 8px; font-size: 0.82rem; }
+  .uses .usehead { margin: 0 0 4px; font-weight: 600; }
+  .uses .usefilter { width: 100%; box-sizing: border-box; margin: 2px 0 6px; padding: 4px 6px; border: 1px solid #b8c4d0; border-radius: 4px; font: inherit; font-size: 0.82rem; }
+  .uses details { margin: 4px 0; border-left: 4px solid #b8c4d0; padding-left: 6px; }
+  .uses details.st-Y { border-left-color: #2e8b57; }
+  .uses details.st-SE { border-left-color: #d08a00; }
+  .uses details.st-C { border-left-color: #1d6fd8; }
+  .uses details.st-D { border-left-color: #8a5cc2; }
+  .uses details.st-N { border-left-color: #b03a2e; }
+  .uses summary { cursor: pointer; font-weight: 600; }
+  .uses ul { margin: 2px 0 4px; padding-left: 16px; }
+  .uses li { margin: 1px 0; }
+  .uses .code { color: #6a7785; font-size: 0.75rem; }
+  .uses .note { display: block; color: #6a4a00; font-size: 0.75rem; }
+  .uses .src { color: #6a7785; font-size: 0.72rem; margin-top: 4px; }
   .zoomhint { background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
 </style>
 </head>
@@ -151,7 +166,7 @@
 
   // ---------- Click popup ----------
   function esc(value) {
-    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function rowsFor(props) {
     var html = '<table>';
@@ -196,13 +211,16 @@
   }
 
   // ---------- Links to each township's zoning code ----------
-  // zoning-links.json lists, per township, a link to its code and (optionally) a link per zoning district.
+  // zoning-links.json lists, per township, its Table of Use Regulations: the district columns, each use's
+  // status per district, footnotes, and the ordinance PDF with each district's page. An older entry may
+  // instead give just a 'code' link and a link per district; both forms work.
   var zoningLinks = {};
   function normName(text) {
     return String(text || '').toLowerCase().replace(/\btownship\b/g, 'twp').replace(/\bborough\b/g, 'boro').replace(/[^a-z0-9]/g, '');
   }
+  // 'R-3', 'R3' and 'r 3' all match.
   function normDistrict(text) {
-    return String(text || '').trim().toUpperCase();
+    return String(text || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   }
   fetch('zoning-links.json')
     .then(function (response) { return response.ok ? response.json() : {}; })
@@ -211,8 +229,17 @@
         var entry = data[name];
         if (name.charAt(0) === '_' || !entry || typeof entry !== 'object') { return; }
         var districts = {};
-        Object.keys(entry.districts || {}).forEach(function (abbr) { districts[normDistrict(abbr)] = entry.districts[abbr]; });
-        zoningLinks[normName(name)] = { code: entry.code || '', districts: districts };
+        Object.keys(entry.districts || {}).forEach(function (abbr) {
+          var info = entry.districts[abbr];
+          districts[normDistrict(abbr)] = typeof info === 'string' ? { url: info } : Object.assign({ abbr: abbr }, info);
+        });
+        var columns = {};
+        (entry.columns || []).forEach(function (abbr, index) { columns[normDistrict(abbr)] = index; });
+        zoningLinks[normName(name)] = {
+          code: entry.code || '', pdf: entry.pdf || '', pdfPageOffset: Number(entry.pdfPageOffset) || 0,
+          source: entry.source || '', verified: entry.verified || '',
+          districts: districts, columns: columns, uses: entry.uses || [], groups: entry.groups || {}, notes: entry.notes || {}
+        };
       });
     })
     .catch(function () { /* the button then falls back to the county's website link */ });
@@ -227,14 +254,106 @@
     if (/\.pdf(#|\?|$)/i.test(text)) { return /#page=\d+/i.test(text); }
     return false;
   }
+  // The ordinance PDF may be a full web address or a file in this site, like 'bedminster-zoning-ordinance.pdf'.
+  function resolveLink(text) {
+    text = String(text || '').trim();
+    if (!text || /^(javascript|data):/i.test(text)) { return ''; }
+    try { return new URL(text, window.location.href).href; } catch (err) { return ''; }
+  }
   function zoningLinkFor(props) {
     var entry = zoningLinks[normName(props.Municipali)];
-    var districtUrl = entry && entry.districts[normDistrict(props.ZoningAbbr)];
-    if (isWebLink(districtUrl)) { return { url: districtUrl, label: 'Open this district in the township code' }; }
+    var district = entry && entry.districts[normDistrict(props.ZoningAbbr)];
+    if (district && isWebLink(district.url)) { return { url: district.url, label: 'Open this district in the township code' }; }
+    var pdf = entry && resolveLink(entry.pdf);
+    if (pdf && district && district.page) {
+      var pdfPage = Number(district.page) + entry.pdfPageOffset;
+      return { url: pdf.replace(/#.*$/, '') + '#page=' + pdfPage,
+        label: 'Open Section ' + (district.section || district.abbr) + ' in the ordinance (p. ' + district.page + ')' };
+    }
     if (isWebLink(props.Website) && looksDirect(props.Website)) { return { url: props.Website, label: 'Open this district in the township code' }; }
+    if (pdf) { return { url: pdf, label: 'Open the township zoning ordinance' }; }
     if (entry && isWebLink(entry.code)) { return { url: entry.code, label: 'Open the township zoning ordinance' }; }
     if (isWebLink(props.Website)) { return { url: props.Website, label: 'Open township zoning website' }; }
     return null;
+  }
+
+  // ---------- Permitted and not-permitted uses ----------
+  var STATUS_GROUPS = [
+    { key: 'Y', title: 'Permitted by right', open: true },
+    { key: 'SE', title: 'By special exception (Zoning Hearing Board approval)', open: true },
+    { key: 'C', title: 'By conditional use (governing body approval)', open: true },
+    { key: 'D', title: 'Depends on conditions (see note)', open: true },
+    { key: 'N', title: 'Not permitted', open: false }
+  ];
+  function statusGroup(status) {
+    var text = String(status || '').toUpperCase().replace(/\s/g, '');
+    if (text === 'N' || text === '') { return 'N'; }
+    if (text.indexOf('/') >= 0) { return 'D'; }
+    var base = text.replace(/\*/g, '');
+    if (base === 'Y' || base === 'P') { return 'Y'; }
+    if (base === 'SE') { return 'SE'; }
+    if (base === 'C' || base === 'CU') { return 'C'; }
+    return 'D';
+  }
+  function useNote(entry, code, abbr, status) {
+    var notes = [];
+    if (entry.notes[code + '@' + abbr]) { notes.push(entry.notes[code + '@' + abbr]); }
+    if (entry.notes[code] && (/\*/.test(status) || statusGroup(status) === 'D')) { notes.push(entry.notes[code]); }
+    return notes.join(' ');
+  }
+  function usesHtml(props) {
+    var entry = zoningLinks[normName(props.Municipali)];
+    if (!entry || !entry.uses.length) {
+      return '<p>A list of permitted uses has not been entered for this municipality yet.</p>';
+    }
+    var key = normDistrict(props.ZoningAbbr);
+    var column = entry.columns[key];
+    if (column === undefined) {
+      return '<p>The use table for ' + esc(props.Municipali || 'this municipality') + ' does not include district ' + esc(props.ZoningAbbr || '(unknown)') + '.</p>';
+    }
+    var district = entry.districts[key] || {};
+    var abbr = district.abbr || props.ZoningAbbr;
+    var buckets = { Y: [], SE: [], C: [], D: [], N: [] };
+    entry.uses.forEach(function (use) {
+      var status = (use[3] || [])[column];
+      var note = useNote(entry, use[0], abbr, status);
+      buckets[statusGroup(status)].push(
+        '<li data-text="' + esc((use[0] + ' ' + use[1] + ' ' + (entry.groups[use[2]] || '')).toLowerCase()) + '">' + esc(use[1]) +
+        ' <span class="code">' + esc(use[0]) + '</span>' + (note ? '<span class="note">' + esc(note) + '</span>' : '') + '</li>');
+    });
+    var html = '<div class="uses"><p class="usehead">Uses in ' + esc(abbr) + (district.name ? ' – ' + esc(district.name) : '') + '</p>' +
+      '<input class="usefilter" type="search" placeholder="Filter uses (e.g. dwelling, retail)">';
+    STATUS_GROUPS.forEach(function (group) {
+      var items = buckets[group.key];
+      if (!items.length) { return; }
+      html += '<details class="st-' + group.key + '"' + (group.open ? ' open' : '') + '><summary>' + esc(group.title) +
+        ' (<span class="count">' + items.length + '</span>)</summary><ul>' + items.join('') + '</ul></details>';
+    });
+    if (entry.source) {
+      html += '<p class="src">Source: ' + esc(entry.source) + (entry.verified ? '. Entered ' + esc(entry.verified) : '') +
+        '. Always confirm with the township before relying on it.</p>';
+    }
+    return html + '</div>';
+  }
+  function wireUseFilter(pane) {
+    var input = pane.querySelector('.usefilter');
+    if (!input) { return; }
+    L.DomEvent.disableClickPropagation(input);
+    input.addEventListener('input', function () {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      Array.prototype.forEach.call(pane.querySelectorAll('.uses details'), function (box) {
+        var shown = 0;
+        Array.prototype.forEach.call(box.querySelectorAll('li'), function (item) {
+          var text = item.getAttribute('data-text');
+          var match = words.every(function (word) { return text.indexOf(word) >= 0; });
+          item.hidden = !match;
+          if (match) { shown += 1; }
+        });
+        box.querySelector('.count').textContent = shown;
+        box.hidden = shown === 0;
+        if (words.length && shown) { box.open = true; }
+      });
+    });
   }
 
   function buildPopup(parcelFc, zoningFc) {
@@ -258,12 +377,13 @@
     var zoningHtml = zone
       ? (tableFrom(ZONING_FIELDS, zone.properties) || '<p>No zoning details found here.</p>')
       : '<p>No zoning found at this spot.</p>';
-    zoningHtml += '<p>Permitted and not-permitted uses will appear here in the next phase.</p>';
     var link = zone ? zoningLinkFor(zone.properties) : null;
     if (link) {
       zoningHtml += '<a class="linkbtn" target="_blank" rel="noopener" href="' + esc(link.url) + '">' + esc(link.label) + '</a>';
     }
+    if (zone) { zoningHtml += usesHtml(zone.properties); }
     zoningPane.innerHTML = zoningHtml;
+    wireUseFilter(zoningPane);
 
     function showTab(name) {
       var isOwner = name === 'owner';

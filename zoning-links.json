@@ -1,9 +1,9 @@
 {
- "_help": "One entry per township or borough, named as the county names it. 'columns' lists the districts in the order of each use's statuses. Status codes: Y permitted by right, SE special exception, C or CU conditional use, N not permitted, Y/C* depends. 'notes' explain footnotes; a key like B9@C-1 applies to one use in one district. 'pdf' is an optional web address of the ordinance PDF so the page link can open to the district.",
+ "_help": "One entry per township or borough, named as the county names it. 'columns' lists the districts in the order of each use's statuses. Status codes: Y permitted by right, SE special exception, C or CU conditional use, N not permitted, Y/C* depends. 'notes' explain footnotes; a key like B9@C-1 applies to one use in one district. 'pdf' is an optional web address of the ordinance PDF, or the name of a PDF file in this repository, and 'pdfPageOffset' is added to each district's printed page number to get the PDF page, so the page link can open to the district.",
  "Bedminster Township": {
   "source": "Zoning Ordinance, January 1, 2024 printing (through Ordinance 259), Section 406 Table of Use Regulations",
   "verified": "2026-12-02",
-  "pdf": "",
+  "pdf": "bedminster-zoning-ordinance.pdf",
   "pdfPageOffset": 9,
   "columns": [
    "AP",
