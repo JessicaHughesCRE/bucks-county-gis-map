@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bucks County Zoning and Parcel Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2733; }
+  header { background: #17324d; color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+  header h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+  header p { margin: 0; font-size: 0.85rem; color: #c3d2e0; }
+  #map { flex: 1; min-height: 0; }
+  #status { background: #fff4d6; color: #5a4300; padding: 8px 16px; font-size: 0.9rem; border-bottom: 1px solid #e6d29a; }
+  #status.error { background: #fde4e1; color: #7a1f14; border-color: #f0b4ac; }
+  #status[hidden] { display: none; }
+  footer { background: #f1f4f7; color: #44525f; font-size: 0.78rem; padding: 6px 16px; border-top: 1px solid #d5dce3; }
+  .leaflet-boundary-pane, .leaflet-county-pane, .leaflet-results-pane { pointer-events: none; }
+  .searchbox { background: #fff; padding: 10px; border-radius: 6px; box-shadow: 0 1px 6px rgba(0,0,0,0.35); width: 320px; max-width: calc(100vw - 30px); box-sizing: border-box; font-size: 0.85rem; color: #1c2733; }
+  .searchbox [hidden] { display: none; }
+  .searchbox input[type=text], .searchbox select { width: 100%; box-sizing: border-box; padding: 7px 8px; margin-bottom: 6px; border: 1px solid #b8c4d0; border-radius: 4px; font: inherit; background: #fff; color: #1c2733; }
+  .searchbox .row { display: flex; gap: 6px; margin-bottom: 6px; }
+  .searchbox button { flex: 1; padding: 7px 8px; border: 1px solid #17324d; background: #fff; color: #17324d; border-radius: 4px; cursor: pointer; font: inherit; }
+  .searchbox button.primary { background: #17324d; color: #fff; }
+  .searchbox button:disabled { opacity: 0.5; cursor: default; }
+  .searchbox .hintline { font-size: 0.78rem; color: #44525f; }
+  .searchbox .results { max-height: 36vh; overflow-y: auto; margin-top: 6px; border-top: 1px solid #dde3e9; }
+  .searchbox .results:empty { display: none; }
+  .searchbox .result { padding: 6px 4px; border-bottom: 1px solid #eef1f4; cursor: pointer; }
+  .searchbox .result:hover { background: #f1f4f7; }
+  .searchbox .result small { color: #44525f; }
+  .searchbox .countyrow { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; cursor: pointer; }
+  .vtx { width: 14px; height: 14px; box-sizing: border-box; background: #fff; border: 2px solid #1d6fd8; border-radius: 50%; cursor: move; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
+  .mid { width: 10px; height: 10px; box-sizing: border-box; background: rgba(255,255,255,0.85); border: 2px solid #1d6fd8; border-radius: 50%; cursor: copy; opacity: 0.85; }
+  .searchbox .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .searchbox .chips:empty { display: none; }
+  .searchbox .chip { background: #e3edf8; border: 1px solid #b9cde4; border-radius: 12px; padding: 2px 4px 2px 8px; font-size: 0.78rem; }
+  .searchbox .chip button { flex: none; border: none; background: none; padding: 0 4px; font-size: 0.9rem; line-height: 1; cursor: pointer; color: #17324d; }
+  .leaflet-tooltip.twp-label { background: transparent; border: 0; box-shadow: none; padding: 0; white-space: nowrap; color: #0a1929; font-weight: 700; font-size: 12px; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 4px #fff; }
+  .hide-twp .leaflet-tooltip.twp-label { display: none; }
+  .info h3 { margin: 6px 0 4px; font-size: 0.95rem; }
+  .info table { border-collapse: collapse; font-size: 0.82rem; }
+  .info th { text-align: left; padding: 2px 10px 2px 0; color: #44525f; font-weight: 600; vertical-align: top; }
+  .info td { padding: 2px 0; }
+  .info { max-height: 300px; overflow-y: auto; min-width: 260px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .tab { flex: 1; padding: 6px 8px; border: 1px solid #b8c4d0; background: #f1f4f7; color: #1c2733; cursor: pointer; font: inherit; font-size: 0.85rem; border-radius: 4px; }
+  .tab.active { background: #17324d; border-color: #17324d; color: #fff; }
+  .tabpane p { margin: 4px 0; font-size: 0.85rem; }
+  .leaflet-container a.linkbtn { display: inline-block; margin-top: 8px; padding: 6px 10px; background: #17324d; color: #fff; border-radius: 4px; text-decoration: none; font-size: 0.85rem; }
+  .zoomhint { background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bucks County zoning and parcels</h1>
+  <p>Zoom in to see zoning colors. Zoom in further to see parcel lines. Click the map for details.</p>
+</header>
+<div id="status">Loading county map data...</div>
+<div id="map"></div>
+<footer>
+  Parcel and zoning data: Bucks County Planning Commission (via PASDA). Township and county outlines: U.S. Census Bureau. Verify zoning with the township before relying on it.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<script>
+(function () {
+  // The county's public map service. If the county moves it, this is the one line to change.
+  var BASE = 'https://services.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer';
+
+  var ZONING_MIN_ZOOM = 11;
+  var PARCEL_MIN_ZOOM = 16;
+
+  var statusBox = document.getElementById('status');
+  function showStatus(text, isError) {
+    statusBox.textContent = text;
+    statusBox.className = isError ? 'error' : '';
+    statusBox.hidden = false;
+  }
+  function hideStatus() { statusBox.hidden = true; }
+
+  // ---------- Base maps (free) ----------
+  var map = L.map('map', { preferCanvas: true, center: [40.34, -75.13], zoom: 10, minZoom: 9 });
+
+  var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  });
+  var satellite = L.layerGroup([
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Imagery &copy; Esri and contributors'
+    }),
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19
+    })
+  ]);
+  streets.addTo(map);
+  var layerControl = L.control.layers({ 'Street map': streets, 'Satellite with roads': satellite }, {}, { collapsed: false, position: 'bottomright' }).addTo(map);
+
+  // Draw order: zoning and parcels share one pane, boundaries sit on top and let clicks pass through.
+  map.createPane('dataPane').style.zIndex = 410;
+  map.createPane('boundary').style.zIndex = 430;
+  map.createPane('county').style.zIndex = 440;
+  map.createPane('results').style.zIndex = 425;
+
+  // ---------- Styling ----------
+  function zoningColor(abbr) {
+    var text = String(abbr || '?');
+    var hue = 0;
+    for (var i = 0; i < text.length; i++) { hue = (hue * 31 + text.charCodeAt(i)) % 360; }
+    return 'hsl(' + hue + ',65%,50%)';
+  }
+  // Zoning color fades as you zoom closer so parcel lines stay easy to see.
+  function zoningOpacity(zoom) {
+    if (zoom >= 19) return 0.12;
+    if (zoom >= 18) return 0.18;
+    if (zoom >= 17) return 0.25;
+    if (zoom >= 16) return 0.35;
+    return 0.5;
+  }
+  function zoningStyle(feature) {
+    var color = zoningColor(feature.properties && feature.properties.ZoningAbbr);
+    return { stroke: true, color: '#000000', weight: 1.25, fill: true, fillColor: color,
+             fillOpacity: zoningOpacity(map.getZoom()), interactive: false };
+  }
+  function parcelStyle() {
+    return { color: '#000000', weight: 1, fill: false, interactive: false };
+  }
+  function townshipStyle(feature) {
+    var props = (feature && feature.properties) || {};
+    if (selectedKeys[normName(props.NAME || props.BASENAME)]) {
+      return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.18, interactive: false };
+    }
+    return { color: '#d00000', weight: 2, fill: false, interactive: false };
+  }
+  function countyStyle() {
+    return { color: '#000000', weight: 5, fill: false, interactive: false };
+  }
+
+  // ---------- Click popup ----------
+  function esc(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function rowsFor(props) {
+    var html = '<table>';
+    Object.keys(props || {}).forEach(function (key) {
+      var value = props[key];
+      if (/^(OBJECTID|Shape)/i.test(key) || value === null || value === '') { return; }
+      html += '<tr><th>' + esc(key) + '</th><td>' + esc(value) + '</td></tr>';
+    });
+    return html + '</table>';
+  }
+  function section(title, fc) {
+    var feature = fc && fc.features && fc.features[0];
+    return '<h3>' + title + '</h3>' + (feature ? rowsFor(feature.properties) : '<div>Nothing found here.</div>');
+  }
+
+  // Label shown to you, then the county's field name.
+  var OWNER_FIELDS = [
+    ['Owner', 'OWNER1'], ['Second owner', 'OWNER2'], ['In care of', 'CARE_OF'],
+    ['Property address', 'ADDRESS'], ['Municipality', 'MUNICIPALI'], ['Parcel number', 'PARCEL_NUM'],
+    ['Deed area', 'DEED_AREA'], ['Land use', 'LAND_USE_C'], ['County record updated', 'MODIFY_DAT']
+  ];
+  var ZONING_FIELDS = [
+    ['Zoning district', 'ZoningAbbr'], ['District name', 'Zoning'], ['General type', 'GenZoning'],
+    ['Municipality', 'Municipali'], ['Acres in district', 'Acre']
+  ];
+  var MONEY_FIELDS = ['LAND_VALUE', 'BUILDING_V', 'TOTAL_VALU'];
+
+  function formatValue(key, value) {
+    if (value === null || value === undefined || value === '') { return ''; }
+    if (MONEY_FIELDS.indexOf(key) >= 0 && typeof value === 'number') { return '$' + value.toLocaleString('en-US'); }
+    if (key === 'MODIFY_DAT' && typeof value === 'number') { return new Date(value).toLocaleDateString('en-US'); }
+    if (key === 'Acre' && typeof value === 'number') { return value.toFixed(2); }
+    return String(value);
+  }
+  function tableFrom(fields, props) {
+    var html = '';
+    fields.forEach(function (pair) {
+      var text = formatValue(pair[1], props[pair[1]]);
+      if (text) { html += '<tr><th>' + esc(pair[0]) + '</th><td>' + esc(text) + '</td></tr>'; }
+    });
+    return html ? '<table>' + html + '</table>' : '';
+  }
+
+  // ---------- Links to each township's zoning code ----------
+  // zoning-links.json lists, per township, a link to its code and (optionally) a link per zoning district.
+  var zoningLinks = {};
+  function normName(text) {
+    return String(text || '').toLowerCase().replace(/\btownship\b/g, 'twp').replace(/\bborough\b/g, 'boro').replace(/[^a-z0-9]/g, '');
+  }
+  function normDistrict(text) {
+    return String(text || '').trim().toUpperCase();
+  }
+  fetch('zoning-links.json')
+    .then(function (response) { return response.ok ? response.json() : {}; })
+    .then(function (data) {
+      Object.keys(data).forEach(function (name) {
+        var entry = data[name];
+        if (name.charAt(0) === '_' || !entry || typeof entry !== 'object') { return; }
+        var districts = {};
+        Object.keys(entry.districts || {}).forEach(function (abbr) { districts[normDistrict(abbr)] = entry.districts[abbr]; });
+        zoningLinks[normName(name)] = { code: entry.code || '', districts: districts };
+      });
+    })
+    .catch(function () { /* the button then falls back to the county's website link */ });
+
+  function isWebLink(text) { return /^https?:\/\//i.test(String(text || '')); }
+  // Guesses whether a county link goes straight to one section (eCode360 section, Municode section, PDF page).
+  function looksDirect(url) {
+    var text = String(url || '').trim();
+    if (/^https?:\/\/(www\.)?ecode360\.com\/\d+/i.test(text)) { return true; }
+    if (/municode\.com/i.test(text)) { return /nodeId=/i.test(text); }
+    if (/amlegal\.com/i.test(text)) { return /\/0-0-0-\d+/.test(text); }
+    if (/\.pdf(#|\?|$)/i.test(text)) { return /#page=\d+/i.test(text); }
+    return false;
+  }
+  function zoningLinkFor(props) {
+    var entry = zoningLinks[normName(props.Municipali)];
+    var districtUrl = entry && entry.districts[normDistrict(props.ZoningAbbr)];
+    if (isWebLink(districtUrl)) { return { url: districtUrl, label: 'Open this district in the township code' }; }
+    if (isWebLink(props.Website) && looksDirect(props.Website)) { return { url: props.Website, label: 'Open this district in the township code' }; }
+    if (entry && isWebLink(entry.code)) { return { url: entry.code, label: 'Open the township zoning ordinance' }; }
+    if (isWebLink(props.Website)) { return { url: props.Website, label: 'Open township zoning website' }; }
+    return null;
+  }
+
+  function buildPopup(parcelFc, zoningFc) {
+    var parcel = parcelFc && parcelFc.features && parcelFc.features[0];
+    var zone = zoningFc && zoningFc.features && zoningFc.features[0];
+
+    var root = L.DomUtil.create('div', 'info');
+    var tabs = L.DomUtil.create('div', 'tabs', root);
+    var ownerButton = L.DomUtil.create('button', 'tab active', tabs);
+    var zoningButton = L.DomUtil.create('button', 'tab', tabs);
+    ownerButton.type = 'button'; ownerButton.textContent = 'Owner info';
+    zoningButton.type = 'button'; zoningButton.textContent = 'Zoning';
+    var ownerPane = L.DomUtil.create('div', 'tabpane', root);
+    var zoningPane = L.DomUtil.create('div', 'tabpane', root);
+    zoningPane.hidden = true;
+
+    ownerPane.innerHTML = parcel
+      ? (tableFrom(OWNER_FIELDS, parcel.properties) || '<p>No owner details on file for this parcel.</p>')
+      : '<p>Zoom in and click directly on a parcel to see its owner details.</p>';
+
+    var zoningHtml = zone
+      ? (tableFrom(ZONING_FIELDS, zone.properties) || '<p>No zoning details found here.</p>')
+      : '<p>No zoning found at this spot.</p>';
+    zoningHtml += '<p>Permitted and not-permitted uses will appear here in the next phase.</p>';
+    var link = zone ? zoningLinkFor(zone.properties) : null;
+    if (link) {
+      zoningHtml += '<a class="linkbtn" target="_blank" rel="noopener" href="' + esc(link.url) + '">' + esc(link.label) + '</a>';
+    }
+    zoningPane.innerHTML = zoningHtml;
+
+    function showTab(name) {
+      var isOwner = name === 'owner';
+      ownerPane.hidden = !isOwner;
+      zoningPane.hidden = isOwner;
+      ownerButton.className = 'tab' + (isOwner ? ' active' : '');
+      zoningButton.className = 'tab' + (isOwner ? '' : ' active');
+    }
+    ownerButton.addEventListener('click', function () { showTab('owner'); });
+    zoningButton.addEventListener('click', function () { showTab('zoning'); });
+    return root;
+  }
+
+  var layerIds = {};
+  map.on('click', function (e) {
+    if (drawing || selecting) { return; }
+    if (layerIds.parcel == null && layerIds.zoning == null) { return; }
+    var parts = { parcel: null, zoning: null };
+    var waiting = 0;
+    function finish() {
+      waiting -= 1;
+      if (waiting > 0) { return; }
+      L.popup({ minWidth: 280, maxWidth: 360 }).setLatLng(e.latlng).setContent(buildPopup(parts.parcel, parts.zoning)).openOn(map);
+    }
+    ['parcel', 'zoning'].forEach(function (name) {
+      if (layerIds[name] == null) { return; }
+      waiting += 1;
+      L.esri.query({ url: BASE + '/' + layerIds[name] })
+        .intersects(e.latlng)
+        .returnGeometry(false)
+        .run(function (error, fc) { parts[name] = error ? null : fc; finish(); });
+    });
+  });
+
+  // ---------- Find the county layers by name, then draw them ----------
+  fetch(BASE + '/layers?f=pjson')
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      var layers = data.layers || [];
+      function find(test) {
+        for (var i = 0; i < layers.length; i++) { if (test(layers[i].name)) { return layers[i]; } }
+        return null;
+      }
+      var zoning = find(function (n) { return /Municipal Zoning/i.test(n); });
+      var parcels = find(function (n) { return /Parcels/i.test(n) && !/Owned|Preserved/i.test(n); });
+
+      var missing = [];
+      if (!zoning) { missing.push('zoning'); }
+      if (!parcels) { missing.push('parcels'); }
+      if (missing.length) { showStatus('Could not find these county layers: ' + missing.join(', ') + '. Tell your helper what this message says.', true); }
+      else { hideStatus(); }
+
+      var overlays = {};
+      if (zoning) {
+        layerIds.zoning = zoning.id;
+        var zoningLayer = L.esri.featureLayer({
+          url: BASE + '/' + zoning.id, pane: 'dataPane', style: zoningStyle,
+          minZoom: ZONING_MIN_ZOOM, simplifyFactor: 0.5, precision: 5
+        }).addTo(map);
+        map.on('zoomend', function () { zoningLayer.setStyle(zoningStyle); });
+        overlays['Zoning colors'] = zoningLayer;
+        initSearch(zoning.id);
+      }
+      if (parcels) {
+        layerIds.parcel = parcels.id;
+        overlays['Parcels'] = L.esri.featureLayer({
+          url: BASE + '/' + parcels.id, pane: 'dataPane', style: parcelStyle,
+          minZoom: PARCEL_MIN_ZOOM, simplifyFactor: 0.2, precision: 6
+        }).addTo(map);
+      }
+      Object.keys(overlays).forEach(function (name) { layerControl.addOverlay(overlays[name], name); });
+    })
+    .catch(function () {
+      showStatus('Could not reach the county map service. Check your internet connection, then reload the page.', true);
+    });
+
+  // ---------- Search bar and draw tool ----------
+  var drawing = false;
+
+  var STOP_WORDS = ['use', 'uses', 'zone', 'zones', 'zoning', 'district', 'districts', 'in', 'the', 'of', 'and', 'for', 'a', 'an', 'permitted', 'allowed', 'near', 'with', 'land', 'property', 'area', 'zoned'];
+  // Everyday words and the zoning-name words they probably mean (best guesses).
+  var SYNONYM_GROUPS = [
+    [['warehouse', 'distribution', 'logistic', 'storage', 'manufacturing', 'factory', 'flex', 'industry'], ['industrial', 'manufacturing', 'business', 'commerce']],
+    [['retail', 'shop', 'shopping', 'store', 'restaurant', 'hotel', 'gas'], ['commercial', 'business', 'retail', 'shopping']],
+    [['office', 'medical', 'professional'], ['office', 'professional', 'business', 'commercial']],
+    [['house', 'home', 'housing', 'apartment', 'townhouse', 'townhome', 'condo', 'dwelling'], ['residential', 'residence', 'dwelling', 'multifamily', 'apartment']],
+    [['farm', 'farming', 'agriculture', 'agricultural', 'rural', 'barn', 'horse'], ['agricultural', 'farm', 'rural', 'preservation']],
+    [['mixed', 'downtown', 'village', 'town'], ['mixed', 'village', 'town', 'center', 'core']],
+    [['park', 'recreation', 'open', 'conservation', 'preserve', 'wood'], ['conservation', 'open', 'space', 'recreation', 'park', 'resource', 'protection']],
+    [['school', 'church', 'hospital', 'institutional', 'government', 'civic', 'public'], ['institutional', 'public', 'civic', 'government']]
+  ];
+  var SYNONYMS = {};
+  SYNONYM_GROUPS.forEach(function (group) {
+    group[0].forEach(function (word) { SYNONYMS[word] = group[1]; });
+  });
+
+  function stem(word) { return (word.length > 3 && /s$/.test(word) && !/ss$/.test(word)) ? word.slice(0, -1) : word; }
+  function tokenize(text) { return (String(text || '').toLowerCase().match(/[a-z0-9]+/g) || []).map(stem); }
+  function editDistance(a, b) {
+    var row = [], i, j, previous, current;
+    for (j = 0; j <= b.length; j++) { row[j] = j; }
+    for (i = 1; i <= a.length; i++) {
+      previous = row[0]; row[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        current = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        previous = current;
+      }
+    }
+    return row[b.length];
+  }
+  function tokenMatch(word, candidate) {
+    if (word === candidate) { return 1; }
+    if (word.length >= 3 && candidate.indexOf(word) === 0) { return 0.85; }
+    if (word.length >= 4 && candidate.indexOf(word) >= 0) { return 0.6; }
+    if (word.length >= 5 && candidate.length >= 5 && editDistance(word, candidate) <= 1) { return 0.55; }
+    return 0;
+  }
+  function bestMatch(word, tokens) {
+    var best = 0;
+    tokens.forEach(function (token) { best = Math.max(best, tokenMatch(word, token)); });
+    return best;
+  }
+  function synonymsFor(word) {
+    if (SYNONYMS[word]) { return SYNONYMS[word]; }
+    if (word.length >= 5) {
+      var keys = Object.keys(SYNONYMS);
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i].length >= 5 && editDistance(word, keys[i]) <= 1) { return SYNONYMS[keys[i]]; }
+      }
+    }
+    return [];
+  }
+  function scoreDistrict(district, queryWords) {
+    var total = 0, matched = 0;
+    queryWords.forEach(function (word) {
+      var best = bestMatch(word, district.tokens);
+      synonymsFor(word).forEach(function (alt) { best = Math.max(best, 0.6 * bestMatch(alt, district.tokens)); });
+      total += best;
+      if (best > 0) { matched += 1; }
+    });
+    return matched === 0 ? 0 : total / queryWords.length;
+  }
+  function sqlText(value) { return "'" + String(value).replace(/'/g, "''") + "'"; }
+
+  function loadDistricts(zoningId, done) {
+    var rows = [];
+    function page(offset) {
+      var url = BASE + '/' + zoningId + '/query?where=' + encodeURIComponent('1=1') +
+        '&outFields=' + encodeURIComponent('Municipali,ZoningAbbr,Zoning,GenZoning,Acre') +
+        '&returnGeometry=false&resultOffset=' + offset + '&resultRecordCount=1000&f=json';
+      fetch(url).then(function (response) { return response.json(); }).then(function (data) {
+        var features = data.features || [];
+        features.forEach(function (feature) { rows.push(feature.attributes); });
+        if (features.length > 0 && (data.exceededTransferLimit || features.length >= 1000)) { page(offset + features.length); }
+        else { done(rows); }
+      }).catch(function () { done(null); });
+    }
+    page(0);
+  }
+
+  var selecting = false;      // true while the user is clicking townships to select them
+  var selectedKeys = {};      // normalized names of selected townships, used to color their outlines
+  var townshipLayer = null;   // the township outline layer, so selections can restyle it
+
+  function titleCase(text) {
+    return String(text || '').toLowerCase().replace(/\b[a-z]/g, function (letter) { return letter.toUpperCase(); });
+  }
+  // Township names are shown when zoomed out and hidden when zoomed in close.
+  function updateLabelVisibility() {
+    map.getContainer().classList.toggle('hide-twp', map.getZoom() > 14);
+  }
+  map.on('zoomend', updateLabelVisibility);
+  updateLabelVisibility();
+
+  function initSearch(zoningId) {
+    var districts = {};
+    var selected = {};
+    var countyMode = false;
+    var drawPoints = [];      // corners while drawing
+    var drawLine = null;
+    var previewLine = null;
+    var drawDots = [];
+    var areaPoints = [];      // corners of the finished search area
+    var drawnArea = null;
+    var vertexLayer = L.layerGroup().addTo(map);
+    var midLayer = L.layerGroup().addTo(map);
+    var resultsLayer = null;
+    var searchTimer = null;
+    var AREA_COLOR = '#1d6fd8';
+
+    var control = L.control({ position: 'topright' });
+    control.onAdd = function () {
+      var box = L.DomUtil.create('div', 'searchbox');
+      box.innerHTML =
+        '<input type="text" class="q" placeholder="Search zoning, e.g. industrial, warehouse, mixed use" autocomplete="off">' +
+        '<label class="countyrow"><input type="checkbox" class="county"> Entire county</label>' +
+        '<div class="row"><button type="button" class="pick" disabled>Select townships</button><button type="button" class="draw" disabled>Draw area</button></div>' +
+        '<div class="chips"></div>' +
+        '<div class="row"><button type="button" class="go primary" disabled>Search</button><button type="button" class="clear">Clear</button></div>' +
+        '<div class="row drawrow" hidden><button type="button" class="undo">Undo point</button><button type="button" class="finish primary">Finish shape</button><button type="button" class="cancel">Cancel</button></div>' +
+        '<div class="msg hintline">Loading zoning names...</div>' +
+        '<div class="results"></div>';
+      L.DomEvent.disableClickPropagation(box);
+      L.DomEvent.disableScrollPropagation(box);
+      return box;
+    };
+    control.addTo(map);
+    var box = control.getContainer();
+    var input = box.querySelector('.q');
+    var countyBox = box.querySelector('.county');
+    var pickButton = box.querySelector('.pick');
+    var goButton = box.querySelector('.go');
+    var drawButton = box.querySelector('.draw');
+    var clearButton = box.querySelector('.clear');
+    var chipsBox = box.querySelector('.chips');
+    var drawRow = box.querySelector('.drawrow');
+    var undoButton = box.querySelector('.undo');
+    var finishButton = box.querySelector('.finish');
+    var cancelButton = box.querySelector('.cancel');
+    var message = box.querySelector('.msg');
+    var resultsBox = box.querySelector('.results');
+
+    var IDLE_HINT = 'Searches zoning names and types, such as commercial or industrial. Search by permitted use comes in a later phase.';
+    function setMessage(text) { message.textContent = text; }
+    function hasSelection() { return Object.keys(selected).length > 0; }
+    function scheduleSearch() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(runSearch, 400);
+    }
+
+    // ----- zoning names for best-guess matching -----
+    loadDistricts(zoningId, function (rows) {
+      if (!rows) { setMessage('Could not load zoning names for search. Reload the page to try again.'); return; }
+      rows.forEach(function (row) {
+        var muni = row.Municipali, abbr = row.ZoningAbbr;
+        if (!muni || !abbr) { return; }
+        var key = muni + '||' + abbr;
+        if (!districts[key]) {
+          var compact = String(abbr).toLowerCase().replace(/[^a-z0-9]/g, '');
+          districts[key] = { muni: muni, abbr: abbr, name: row.Zoning || '', gen: row.GenZoning || '',
+            tokens: tokenize([row.Zoning, abbr, row.GenZoning, muni].join(' ')).filter(function (token) {
+              return token !== 'township' && token !== 'borough' && token !== 'city';
+            }).concat([compact]) };
+        }
+      });
+      goButton.disabled = false;
+      drawButton.disabled = false;
+      pickButton.disabled = countyMode;
+      setMessage(IDLE_HINT);
+    });
+
+    // ----- choosing one or more townships by clicking the map -----
+    function renderChips() {
+      chipsBox.innerHTML = '';
+      Object.keys(selected).sort().forEach(function (name) {
+        var chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.appendChild(document.createTextNode(String(name).trim() + ' '));
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = '\u00d7';
+        remove.setAttribute('aria-label', 'Remove ' + String(name).trim());
+        remove.addEventListener('click', function () { toggleTown(name); });
+        chip.appendChild(remove);
+        chipsBox.appendChild(chip);
+      });
+    }
+    function applySelectionStyle() {
+      selectedKeys = {};
+      Object.keys(selected).forEach(function (name) { selectedKeys[normName(name)] = true; });
+      if (townshipLayer) { townshipLayer.setStyle(townshipStyle); }
+    }
+    function toggleTown(name) {
+      if (selected[name]) { delete selected[name]; } else { selected[name] = true; }
+      applySelectionStyle();
+      renderChips();
+    }
+    function pickTownAt(latlng) {
+      L.esri.query({ url: BASE + '/' + zoningId }).intersects(latlng).fields(['Municipali']).returnGeometry(false)
+        .run(function (error, collection) {
+          var feature = collection && collection.features && collection.features[0];
+          if (error || !feature || !feature.properties || !feature.properties.Municipali) {
+            setMessage('Nothing found at that spot. Click inside a township to select it.');
+            return;
+          }
+          toggleTown(feature.properties.Municipali);
+          setMessage('Click more townships to add or remove them. Press Done selecting when finished.');
+        });
+    }
+    function startSelecting() {
+      if (drawing) { stopDrawing(); }
+      selecting = true;
+      map.closePopup();
+      map.getContainer().style.cursor = 'pointer';
+      pickButton.textContent = 'Done selecting';
+      pickButton.className = 'pick primary';
+      setMessage('Click townships on the map to select or unselect them. Press Done selecting when finished.');
+    }
+    function stopSelecting() {
+      selecting = false;
+      map.getContainer().style.cursor = '';
+      pickButton.textContent = 'Select townships';
+      pickButton.className = 'pick';
+    }
+
+    // ----- the whole county -----
+    function setCountyMode(on) {
+      countyMode = on;
+      countyBox.checked = on;
+      if (on) {
+        if (selecting) { stopSelecting(); }
+        selected = {};
+        applySelectionStyle();
+        renderChips();
+        setMessage('Searching the entire county. Type a word or press Search to see every matching zoning district.');
+      }
+      pickButton.disabled = on || drawButton.disabled;
+    }
+    countyBox.addEventListener('change', function () { setCountyMode(countyBox.checked); });
+
+    // ----- drawing a search area -----
+    function areaStyle() {
+      return { pane: 'results', color: AREA_COLOR, weight: 2, dashArray: '6 4', fillColor: AREA_COLOR, fillOpacity: 0.08, interactive: false };
+    }
+    function redrawDrawing() {
+      if (drawLine) { map.removeLayer(drawLine); drawLine = null; }
+      drawDots.forEach(function (dot) { map.removeLayer(dot); });
+      drawDots = [];
+      if (drawPoints.length > 0) {
+        drawLine = L.polyline(drawPoints, { pane: 'results', color: AREA_COLOR, weight: 2, dashArray: '6 4', interactive: false }).addTo(map);
+      }
+      drawPoints.forEach(function (point, index) {
+        drawDots.push(L.circleMarker(point, { pane: 'results', radius: index === 0 ? 7 : 4, color: AREA_COLOR, weight: 2,
+          fillColor: index === 0 ? '#ffffff' : AREA_COLOR, fillOpacity: 1, interactive: false }).addTo(map));
+      });
+    }
+    function removePreview() {
+      if (previewLine) { map.removeLayer(previewLine); previewLine = null; }
+    }
+    function stopDrawing() {
+      drawing = false;
+      drawPoints = [];
+      redrawDrawing();
+      removePreview();
+      map.getContainer().style.cursor = '';
+      map.doubleClickZoom.enable();
+      drawRow.hidden = true;
+      drawButton.disabled = false;
+    }
+    function undoPoint() {
+      if (!drawing || !drawPoints.length) { return; }
+      drawPoints.pop();
+      redrawDrawing();
+      removePreview();
+    }
+
+    // dots you can drag to reshape the finished area
+    function rebuildMidpoints() {
+      midLayer.clearLayers();
+      areaPoints.forEach(function (point, index) {
+        var next = areaPoints[(index + 1) % areaPoints.length];
+        var middle = L.latLng((point.lat + next.lat) / 2, (point.lng + next.lng) / 2);
+        var mid = L.marker(middle, { icon: L.divIcon({ className: 'mid', iconSize: [10, 10] }), keyboard: false, title: 'Click to add a corner here' });
+        mid.on('click', function () {
+          areaPoints.splice(index + 1, 0, middle);
+          refreshArea(false);
+        });
+        midLayer.addLayer(mid);
+      });
+    }
+    function rebuildVertices() {
+      vertexLayer.clearLayers();
+      areaPoints.forEach(function (point, index) {
+        var vertex = L.marker(point, { draggable: true, icon: L.divIcon({ className: 'vtx', iconSize: [14, 14] }), keyboard: false,
+          zIndexOffset: 1000, title: 'Drag to move. Double-click to remove.' });
+        vertex.on('drag', function () {
+          areaPoints[index] = vertex.getLatLng();
+          drawnArea.setLatLngs(areaPoints);
+          rebuildMidpoints();
+        });
+        vertex.on('dragend', scheduleSearch);
+        function removeCorner() {
+          if (areaPoints.length <= 3) { setMessage('A search area needs at least 3 corners.'); return; }
+          areaPoints.splice(index, 1);
+          refreshArea(true);
+        }
+        vertex.on('dblclick', removeCorner);
+        vertex.on('contextmenu', removeCorner);
+        vertexLayer.addLayer(vertex);
+      });
+    }
+    function refreshArea(runAgain) {
+      if (drawnArea) { drawnArea.setLatLngs(areaPoints); } else { drawnArea = L.polygon(areaPoints, areaStyle()).addTo(map); }
+      rebuildVertices();
+      rebuildMidpoints();
+      if (runAgain) { scheduleSearch(); }
+    }
+    function clearArea() {
+      if (drawnArea) { map.removeLayer(drawnArea); drawnArea = null; }
+      areaPoints = [];
+      vertexLayer.clearLayers();
+      midLayer.clearLayers();
+    }
+    function startDrawing() {
+      if (selecting) { stopSelecting(); }
+      clearArea();
+      drawing = true;
+      drawPoints = [];
+      map.closePopup();
+      map.getContainer().style.cursor = 'crosshair';
+      map.doubleClickZoom.disable();
+      drawRow.hidden = false;
+      drawButton.disabled = true;
+      setMessage('Zoom in for precision. Click to add corners. Close the shape by clicking the first dot, double-clicking, or pressing Finish shape. Undo point removes the last corner.');
+    }
+    function finishDrawing() {
+      if (drawPoints.length < 3) {
+        stopDrawing();
+        setMessage('A search area needs at least 3 corners. Press Draw area to try again.');
+        return;
+      }
+      areaPoints = drawPoints.slice();
+      stopDrawing();
+      refreshArea(false);
+      setMessage('Search area set. Drag the white dots to adjust it, click a small circle to add a corner, or double-click a dot to remove it.');
+      runSearch();
+    }
+    map.on('click', function (e) {
+      if (selecting) { pickTownAt(e.latlng); return; }
+      if (!drawing) { return; }
+      if (drawPoints.length >= 3 && map.latLngToContainerPoint(drawPoints[0]).distanceTo(e.containerPoint) < 12) {
+        finishDrawing();
+        return;
+      }
+      drawPoints.push(e.latlng);
+      redrawDrawing();
+    });
+    map.on('mousemove', function (e) {
+      if (!drawing || !drawPoints.length) { return; }
+      var path = [drawPoints[drawPoints.length - 1], e.latlng];
+      if (previewLine) { previewLine.setLatLngs(path); }
+      else { previewLine = L.polyline(path, { pane: 'results', color: AREA_COLOR, weight: 1, opacity: 0.7, interactive: false }).addTo(map); }
+    });
+    map.on('dblclick', function () {
+      if (!drawing) { return; }
+      drawPoints.pop();
+      finishDrawing();
+    });
+    document.addEventListener('keydown', function (event) {
+      var typing = document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+      if (event.key === 'Escape') {
+        if (drawing) { stopDrawing(); setMessage(IDLE_HINT); }
+        if (selecting) { stopSelecting(); setMessage(IDLE_HINT); }
+      } else if (drawing && !typing && (event.key === 'Backspace' || event.key === 'Delete' || (event.key === 'z' && (event.ctrlKey || event.metaKey)))) {
+        event.preventDefault();
+        undoPoint();
+      }
+    });
+
+    // ----- running a search -----
+    function clearResults() {
+      if (resultsLayer) { map.removeLayer(resultsLayer); resultsLayer = null; }
+      resultsBox.innerHTML = '';
+    }
+    function highlightStyle() {
+      return { color: '#c2410c', weight: 2, fill: true, fillColor: '#f97316', fillOpacity: 0.35, interactive: false };
+    }
+    function focusEntry(entry) {
+      var bounds = L.featureGroup(entry.layers).getBounds();
+      if (bounds.isValid()) { map.fitBounds(bounds, { maxZoom: 17, padding: [30, 30] }); }
+      entry.layers.forEach(function (layer) { layer.setStyle({ color: '#7c2d12', weight: 4, fillOpacity: 0.55 }); });
+      setTimeout(function () { entry.layers.forEach(function (layer) { layer.setStyle(highlightStyle()); }); }, 1500);
+    }
+
+    function runSearch() {
+      clearResults();
+      var queryWords = tokenize(input.value).filter(function (word) { return STOP_WORDS.indexOf(word) < 0; });
+      if (!queryWords.length && !hasSelection() && !drawnArea && !countyMode) {
+        setMessage('Type a word, select townships, tick Entire county, or draw an area first. ' + IDLE_HINT);
+        return;
+      }
+
+      var matches = Object.keys(districts).map(function (key) { return districts[key]; }).filter(function (item) {
+        return !hasSelection() || selected[item.muni];
+      }).map(function (item) {
+        return { item: item, score: queryWords.length ? scoreDistrict(item, queryWords) : 1 };
+      }).filter(function (entry) { return entry.score >= 0.3; });
+
+      if (!matches.length) { setMessage('No zoning districts matched. Try a simpler word, such as residential or commercial.'); return; }
+
+      var scoreByKey = {};
+      var byTown = {};
+      matches.forEach(function (entry) {
+        scoreByKey[entry.item.muni + '||' + entry.item.abbr] = entry.score;
+        (byTown[entry.item.muni] = byTown[entry.item.muni] || []).push(entry.item.abbr);
+      });
+      var where = Object.keys(byTown).map(function (muni) {
+        return '(Municipali=' + sqlText(muni) + ' AND ZoningAbbr IN (' + byTown[muni].map(sqlText).join(',') + '))';
+      }).join(' OR ');
+
+      setMessage('Searching...');
+      var query = L.esri.query({ url: BASE + '/' + zoningId }).where(where).fields(['Municipali', 'ZoningAbbr', 'Zoning', 'GenZoning', 'Acre']).simplify(map, 0.5);
+      if (drawnArea) { query = query.intersects(drawnArea); }
+      query.run(function (error, collection, response) {
+        if (error || !collection) { setMessage('The search could not finish. Please try again in a moment.'); return; }
+        clearResults();
+        var found = {};
+        var entries = [];
+        resultsLayer = L.geoJSON(collection, {
+          pane: 'results',
+          style: highlightStyle,
+          onEachFeature: function (feature, layer) {
+            var p = feature.properties || {};
+            var key = p.Municipali + '||' + p.ZoningAbbr;
+            var entry = found[key];
+            if (!entry) {
+              entry = found[key] = { muni: String(p.Municipali || '').trim(), abbr: String(p.ZoningAbbr || '').trim(), name: String(p.Zoning || '').trim(),
+                gen: String(p.GenZoning || '').trim(), acres: 0, layers: [], score: scoreByKey[key] || 0 };
+              entries.push(entry);
+            }
+            entry.acres += Number(p.Acre) || 0;
+            entry.layers.push(layer);
+          }
+        }).addTo(map);
+
+        if (!entries.length) {
+          setMessage(drawnArea ? 'No matching zoning found inside your drawn area.' : 'No matching zoning shapes found.');
+          return;
+        }
+        entries.sort(function (a, b) { return (b.score - a.score) || a.muni.localeCompare(b.muni) || a.abbr.localeCompare(b.abbr); });
+        var towns = {};
+        entries.forEach(function (entry) { towns[entry.muni] = true; });
+        var note = entries.length + ' zoning districts in ' + Object.keys(towns).length + ' municipalities' + (drawnArea ? ' inside your area' : '') + '. Click a result to zoom to it.';
+        if (response && response.exceededTransferLimit) { note += ' The county limits how many shapes load at once, so select fewer townships or draw a smaller area to see everything.'; }
+        setMessage(note);
+
+        entries.slice(0, 200).forEach(function (entry) {
+          var row = document.createElement('div');
+          row.className = 'result';
+          row.innerHTML = '<strong>' + esc(entry.abbr) + '</strong> ' + esc(entry.name) + '<br><small>' + esc(entry.muni) +
+            (entry.gen ? ' - ' + esc(entry.gen) : '') + ' - ' + Math.round(entry.acres) + ' acres</small>';
+          row.addEventListener('click', function () { focusEntry(entry); });
+          resultsBox.appendChild(row);
+        });
+
+        var bounds = drawnArea ? drawnArea.getBounds() : resultsLayer.getBounds();
+        if (bounds.isValid()) { map.fitBounds(bounds, { maxZoom: 15, padding: [30, 30] }); }
+      });
+    }
+
+    goButton.addEventListener('click', function () { if (selecting) { stopSelecting(); } runSearch(); });
+    input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { if (selecting) { stopSelecting(); } runSearch(); } });
+    pickButton.addEventListener('click', function () {
+      if (selecting) {
+        stopSelecting();
+        if (hasSelection() || input.value.trim() || drawnArea) { runSearch(); } else { setMessage(IDLE_HINT); }
+      } else {
+        startSelecting();
+      }
+    });
+    drawButton.addEventListener('click', startDrawing);
+    undoButton.addEventListener('click', undoPoint);
+    finishButton.addEventListener('click', finishDrawing);
+    cancelButton.addEventListener('click', function () { stopDrawing(); setMessage(IDLE_HINT); });
+    clearButton.addEventListener('click', function () {
+      if (drawing) { stopDrawing(); }
+      if (selecting) { stopSelecting(); }
+      clearTimeout(searchTimer);
+      clearResults();
+      clearArea();
+      selected = {};
+      applySelectionStyle();
+      renderChips();
+      countyMode = false;
+      countyBox.checked = false;
+      pickButton.disabled = drawButton.disabled;
+      input.value = '';
+      setMessage(IDLE_HINT);
+    });
+  }
+
+  // ---------- Township and county outlines (U.S. Census Bureau) ----------
+  // Bucks County is state code 42, county code 017.
+  var CENSUS_TOWNSHIPS = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer';
+  var CENSUS_COUNTIES = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer';
+
+  function addCensusLayer(serviceUrl, layerName, where, options, label, onLayer) {
+    fetch(serviceUrl + '/layers?f=pjson')
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        var found = null;
+        (data.layers || []).forEach(function (layer) {
+          if (!found && layer.name === layerName) { found = layer; }
+        });
+        if (!found) { throw new Error('layer not found'); }
+        var settings = { url: serviceUrl + '/' + found.id, where: where, simplifyFactor: 0.3, precision: 5 };
+        Object.keys(options).forEach(function (key) { settings[key] = options[key]; });
+        var layer = L.esri.featureLayer(settings).addTo(map);
+        layerControl.addOverlay(layer, label);
+        if (onLayer) { onLayer(layer); }
+      })
+      .catch(function () {
+        showStatus('Could not load the ' + label.toLowerCase() + '. The rest of the map still works.', true);
+      });
+  }
+
+  addCensusLayer(CENSUS_TOWNSHIPS, 'County Subdivisions', "STATE='42' AND COUNTY='017'",
+    {
+      pane: 'boundary',
+      style: townshipStyle,
+      onEachFeature: function (feature, layer) {
+        var props = feature.properties || {};
+        var name = props.NAME || props.BASENAME;
+        if (!name) { return; }
+        layer.bindTooltip(titleCase(name), { permanent: true, direction: 'center', className: 'twp-label', interactive: false });
+      }
+    }, 'Township outlines (red)', function (layer) { townshipLayer = layer; });
+  addCensusLayer(CENSUS_COUNTIES, 'Counties', "STATE='42' AND COUNTY='017'",
+    { pane: 'county', style: countyStyle }, 'County outline (black)');
+
+  // Small hint that shows when zoomed out too far to see zoning or parcels.
+  var hint = L.control({ position: 'bottomleft' });
+  hint.onAdd = function () {
+    var div = L.DomUtil.create('div', 'zoomhint');
+    function update() {
+      var z = map.getZoom();
+      if (z < ZONING_MIN_ZOOM) { div.textContent = 'Zoom in to see zoning colors'; div.style.display = 'block'; }
+      else if (z < PARCEL_MIN_ZOOM) { div.textContent = 'Zoom in more to see parcel lines'; div.style.display = 'block'; }
+      else { div.style.display = 'none'; }
+    }
+    map.on('zoomend', update);
+    update();
+    return div;
+  };
+  hint.addTo(map);
+})();
+</script>
+</body>
+</html>
