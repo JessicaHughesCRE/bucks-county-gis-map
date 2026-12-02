@@ -1,7 +1,0 @@
-{
-  "_help": "One entry per township or borough. 'code' opens that municipality's zoning code. Under 'districts', add a link per zoning district abbreviation (for example R-1) to open that district's section directly.",
-  "Bedminster": {
-    "code": "https://codelibrary.amlegal.com/codes/bedminstertwppa/latest/",
-    "districts": {}
-  }
-}
