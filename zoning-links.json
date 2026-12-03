@@ -1,10 +1,13 @@
 {
- "_help": "One entry per township or borough, named as the county names it. 'columns' lists the districts in the order of each use's statuses. Status codes: Y permitted by right, SE special exception, C or CU conditional use, N not permitted, Y/C* depends. 'notes' explain footnotes; a key like B9@C-1 applies to one use in one district. 'pdf' is an optional web address of the ordinance PDF, or the name of a PDF file in this repository, and 'pdfPageOffset' is added to each district's printed page number to get the PDF page, so the page link can open to the district.",
+ "_help": "One entry per township or borough, named as the county names it. 'columns' lists the districts in the order of each use's statuses. Status codes: Y permitted by right, SE special exception, C or CU conditional use, N not permitted, Y/C* depends. 'notes' explain footnotes; a key like B9@C-1 applies to one use in one district. 'pdf' is an optional web address of the ordinance PDF, or the name of a PDF file in this repository, and 'pdfPageOffset' is added to each district's printed page number to get the PDF page, so the page link can open to the district. 'aliases' maps a district code used on the county map to the ordinance's code when they differ, like {\"IND\": \"I\"}. 'unlisted' is a note shown under the list, for ordinances that list uses district by district.",
  "Bedminster Township": {
   "source": "Zoning Ordinance, January 1, 2024 printing (through Ordinance 259), Section 406 Table of Use Regulations",
   "verified": "2026-12-02",
   "pdf": "bedminster-zoning-ordinance.pdf",
   "pdfPageOffset": 9,
+  "aliases": {
+   "IND": "I"
+  },
   "columns": [
    "AP",
    "R-3",
@@ -2030,6 +2033,368 @@
     "H-5",
     "Temporary structures and vehicles",
     "H",
+    [
+     "SE"
+    ]
+   ]
+  ]
+ },
+ "East Rockhill Township": {
+  "source": "East Rockhill Township Code, Zoning, C-O Commercial-Office District use lists (eCode360)",
+  "verified": "2026-12-03",
+  "unlisted": "This township lists permitted uses district by district instead of in one table. Uses not listed for a district are not permitted there.",
+  "columns": [
+   "C-O"
+  ],
+  "districts": {
+   "C-O": {
+    "name": "Commercial-Office District",
+    "url": "https://ecode360.com/31224497"
+   }
+  },
+  "notes": {},
+  "groups": {},
+  "uses": [
+   [
+    "C2",
+    "School",
+    "C",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "C7",
+    "Municipal Building",
+    "C",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "D3",
+    "Private Club",
+    "D",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "E1",
+    "Medical Office",
+    "E",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "E3",
+    "Office",
+    "E",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "E4",
+    "Office Park",
+    "E",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F1",
+    "Commercial School",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F2",
+    "Day-Care Center",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F3",
+    "Retail Store",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F6",
+    "Service Business",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F7",
+    "Financial Establishment",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F8",
+    "Funeral Home",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F9",
+    "Eating Place",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F10",
+    "Drive-In's and Other",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F12",
+    "Repair Shop",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F15",
+    "Indoor Athletic Club",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F26",
+    "Automobile Sales",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F28",
+    "Automotive Accessories",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F32",
+    "Dwelling in Combination",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "F33",
+    "Nonresidential Conversion",
+    "F",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "I1",
+    "Nonresidential Accessory Building",
+    "I",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "I3",
+    "Temporary Structure",
+    "I",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "I9",
+    "Off-Street Parking",
+    "I",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "I10",
+    "Signs",
+    "I",
+    [
+     "Y"
+    ]
+   ],
+   [
+    "D1",
+    "Recreational Facility",
+    "D",
+    [
+     "C"
+    ]
+   ],
+   [
+    "D2",
+    "Private Recreational Facility",
+    "D",
+    [
+     "C"
+    ]
+   ],
+   [
+    "G1",
+    "Utilities",
+    "G",
+    [
+     "C"
+    ]
+   ],
+   [
+    "G2",
+    "Emergency Services",
+    "G",
+    [
+     "C"
+    ]
+   ],
+   [
+    "G3",
+    "Terminal",
+    "G",
+    [
+     "C"
+    ]
+   ],
+   [
+    "I4",
+    "Temporary Community Event",
+    "I",
+    [
+     "C"
+    ]
+   ],
+   [
+    "A10",
+    "Kennel-Noncommercial",
+    "A",
+    [
+     "C"
+    ]
+   ],
+   [
+    "F4",
+    "Adult Commercial",
+    "F",
+    [
+     "C"
+    ]
+   ],
+   [
+    "F14",
+    "Theater",
+    "F",
+    [
+     "C"
+    ]
+   ],
+   [
+    "F16",
+    "Amusement Halls and Arcades",
+    "F",
+    [
+     "C"
+    ]
+   ],
+   [
+    "F17",
+    "Outdoor Entertainment",
+    "F",
+    [
+     "C"
+    ]
+   ],
+   [
+    "F30",
+    "Shopping Center",
+    "F",
+    [
+     "C"
+    ]
+   ],
+   [
+    "I2",
+    "Outside Storage and Display",
+    "I",
+    [
+     "C"
+    ]
+   ],
+   [
+    "I8",
+    "Towers, Masts, etc.",
+    "I",
+    [
+     "C"
+    ]
+   ],
+   [
+    "F11",
+    "Tavern",
+    "F",
+    [
+     "SE"
+    ]
+   ],
+   [
+    "F13",
+    "Indoor Entertainment",
+    "F",
+    [
+     "SE"
+    ]
+   ],
+   [
+    "F22",
+    "Motel-Hotel",
+    "F",
+    [
+     "SE"
+    ]
+   ],
+   [
+    "F23",
+    "Inn",
+    "F",
+    [
+     "SE"
+    ]
+   ],
+   [
+    "F25",
+    "Service Station or Car-Washing Facility",
+    "F",
     [
      "SE"
     ]

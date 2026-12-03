@@ -235,6 +235,12 @@
         });
         var columns = {};
         (entry.columns || []).forEach(function (abbr, index) { columns[normDistrict(abbr)] = index; });
+        // 'aliases' maps the county map's code to the ordinance's, when they differ (Bedminster: IND is I).
+        Object.keys(entry.aliases || {}).forEach(function (countyAbbr) {
+          var target = normDistrict(entry.aliases[countyAbbr]);
+          if (columns[target] !== undefined) { columns[normDistrict(countyAbbr)] = columns[target]; }
+          if (districts[target]) { districts[normDistrict(countyAbbr)] = districts[target]; }
+        });
         zoningLinks[normName(name)] = {
           code: entry.code || '', pdf: entry.pdf || '', pdfPageOffset: Number(entry.pdfPageOffset) || 0,
           source: entry.source || '', verified: entry.verified || '', unlisted: entry.unlisted || '',
