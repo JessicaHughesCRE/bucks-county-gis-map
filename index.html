@@ -237,7 +237,7 @@
         (entry.columns || []).forEach(function (abbr, index) { columns[normDistrict(abbr)] = index; });
         zoningLinks[normName(name)] = {
           code: entry.code || '', pdf: entry.pdf || '', pdfPageOffset: Number(entry.pdfPageOffset) || 0,
-          source: entry.source || '', verified: entry.verified || '',
+          source: entry.source || '', verified: entry.verified || '', unlisted: entry.unlisted || '',
           districts: districts, columns: columns, uses: entry.uses || [], groups: entry.groups || {}, notes: entry.notes || {}
         };
       });
@@ -329,6 +329,7 @@
       html += '<details class="st-' + group.key + '"' + (group.open ? ' open' : '') + '><summary>' + esc(group.title) +
         ' (<span class="count">' + items.length + '</span>)</summary><ul>' + items.join('') + '</ul></details>';
     });
+    if (entry.unlisted) { html += '<p class="src">' + esc(entry.unlisted) + '</p>'; }
     if (entry.source) {
       html += '<p class="src">Source: ' + esc(entry.source) + (entry.verified ? '. Entered ' + esc(entry.verified) : '') +
         '. Always confirm with the township before relying on it.</p>';
@@ -596,9 +597,9 @@
     control.onAdd = function () {
       var box = L.DomUtil.create('div', 'searchbox');
       box.innerHTML =
-        '<div class="shead"><strong>Search zoning</strong><button type="button" class="min" title="Minimize" aria-label="Minimize the search box">&minus;</button></div>' +
+        '<div class="shead"><strong>Search zoning or address</strong><button type="button" class="min" title="Minimize" aria-label="Minimize the search box">&minus;</button></div>' +
         '<div class="sbody">' +
-        '<input type="text" class="q" placeholder="Search zoning, e.g. industrial, warehouse, mixed use" autocomplete="off">' +
+        '<input type="text" class="q" placeholder="Zoning (e.g. industrial) or an address (e.g. 123 Main St)" autocomplete="off">' +
         '<label class="countyrow"><input type="checkbox" class="county"> Entire county</label>' +
         '<div class="row"><button type="button" class="pick" disabled>Select townships</button><button type="button" class="draw" disabled>Draw lines</button><button type="button" class="pen" disabled>Pencil</button></div>' +
         '<div class="chips"></div>' +
@@ -629,7 +630,7 @@
     var message = box.querySelector('.msg');
     var resultsBox = box.querySelector('.results');
 
-    var IDLE_HINT = 'Searches zoning names and types, such as commercial or industrial. Search by permitted use comes in a later phase.';
+    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, or an address starting with the house number, such as 55 E Court St. Select townships first to narrow an address search.';
     function setMessage(text) { message.textContent = text; }
     function hasSelection() { return Object.keys(selected).length > 0; }
     function activeArea() { return (drawnArea && !areaExcluded) ? drawnArea : null; }
@@ -993,8 +994,144 @@
       if (bounds.isValid()) { map.fitBounds(bounds, { maxZoom: 17, padding: [30, 30] }); }
     }
 
+    // ----- finding a parcel by address -----
+    // A search that starts with a house number ("123 Main St") looks up parcel addresses instead of zoning.
+    var STREET_WORDS = {
+      street: 'ST', avenue: 'AVE', av: 'AVE', road: 'RD', drive: 'DR', lane: 'LN', court: 'CT', circle: 'CIR',
+      boulevard: 'BLVD', place: 'PL', terrace: 'TER', highway: 'HWY', pike: 'PIKE', parkway: 'PKWY', way: 'WAY',
+      north: 'N', south: 'S', east: 'E', west: 'W', square: 'SQ', trail: 'TRL', alley: 'ALY'
+    };
+    function looksLikeAddress(text) { return /^\s*\d+[a-z]?\s+[a-z0-9]/i.test(text); }
+    var DIRECTIONS = { N: 1, S: 1, E: 1, W: 1, NORTH: 1, SOUTH: 1, EAST: 1, WEST: 1 };
+    function addressParts(text) {
+      var words = String(text).toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+      var number = words.shift();
+      // Leave off a ZIP code if someone types "123 Main St, Doylestown PA 18901".
+      words = words.filter(function (word) { return !/^\d{5}$/.test(word); });
+      // The street's own name: the first word after an optional direction ("E" in "55 E Court St").
+      // ("North Rd" keeps North, since what follows is only a street type.)
+      var isType = function (word) { return !!STREET_WORDS[String(word).toLowerCase()] || /^(ST|AVE|RD|DR|LN|CT|CIR|BLVD|PL|TER|HWY|PKWY)$/.test(word); };
+      var start = (DIRECTIONS[words[0]] && words.length > 1 && (words.length > 2 || !isType(words[1]))) ? 1 : 0;
+      return {
+        number: number,
+        main: words[start] || '',
+        // Every typed word, plus its short form ("Street" also counts as "ST"), for ranking the matches.
+        words: words.map(function (word) {
+          var short = STREET_WORDS[word.toLowerCase()];
+          return short && short !== word ? [word, short] : [word];
+        })
+      };
+    }
+    function runAddressSearch(text) {
+      var parcelId = layerIds.parcel;
+      if (parcelId == null) { setMessage('The parcel layer has not loaded yet. Try again in a moment.'); return; }
+      var parts = addressParts(text);
+      // The number must start the address; the first street word must appear somewhere in it.
+      var clauses = ["UPPER(ADDRESS) LIKE " + sqlText(parts.number + ' %')];
+      if (parts.main) { clauses.push("UPPER(ADDRESS) LIKE " + sqlText('%' + parts.main + '%')); }
+      setMessage('Looking up that address...');
+      L.esri.query({ url: BASE + '/' + parcelId }).where(clauses.join(' AND '))
+        .fields(['ADDRESS', 'MUNICIPALI', 'PARCEL_NUM', 'OWNER1']).limit(500)
+        .run(function (error, collection) {
+          if (error || !collection) { setMessage('The address lookup could not finish. Please try again in a moment.'); return; }
+          clearResults();
+          var wanted = parts.words;
+          var area = activeArea();
+          var areaBounds = area ? area.getBounds() : null;
+          var hits = (collection.features || []).map(function (feature) {
+            var address = String(feature.properties.ADDRESS || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ');
+            var tokens = address.split(/\s+/);
+            var score = 0;
+            wanted.forEach(function (forms) {
+              if (forms.some(function (word) { return tokens.indexOf(word) >= 0; })) { score += 1; }
+              else if (forms.some(function (word) { return address.indexOf(word) >= 0; })) { score += 0.5; }
+            });
+            return { feature: feature, score: score };
+          }).filter(function (hit) {
+            var muni = hit.feature.properties.MUNICIPALI;
+            if (hasSelection() && !Object.keys(selected).some(function (name) { return normName(name) === normName(muni); })) { return false; }
+            if (areaBounds) {
+              var center = L.geoJSON(hit.feature).getBounds().getCenter();
+              if (!areaBounds.contains(center)) { return false; }
+            }
+            return true;
+          });
+          if (!hits.length) {
+            setMessage('No parcel found with that address' + (hasSelection() ? ' in the selected townships' : '') +
+              '. Check the house number and street name, or try just the number and street, like 55 Court.');
+            return;
+          }
+          hits.sort(function (a, b) { return (b.score - a.score) || String(a.feature.properties.ADDRESS).localeCompare(String(b.feature.properties.ADDRESS)); });
+          var best = hits[0].score;
+          hits = hits.filter(function (hit) { return hit.score >= best - 0.5; });
+          var layers = [];
+          resultsLayer = L.geoJSON({ type: 'FeatureCollection', features: hits.map(function (hit) { return hit.feature; }) },
+            { pane: 'results', style: highlightStyle }).addTo(map);
+          resultsLayer.eachLayer(function (layer) { layers.push(layer); });
+          function openParcel(layer) {
+            var bounds = layer.getBounds();
+            var point = bounds.getCenter();
+            // Open the popup on a point inside the parcel (the center of an odd-shaped lot can fall outside it).
+            if (!pointInsideLayer(layer, point)) { point = firstVertex(layer) || point; }
+            var zoom = Math.max(PARCEL_MIN_ZOOM, Math.min(18, map.getBoundsZoom(bounds.pad(0.3))));
+            var opened = false;
+            function openPopup() {
+              if (opened) { return; }
+              opened = true;
+              map.off('moveend', openPopup);
+              map.fire('click', { latlng: point });
+            }
+            map.once('moveend', openPopup);
+            map.setView(bounds.getCenter(), zoom);
+            setTimeout(openPopup, 800); // in case the map was already there and did not move
+          }
+          hits.slice(0, 50).forEach(function (hit, index) {
+            var p = hit.feature.properties;
+            var row = document.createElement('div');
+            row.className = 'result';
+            row.innerHTML = '<strong>' + esc(p.ADDRESS || '(no address)') + '</strong><br><small>' + esc(titleCase(p.MUNICIPALI || '')) +
+              (p.PARCEL_NUM ? ' - Parcel ' + esc(p.PARCEL_NUM) : '') + '</small>';
+            row.addEventListener('mouseenter', function () { layers[index].setStyle(emphasizeStyle()); });
+            row.addEventListener('mouseleave', function () { layers[index].setStyle(highlightStyle()); });
+            row.addEventListener('click', function () { openParcel(layers[index]); });
+            resultsBox.appendChild(row);
+          });
+          if (hits.length === 1) {
+            setMessage('Found it. Click the result to reopen its owner and zoning details.');
+            openParcel(layers[0]);
+          } else {
+            setMessage(hits.length + ' parcels match. Click one to zoom to it and see its owner and zoning details.' +
+              (hasSelection() ? '' : ' Select townships to narrow the list.'));
+            var all = resultsLayer.getBounds();
+            if (all.isValid()) { map.fitBounds(all, { maxZoom: 17, padding: [30, 30] }); }
+          }
+        });
+    }
+    // Is the point inside the parcel's outline? (ray casting on the first ring of each polygon)
+    function pointInsideLayer(layer, latlng) {
+      var rings = layer.getLatLngs();
+      function flatten(list) { return Array.isArray(list[0]) ? [].concat.apply([], list.map(flatten)) : [list]; }
+      return flatten(rings).some(function (ring) {
+        var inside = false;
+        for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          var a = ring[i], b = ring[j];
+          if (((a.lat > latlng.lat) !== (b.lat > latlng.lat)) &&
+              (latlng.lng < (b.lng - a.lng) * (latlng.lat - a.lat) / (b.lat - a.lat) + a.lng)) { inside = !inside; }
+        }
+        return inside;
+      });
+    }
+    function firstVertex(layer) {
+      var list = layer.getLatLngs();
+      while (Array.isArray(list) && Array.isArray(list[0])) { list = list[0]; }
+      if (!list || list.length < 3) { return null; }
+      // A point just inside the first corner, nudged toward the third corner.
+      return L.latLng(list[0].lat + (list[2].lat - list[0].lat) * 0.05, list[0].lng + (list[2].lng - list[0].lng) * 0.05);
+    }
+
     function runSearch() {
       clearResults();
+      if (looksLikeAddress(input.value)) { runAddressSearch(input.value); return; }
       var area = activeArea();
       var queryWords = tokenize(input.value).filter(function (word) { return STOP_WORDS.indexOf(word) < 0; });
       if (!queryWords.length && !hasSelection() && !area && !countyMode) {
