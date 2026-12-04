@@ -18,7 +18,7 @@
   footer { background: #f1f4f7; color: #44525f; font-size: 0.78rem; padding: 6px 16px; border-top: 1px solid #d5dce3; }
   .leaflet-boundary-pane, .leaflet-county-pane, .leaflet-results-pane { pointer-events: none; }
   .searchbox { background: #fff; padding: 10px; border-radius: 6px; box-shadow: 0 1px 6px rgba(0,0,0,0.35); width: 320px; max-width: calc(100vw - 30px); box-sizing: border-box; font-size: 0.85rem; color: #1c2733; }
-  .searchbox [hidden] { display: none; }
+  .searchbox [hidden], .searchbox .row[hidden] { display: none; }
   .searchbox input[type=text], .searchbox select { width: 100%; box-sizing: border-box; padding: 7px 8px; margin-bottom: 6px; border: 1px solid #b8c4d0; border-radius: 4px; font: inherit; background: #fff; color: #1c2733; }
   .searchbox .row { display: flex; gap: 6px; margin-bottom: 6px; }
   .searchbox button { flex: 1; padding: 7px 8px; border: 1px solid #17324d; background: #fff; color: #17324d; border-radius: 4px; cursor: pointer; font: inherit; }
@@ -557,7 +557,7 @@
     var message = box.querySelector('.msg');
     var resultsBox = box.querySelector('.results');
 
-    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, or an address starting with the house number, such as 55 E Court St. Select townships first to narrow an address search.';
+    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, or an address starting with the house number, such as 55 E Court St. When zoomed out, click townships on the map to search only those.';
     function setMessage(text) { message.textContent = text; }
     function hasSelection() { return Object.keys(selected).length > 0; }
     function activeArea() { return (drawnArea && !areaExcluded) ? drawnArea : null; }
@@ -597,6 +597,7 @@
       });
       dataReady = true;
       refreshButtons();
+      updatePickCursor();
       setMessage(IDLE_HINT);
     });
 
@@ -626,7 +627,7 @@
       applySelectionStyle();
       renderChips();
     }
-    function pickTownAt(latlng) {
+    function pickTownAt(latlng, quick) {
       L.esri.query({ url: BASE + '/' + zoningId }).intersects(latlng).fields(['Municipali']).returnGeometry(false)
         .run(function (error, collection) {
           var feature = collection && collection.features && collection.features[0];
@@ -635,7 +636,11 @@
             return;
           }
           toggleTown(feature.properties.Municipali);
-          setMessage('Click more townships to add or remove them. Press Done selecting when finished.');
+          var count = Object.keys(selected).length;
+          setMessage(quick
+            ? (count ? count + (count === 1 ? ' township' : ' townships') + ' selected. Click more to add them, click one again to remove it, then type a word or press Search.'
+                     : 'No townships selected. Click a township to select it.')
+            : 'Click more townships to add or remove them. Press Done selecting when finished.');
         });
     }
     function startSelecting() {
@@ -650,6 +655,7 @@
     function stopSelecting() {
       selecting = false;
       map.getContainer().style.cursor = '';
+      updatePickCursor();
       pickButton.textContent = 'Select townships';
       pickButton.className = 'pick';
     }
@@ -707,6 +713,7 @@
       redrawDrawing();
       removePreview();
       map.getContainer().style.cursor = '';
+      updatePickCursor();
       map.doubleClickZoom.enable();
       map.dragging.enable();
       drawRow.hidden = true;
@@ -858,8 +865,25 @@
       finishDrawing();
     });
 
+    // Zoomed out past the parcel lines, a plain click selects or unselects a township.
+    // The click waits a moment so a double-click (to zoom in) doesn't select anything.
+    var quickPickTimer = null;
+    map.on('dblclick', function () { clearTimeout(quickPickTimer); });
+    function updatePickCursor() {
+      if (selecting || drawing) { return; }
+      map.getContainer().style.cursor = (dataReady && map.getZoom() < PARCEL_MIN_ZOOM) ? 'pointer' : '';
+    }
+    map.on('zoomend', updatePickCursor);
     map.on('click', function (e) {
       if (selecting) { pickTownAt(e.latlng); return; }
+      if (!drawing && dataReady && map.getZoom() < PARCEL_MIN_ZOOM) {
+        clearTimeout(quickPickTimer);
+        quickPickTimer = setTimeout(function () {
+          if (countyMode) { setCountyMode(false); }
+          pickTownAt(e.latlng, true);
+        }, 300);
+        return;
+      }
       if (!drawing || drawMode !== 'lines') { return; }
       if (drawPoints.length >= 3 && map.latLngToContainerPoint(drawPoints[0]).distanceTo(e.containerPoint) < 12) {
         finishDrawing();
@@ -1214,8 +1238,8 @@
     var div = L.DomUtil.create('div', 'zoomhint');
     function update() {
       var z = map.getZoom();
-      if (z < ZONING_MIN_ZOOM) { div.textContent = 'Zoom in to see zoning colors'; div.style.display = 'block'; }
-      else if (z < PARCEL_MIN_ZOOM) { div.textContent = 'Zoom in more to see parcel lines'; div.style.display = 'block'; }
+      if (z < ZONING_MIN_ZOOM) { div.textContent = 'Zoom in to see zoning colors. Click a township to select it.'; div.style.display = 'block'; }
+      else if (z < PARCEL_MIN_ZOOM) { div.textContent = 'Zoom in more to see parcel lines. Click a township to select it.'; div.style.display = 'block'; }
       else { div.style.display = 'none'; }
     }
     map.on('zoomend', update);
