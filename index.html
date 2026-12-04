@@ -144,7 +144,7 @@
     if (selectedKeys[normName(props.NAME || props.BASENAME)]) {
       return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.18, interactive: false };
     }
-    return { color: '#d00000', weight: 2, fill: false, interactive: false };
+    return { color: '#000000', weight: 3, fill: false, interactive: false };
   }
   function countyStyle() {
     return { color: '#000000', weight: 5, fill: false, interactive: false };
@@ -1204,7 +1204,7 @@
         if (!name) { return; }
         layer.bindTooltip(titleCase(name), { permanent: true, direction: 'center', className: 'twp-label', interactive: false });
       }
-    }, 'Township outlines (red)', function (layer) { townshipLayer = layer; });
+    }, 'Township outlines (black)', function (layer) { townshipLayer = layer; });
   addCensusLayer(CENSUS_COUNTIES, 'Counties', "STATE='42' AND COUNTY='017'",
     { pane: 'county', style: countyStyle }, 'County outline (black)');
 
