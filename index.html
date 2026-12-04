@@ -332,7 +332,7 @@
   }
   map.on('popupclose', clearParcelHighlight);
   map.on('click', function (e) {
-    if (drawing || selecting) { return; }
+    if (drawing) { return; }
     if (map.getZoom() < PARCEL_MIN_ZOOM) { return; }
     if (layerIds.parcel == null && layerIds.zoning == null) { return; }
     var parts = { parcel: null, zoning: null };
@@ -486,7 +486,6 @@
     page(0);
   }
 
-  var selecting = false;      // true while the user is clicking townships to select them
   var selectedKeys = {};      // normalized names of selected townships, used to color their outlines
   var townshipLayer = null;   // the township outline layer, so selections can restyle it
 
@@ -528,7 +527,7 @@
         '<div class="sbody">' +
         '<input type="text" class="q" placeholder="Zoning (e.g. industrial) or an address (e.g. 123 Main St)" autocomplete="off">' +
         '<label class="countyrow"><input type="checkbox" class="county"> Entire county</label>' +
-        '<div class="row"><button type="button" class="pick" disabled>Select townships</button><button type="button" class="draw" disabled>Draw lines</button><button type="button" class="pen" disabled>Pencil</button></div>' +
+        '<div class="row"><button type="button" class="draw" disabled>Draw lines</button><button type="button" class="pen" disabled>Pencil</button></div>' +
         '<div class="chips"></div>' +
         '<div class="row"><button type="button" class="go primary" disabled>Search</button><button type="button" class="clear">Clear</button></div>' +
         '<div class="row drawrow" hidden><button type="button" class="undo">Undo point</button><button type="button" class="finish primary">Finish shape</button><button type="button" class="cancel">Cancel</button></div>' +
@@ -544,7 +543,6 @@
     var input = box.querySelector('.q');
     var countyBox = box.querySelector('.county');
     var minButton = box.querySelector('.min');
-    var pickButton = box.querySelector('.pick');
     var goButton = box.querySelector('.go');
     var drawButton = box.querySelector('.draw');
     var penButton = box.querySelector('.pen');
@@ -569,7 +567,6 @@
       drawButton.disabled = !dataReady || drawing;
       penButton.disabled = !dataReady || drawing;
       goButton.disabled = !dataReady;
-      pickButton.disabled = !dataReady || countyMode;
     }
 
     // ----- minimizing the box -----
@@ -627,7 +624,7 @@
       applySelectionStyle();
       renderChips();
     }
-    function pickTownAt(latlng, quick) {
+    function pickTownAt(latlng) {
       L.esri.query({ url: BASE + '/' + zoningId }).intersects(latlng).fields(['Municipali']).returnGeometry(false)
         .run(function (error, collection) {
           var feature = collection && collection.features && collection.features[0];
@@ -637,27 +634,9 @@
           }
           toggleTown(feature.properties.Municipali);
           var count = Object.keys(selected).length;
-          setMessage(quick
-            ? (count ? count + (count === 1 ? ' township' : ' townships') + ' selected. Click more to add them, click one again to remove it, then type a word or press Search.'
-                     : 'No townships selected. Click a township to select it.')
-            : 'Click more townships to add or remove them. Press Done selecting when finished.');
+          setMessage(count ? count + (count === 1 ? ' township' : ' townships') + ' selected. Click more to add them, click one again to remove it, then type a word or press Search.'
+                           : 'No townships selected. Click a township to select it.');
         });
-    }
-    function startSelecting() {
-      if (drawing) { stopDrawing(); }
-      selecting = true;
-      map.closePopup();
-      map.getContainer().style.cursor = 'pointer';
-      pickButton.textContent = 'Done selecting';
-      pickButton.className = 'pick primary';
-      setMessage('Click townships on the map to select or unselect them. Press Done selecting when finished.');
-    }
-    function stopSelecting() {
-      selecting = false;
-      map.getContainer().style.cursor = '';
-      updatePickCursor();
-      pickButton.textContent = 'Select townships';
-      pickButton.className = 'pick';
     }
 
     // ----- the whole county -----
@@ -665,7 +644,6 @@
       countyMode = on;
       countyBox.checked = on;
       if (on) {
-        if (selecting) { stopSelecting(); }
         selected = {};
         applySelectionStyle();
         renderChips();
@@ -810,7 +788,6 @@
       midLayer.clearLayers();
     }
     function startDrawing(mode) {
-      if (selecting) { stopSelecting(); }
       clearArea();
       drawing = true;
       drawMode = mode;
@@ -870,17 +847,16 @@
     var quickPickTimer = null;
     map.on('dblclick', function () { clearTimeout(quickPickTimer); });
     function updatePickCursor() {
-      if (selecting || drawing) { return; }
+      if (drawing) { return; }
       map.getContainer().style.cursor = (dataReady && map.getZoom() < PARCEL_MIN_ZOOM) ? 'pointer' : '';
     }
     map.on('zoomend', updatePickCursor);
     map.on('click', function (e) {
-      if (selecting) { pickTownAt(e.latlng); return; }
       if (!drawing && dataReady && map.getZoom() < PARCEL_MIN_ZOOM) {
         clearTimeout(quickPickTimer);
         quickPickTimer = setTimeout(function () {
           if (countyMode) { setCountyMode(false); }
-          pickTownAt(e.latlng, true);
+          pickTownAt(e.latlng);
         }, 300);
         return;
       }
@@ -916,7 +892,6 @@
       var typing = document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
       if (event.key === 'Escape') {
         if (drawing) { stopDrawing(); setMessage(IDLE_HINT); }
-        if (selecting) { stopSelecting(); setMessage(IDLE_HINT); }
       } else if (drawing && drawMode === 'lines' && !typing && (event.key === 'Backspace' || event.key === 'Delete' || (event.key === 'z' && (event.ctrlKey || event.metaKey)))) {
         event.preventDefault();
         undoPoint();
@@ -1052,7 +1027,7 @@
             openParcel(layers[0]);
           } else {
             setMessage(hits.length + ' parcels match. Click one to zoom to it and see its owner and zoning details.' +
-              (hasSelection() ? '' : ' Select townships to narrow the list.'));
+              (hasSelection() ? '' : ' Zoom out and click townships on the map to narrow the list.'));
             var all = resultsLayer.getBounds();
             if (all.isValid()) { map.fitBounds(all, { maxZoom: 17, padding: [30, 30] }); }
           }
@@ -1160,16 +1135,8 @@
       });
     }
 
-    goButton.addEventListener('click', function () { if (selecting) { stopSelecting(); } runSearch(); });
-    input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { if (selecting) { stopSelecting(); } runSearch(); } });
-    pickButton.addEventListener('click', function () {
-      if (selecting) {
-        stopSelecting();
-        if (hasSelection() || input.value.trim() || activeArea()) { runSearch(); } else { setMessage(IDLE_HINT); }
-      } else {
-        startSelecting();
-      }
-    });
+    goButton.addEventListener('click', runSearch);
+    input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { runSearch(); } });
     drawButton.addEventListener('click', function () { startDrawing('lines'); });
     penButton.addEventListener('click', function () { startDrawing('pencil'); });
     undoButton.addEventListener('click', undoPoint);
@@ -1177,7 +1144,6 @@
     cancelButton.addEventListener('click', function () { stopDrawing(); setMessage(IDLE_HINT); });
     clearButton.addEventListener('click', function () {
       if (drawing) { stopDrawing(); }
-      if (selecting) { stopSelecting(); }
       clearTimeout(searchTimer);
       clearResults();
       clearArea();
