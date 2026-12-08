@@ -42,6 +42,15 @@
    }
   }
  },
+ "Bridgeton Township": {
+  "source": "Zoning Ordinance (2017 posting, scanned). One chart, Section 306, lists every district's uses (printed pages 3-5 to 3-13); there is no section per district. Pages are numbered by article, so the link uses the PDF page.",
+  "pdf": "https://bridgetontwp.org/wp-content/uploads/2015/09/zoning_ordinance_bridgeton_022317.pdf",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://bridgetontwp.org/wp-content/uploads/2015/09/zoning_ordinance_bridgeton_022317.pdf#page=67",
+   "label": "Open Section 306, Table of Permitted Uses by District, all districts"
+  }
+ },
  "Doylestown Township": {
   "districts": {
    "R-4": {
@@ -168,6 +177,56 @@
    "label": "Open Table 465-17, Table of Land Uses, all districts"
   }
  },
+ "Newtown Borough": {
+  "source": "Zoning Ordinance (scanned). Article 6 has a section per district. Amendments shifted the printed page numbers, so each link uses the PDF page. PS on the county map is taken to be BPS, Borough Professional Service, the only professional service district in the ordinance.",
+  "pdf": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf",
+  "wholeCodeLink": true,
+  "aliases": {
+   "PS": "BPS"
+  },
+  "districts": {
+   "BR-1": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=93",
+    "section": "600"
+   },
+   "BR-2": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=95",
+    "section": "601"
+   },
+   "BR-3": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=97",
+    "section": "602"
+   },
+   "BR-4": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=99",
+    "section": "603"
+   },
+   "BPS": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=102",
+    "section": "604"
+   },
+   "TC": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=104",
+    "section": "605"
+   },
+   "V-1": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=106",
+    "section": "606"
+   },
+   "V-2": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=109",
+    "section": "607"
+   },
+   "B-1": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=112",
+    "section": "608"
+   },
+   "B-2": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=115",
+    "section": "609"
+   }
+  }
+ },
  "Penndel Borough": {
   "code": "https://ecode360.com/14501330",
   "wholeCodeLink": true,
@@ -248,6 +307,16 @@
   "useTable": {
    "url": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-5306",
    "label": "Open Article 4, Use Regulations, all districts"
+  }
+ },
+ "Trumbauersville Borough": {
+  "source": "Quakertown Area Zoning Ordinance, 1975 as amended, 1996 revision (scanned). One table, Section 403, lists every district's uses; there is no section per district.",
+  "pdf": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf",
+  "pdfPageOffset": 14,
+  "wholeCodeLink": true,
+  "useTable": {
+   "page": 36,
+   "label": "Open Section 403, Table of Use Regulations, all districts"
   }
  },
  "Tullytown Borough": {
