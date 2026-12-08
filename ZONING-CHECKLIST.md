@@ -2,17 +2,17 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 29 of 54 municipalities go straight to the district. 6 need a link per district; 19 need page numbers or links.
+**Progress:** 35 of 54 municipalities go straight to the district. 19 need page numbers or links.
 
 ## How to fill in a municipality
 
-- **eCode360, Municode, American Legal:** open the district's section (the part listing its permitted uses), copy the address from the browser bar, and paste it to Claude with the district code, like `R-1: https://ecode360.com/...`.
+- **eCode360, Municode, American Legal:** open the district's section (the part listing its permitted uses), copy the address from the browser bar, and paste it to Claude with the district code, like `R-1: https://ecode360.com/...`. A township-wide table of uses or use regulations section also works: one link covers every district.
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (29)
+## Done: goes straight to the district (35)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, and Springfield Township's opens Article 4, Use Regulations, on American Legal. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -27,126 +27,28 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Lower Makefield Township
 - [x] Lower Southampton Township
 - [x] Middletown Township
+- [x] Morrisville Borough (Table of Land Uses, all districts)
 - [x] New Britain Borough
 - [x] New Britain Township
 - [x] New Hope Borough
 - [x] Newtown Township
 - [x] Nockamixon Township
 - [x] Northampton Township
+- [x] Penndel Borough (Use Regulations, all districts)
+- [x] Perkasie Borough (Article V, § 186-20, all districts)
 - [x] Plumstead Township
 - [x] Quakertown Borough
 - [x] Sellersville Borough
+- [x] Silverdale Borough (Table of Use Regulations, all districts)
 - [x] Solebury Township
 - [x] Springfield Township (Article 4, Use Regulations, all districts)
+- [x] Tullytown Borough (Use Regulations, all districts)
 - [x] Upper Makefield Township
+- [x] Upper Southampton Township (Table of Use Regulations, all districts)
 - [x] Warminster Township
 - [x] Warwick Township
 - [x] West Rockhill Township
 - [x] Wrightstown Township
-
-## Needs a link per district (6)
-
-The county map has only one link for the whole code here, so the button opens the whole ordinance.
-
-### Morrisville Borough
-
-Ordinance (eCode360): <https://ecode360.com/6872394>
-
-Paste each district's link.
-
-- [ ] **C-1** Central Commercial
-- [ ] **C-2** Shopping Center
-- [ ] **C-3** Neighborhood Commercial
-- [ ] **C-4** Downtown
-- [ ] **CS-1** Community Service
-- [ ] **CS-2** Natural Lands Preservation
-- [ ] **I-1** Industrial
-- [ ] **I-2** Industrial/Technology
-- [ ] **LI** Light Industrial
-- [ ] **NPEH** Non-Profit Elderly Housing
-- [ ] **P-1** Professional
-- [ ] **R-1** Residential
-- [ ] **R-2** Residential
-- [ ] **R-3** Residential
-- [ ] **R-4** Residential
-- [ ] **R-2A** Residential
-- [ ] **RN** Riverview Neighborhood
-
-### Penndel Borough
-
-Ordinance (eCode360): <https://ecode360.com/14501330>
-
-Paste each district's link.
-
-- [ ] **I** Industrial
-- [ ] **MB** Metropolitan Business
-- [ ] **OR** Open Recreation
-- [ ] **P** Professional
-- [ ] **R-1** Low Density Residential
-- [ ] **R-2** Moderate Density Residential
-- [ ] **R-3** Multi-Family Residential
-- [ ] **RC** Commercial - Retail
-- [ ] **SC** Commercial-Service
-
-### Perkasie Borough
-
-Ordinance (eCode360): <https://ecode360.com/10782907>
-
-Paste each district's link.
-
-- [ ] **A** Apartment
-- [ ] **C-1** Business Professional
-- [ ] **C-2** General Commercial
-- [ ] **I-1** Planned Industrial
-- [ ] **I-2** Light Industrial
-- [ ] **I-3** Airport Industrial
-- [ ] **R-2** Two Family Residential
-- [ ] **R-3** Light Industrial
-- [ ] **R-1A** Single Family Residential
-- [ ] **R-1B** Single Family Residential
-
-### Silverdale Borough
-
-Ordinance (eCode360): <https://ecode360.com/9515234>
-
-Paste each district's link.
-
-- [ ] **HD** High Density
-- [ ] **I/I** Institutional/Industrial
-- [ ] **R** Residential
-- [ ] **RC** Residential-Commercial
-
-### Tullytown Borough
-
-Ordinance (eCode360): <https://ecode360.com/11443754>
-
-Paste each district's link.
-
-- [ ] **BC** Borough Center
-- [ ] **HC** Highway Commercial
-- [ ] **LI** Light Industrial
-- [ ] **R-1** Residential
-- [ ] **R-2** Residential
-- [ ] **SC** Shopping Center
-- [ ] **SWD** Solid Waste Disposal
-- [ ] **SWS** Solid Waste Staging
-
-### Upper Southampton Township
-
-Ordinance (eCode360): <https://ecode360.com/12736423>
-
-Paste each district's link.
-
-- [ ] **CC** Controlled Commercial
-- [ ] **CI** Campus Industrial
-- [ ] **LI** Limited Industrial
-- [ ] **R-1** Residential Conservation
-- [ ] **R-2** Low Density Residential
-- [ ] **R-3** Moderate Density Residential
-- [ ] **R-4** Moderately High Density Residential
-- [ ] **R-5** High Density Residential
-- [ ] **R-6** Highest Density Residential
-- [ ] **RS** Retail Service
 
 ## Needs page numbers or links (19)
 
