@@ -77,12 +77,84 @@
    }
   }
  },
+ "Ivyland Borough": {
+  "code": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf#page=25",
+   "label": "Open § 27-506, Table of Uses and Regulations, all districts"
+  }
+ },
+ "Langhorne Borough": {
+  "code": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf#page=71",
+   "label": "Open Section 404, Table of Land Use Regulations, all districts"
+  }
+ },
+ "Milford Township": {
+  "code": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf#page=40",
+   "label": "Open Section 403, Table of Use Regulations, all districts"
+  }
+ },
  "Morrisville Borough": {
   "code": "https://ecode360.com/6872394",
   "wholeCodeLink": true,
   "useTable": {
    "url": "https://ecode360.com/attachment/336562/MO2399-465a%20Table%20465-17%20Land%20Uses.pdf",
    "label": "Open Table 465-17, Table of Land Uses, all districts"
+  }
+ },
+ "Newtown Borough": {
+  "code": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf",
+  "aliases": {
+   "PS": "BPS"
+  },
+  "districts": {
+   "BR-1": {
+    "section": "600",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=93"
+   },
+   "BR-2": {
+    "section": "601",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=95"
+   },
+   "BR-3": {
+    "section": "602",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=97"
+   },
+   "BR-4": {
+    "section": "603",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=99"
+   },
+   "BPS": {
+    "section": "604",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=102"
+   },
+   "TC": {
+    "section": "605",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=104"
+   },
+   "V-1": {
+    "section": "606",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=106"
+   },
+   "V-2": {
+    "section": "607",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=109"
+   },
+   "B-1": {
+    "section": "608",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=112"
+   },
+   "B-2": {
+    "section": "609",
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=115"
+   }
   }
  },
  "Penndel Borough": {
@@ -115,6 +187,14 @@
   "useTable": {
    "url": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-5306",
    "label": "Open Article 4, Use Regulations, all districts"
+  }
+ },
+ "Trumbauersville Borough": {
+  "code": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf#page=50",
+   "label": "Open Section 403, Table of Use Regulations, all districts"
   }
  },
  "Tullytown Borough": {
