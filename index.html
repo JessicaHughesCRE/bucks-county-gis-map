@@ -38,7 +38,6 @@
   .vtx.start { background: #dc2626; border-color: #ffffff; width: 16px; height: 16px; }
   .areamenu { min-width: 160px; }
   .areamenu button { display: block; width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid #17324d; background: #fff; color: #17324d; border-radius: 4px; cursor: pointer; font: inherit; font-size: 0.85rem; }
-  .searchbox .countyrow { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; cursor: pointer; }
   .vtx { width: 14px; height: 14px; box-sizing: border-box; background: #fff; border: 2px solid #1d6fd8; border-radius: 50%; cursor: move; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
   .mid { width: 10px; height: 10px; box-sizing: border-box; background: rgba(255,255,255,0.85); border: 2px solid #1d6fd8; border-radius: 50%; cursor: copy; opacity: 0.85; }
   .searchbox .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
@@ -146,7 +145,12 @@
     }
     return { color: '#000000', weight: 3, fill: false, interactive: false };
   }
+  var countySelected = false;  // true when the whole county is selected for the search
+  var countyLayer = null;
   function countyStyle() {
+    if (countySelected) {
+      return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.15, interactive: false };
+    }
     return { color: '#000000', weight: 4, fill: false, interactive: false };
   }
 
@@ -526,7 +530,6 @@
         '<div class="shead"><strong>Search zoning or address</strong><button type="button" class="min" title="Minimize" aria-label="Minimize the search box">&minus;</button></div>' +
         '<div class="sbody">' +
         '<input type="text" class="q" placeholder="Zoning (e.g. industrial) or an address (e.g. 123 Main St)" autocomplete="off">' +
-        '<label class="countyrow"><input type="checkbox" class="county"> Entire county</label>' +
         '<div class="row"><button type="button" class="draw" disabled>Draw lines</button><button type="button" class="pen" disabled>Pencil</button></div>' +
         '<div class="chips"></div>' +
         '<div class="row"><button type="button" class="go primary" disabled>Search</button><button type="button" class="clear">Clear</button></div>' +
@@ -541,7 +544,6 @@
     control.addTo(map);
     var box = control.getContainer();
     var input = box.querySelector('.q');
-    var countyBox = box.querySelector('.county');
     var minButton = box.querySelector('.min');
     var goButton = box.querySelector('.go');
     var drawButton = box.querySelector('.draw');
@@ -555,7 +557,7 @@
     var message = box.querySelector('.msg');
     var resultsBox = box.querySelector('.results');
 
-    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, or an address starting with the house number, such as 55 E Court St. When zoomed out, click townships on the map to search only those.';
+    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, or an address starting with the house number, such as 55 E Court St. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
     function setMessage(text) { message.textContent = text; }
     function hasSelection() { return Object.keys(selected).length > 0; }
     function activeArea() { return (drawnArea && !areaExcluded) ? drawnArea : null; }
@@ -599,19 +601,23 @@
     });
 
     // ----- choosing one or more townships by clicking the map -----
+    function addChip(text, onRemove) {
+      var chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.appendChild(document.createTextNode(text + ' '));
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '\u00d7';
+      remove.setAttribute('aria-label', 'Remove ' + text);
+      remove.addEventListener('click', onRemove);
+      chip.appendChild(remove);
+      chipsBox.appendChild(chip);
+    }
     function renderChips() {
       chipsBox.innerHTML = '';
+      if (countyMode) { addChip('Entire county', function () { setCountyMode(false); setMessage(IDLE_HINT); }); }
       Object.keys(selected).sort().forEach(function (name) {
-        var chip = document.createElement('span');
-        chip.className = 'chip';
-        chip.appendChild(document.createTextNode(String(name).trim() + ' '));
-        var remove = document.createElement('button');
-        remove.type = 'button';
-        remove.textContent = '\u00d7';
-        remove.setAttribute('aria-label', 'Remove ' + String(name).trim());
-        remove.addEventListener('click', function () { toggleTown(name); });
-        chip.appendChild(remove);
-        chipsBox.appendChild(chip);
+        addChip(String(name).trim(), function () { toggleTown(name); });
       });
     }
     function applySelectionStyle() {
@@ -642,16 +648,26 @@
     // ----- the whole county -----
     function setCountyMode(on) {
       countyMode = on;
-      countyBox.checked = on;
+      countySelected = on;
+      if (countyLayer) { countyLayer.setStyle(countyStyle); }
       if (on) {
         selected = {};
         applySelectionStyle();
-        renderChips();
-        setMessage('Searching the entire county. Type a word or press Search to see every matching zoning district.');
+        setMessage('Entire county selected. Type a word or press Search to see every matching zoning district. Click the county again to unselect it.');
       }
+      renderChips();
       refreshButtons();
     }
-    countyBox.addEventListener('change', function () { setCountyMode(countyBox.checked); });
+    // Fully zoomed out, a click inside the county selects or unselects the whole county.
+    function pickCountyAt(latlng) {
+      L.esri.query({ url: BASE + '/' + zoningId }).intersects(latlng).fields(['Municipali']).returnGeometry(false)
+        .run(function (error, collection) {
+          var inside = !error && collection && collection.features && collection.features.length > 0;
+          if (!inside) { setMessage('Click inside Bucks County to select the whole county.'); return; }
+          setCountyMode(!countyMode);
+          if (!countyMode) { setMessage('Entire county unselected. ' + IDLE_HINT); }
+        });
+    }
 
     // ----- drawing a search area -----
     function areaPathStyle(excluded) {
@@ -842,7 +858,8 @@
       finishDrawing();
     });
 
-    // Zoomed out past the parcel lines, a plain click selects or unselects a township.
+    // Zoomed out past the parcel lines, a plain click selects or unselects a township
+    // (or, fully zoomed out, the whole county).
     // The click waits a moment so a double-click (to zoom in) doesn't select anything.
     var quickPickTimer = null;
     map.on('dblclick', function () { clearTimeout(quickPickTimer); });
@@ -855,6 +872,7 @@
       if (!drawing && dataReady && map.getZoom() < PARCEL_MIN_ZOOM) {
         clearTimeout(quickPickTimer);
         quickPickTimer = setTimeout(function () {
+          if (map.getZoom() < ZONING_MIN_ZOOM) { pickCountyAt(e.latlng); return; }
           if (countyMode) { setCountyMode(false); }
           pickTownAt(e.latlng);
         }, 300);
@@ -1061,7 +1079,7 @@
       var area = activeArea();
       var queryWords = tokenize(input.value).filter(function (word) { return STOP_WORDS.indexOf(word) < 0; });
       if (!queryWords.length && !hasSelection() && !area && !countyMode) {
-        setMessage('Type a word, select townships, tick Entire county, or draw an area first. ' + IDLE_HINT);
+        setMessage('Type a word, click townships or the whole county on the map, or draw an area first. ' + IDLE_HINT);
         return;
       }
 
@@ -1150,9 +1168,7 @@
       selected = {};
       applySelectionStyle();
       renderChips();
-      countyMode = false;
-      countyBox.checked = false;
-      refreshButtons();
+      setCountyMode(false);
       input.value = '';
       setMessage(IDLE_HINT);
     });
@@ -1196,7 +1212,7 @@
       }
     }, 'Township outlines (black)', function (layer) { townshipLayer = layer; });
   addCensusLayer(CENSUS_COUNTIES, 'Counties', "STATE='42' AND COUNTY='017'",
-    { pane: 'county', style: countyStyle }, 'County outline (black)');
+    { pane: 'county', style: countyStyle }, 'County outline (black)', function (layer) { countyLayer = layer; });
 
   // Small hint that shows when zoomed out too far to see zoning or parcels.
   var hint = L.control({ position: 'bottomleft' });
@@ -1204,7 +1220,7 @@
     var div = L.DomUtil.create('div', 'zoomhint');
     function update() {
       var z = map.getZoom();
-      if (z < ZONING_MIN_ZOOM) { div.textContent = 'Zoom in to see zoning colors. Click a township to select it.'; div.style.display = 'block'; }
+      if (z < ZONING_MIN_ZOOM) { div.textContent = 'Click the county to select all of it, or zoom in to see zoning colors and select townships.'; div.style.display = 'block'; }
       else if (z < PARCEL_MIN_ZOOM) { div.textContent = 'Zoom in more to see parcel lines. Click a township to select it.'; div.style.display = 'block'; }
       else { div.style.display = 'none'; }
     }
