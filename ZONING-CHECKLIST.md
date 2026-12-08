@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 35 of 54 municipalities go straight to the district. 19 need page numbers or links.
+**Progress:** 36 of 54 municipalities go straight to the district. 18 need page numbers or links.
 
 ## How to fill in a municipality
 
@@ -10,13 +10,14 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (35)
+## Done: goes straight to the district (36)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Bristol Township's button opens its Table of Use Regulations on eCode360, Hilltown Township's opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
 - [x] Bristol Borough
+- [x] Bristol Township (Table of Use Regulations, all districts)
 - [x] Chalfont Borough
 - [x] Doylestown Borough
 - [x] Doylestown Township
@@ -50,7 +51,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 
-## Needs page numbers or links (19)
+## Needs page numbers or links (18)
 
 The county map links only to the whole ordinance or the township's website.
 
@@ -69,26 +70,6 @@ Upload the PDF.
 - [ ] **R-3** Lowest Density Residential
 - [ ] **VC** Village Center
 - [ ] **VR** Village Residential
-
-### Bristol Township
-
-Ordinance (Code Publishing): <https://www.codepublishing.com/PA/BristolTownship/>
-
-Paste each district's link, or upload the zoning chapter as a PDF.
-
-- [ ] **C** Commercial
-- [ ] **CN** Neighborhood Commercial
-- [ ] **CS** Shopping Center
-- [ ] **M-1** Light Manufacturing
-- [ ] **M-2** Heavy Manufacturing
-- [ ] **MS** Municipal Services
-- [ ] **P-I** Planned Industrial
-- [ ] **PM** Park Municipal
-- [ ] **PO** Professional Office Commercial
-- [ ] **R-1** Residence
-- [ ] **R-2** Residence
-- [ ] **R-3** Residence
-- [ ] **R-4** Residence
 
 ### Buckingham Township
 

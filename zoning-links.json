@@ -42,6 +42,14 @@
    }
   }
  },
+ "Bristol Township": {
+  "code": "https://ecode360.com/9499446",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/attachment/338517/BR1318-205a%20Table%20of%20Use%20Regulations.pdf",
+   "label": "Open the Table of Use Regulations, all districts"
+  }
+ },
  "Doylestown Township": {
   "districts": {
    "R-4": {
