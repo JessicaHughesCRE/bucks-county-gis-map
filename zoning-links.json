@@ -100,6 +100,14 @@
    "label": "Open the Table of Use Regulations, all districts"
   }
  },
+ "Richlandtown Borough": {
+  "code": "https://ecode360.com/45592762",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/45592905",
+   "label": "Open Uses by Right, Conditional Uses, and Uses Not Permitted, all districts"
+  }
+ },
  "Silverdale Borough": {
   "code": "https://ecode360.com/9515234",
   "wholeCodeLink": true,
