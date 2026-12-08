@@ -93,6 +93,13 @@
    "label": "Open Article V, Zoning Districts (uses for each district in § 186-20)"
   }
  },
+ "Richland Township": {
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/44498967",
+   "label": "Open the Table of Use Regulations, all districts"
+  }
+ },
  "Silverdale Borough": {
   "code": "https://ecode360.com/9515234",
   "wholeCodeLink": true,
