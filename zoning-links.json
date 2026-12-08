@@ -59,6 +59,10 @@
  "Hilltown Township": {
   "code": "https://ecode360.com/11179636",
   "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/attachment/325021/HI2020-160b%20Table%20of%20Use%20Regulations.pdf",
+   "label": "Open the Table of Use Regulations, all districts"
+  },
   "districts": {
    "RR": {
     "sameAs": "CR-2"
