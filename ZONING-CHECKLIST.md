@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 37 of 54 municipalities go straight to the district. 17 need page numbers or links.
+**Progress:** 38 of 54 municipalities go straight to the district. 16 need page numbers or links.
 
 ## How to fill in a municipality
 
@@ -10,9 +10,9 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (37)
+## Done: goes straight to the district (38)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website. Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -40,6 +40,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Quakertown Borough
 - [x] Richland Township (Table of Use Regulations, all districts)
 - [x] Richlandtown Borough (Uses by Right, Conditional Uses, and Uses Not Permitted, all districts)
+- [x] Riegelsville Borough (Zoning Ordinance #222 PDF, each district plus Table of Use Regulations)
 - [x] Sellersville Borough
 - [x] Silverdale Borough (Table of Use Regulations, all districts)
 - [x] Solebury Township
@@ -52,7 +53,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 
-## Needs page numbers or links (17)
+## Needs page numbers or links (16)
 
 The county map links only to the whole ordinance or the township's website.
 
@@ -239,18 +240,6 @@ Upload the PDF.
 - [ ] **TC** Town Center
 - [ ] **V-1** Village Conservation
 - [ ] **V-2** Village Gateway
-
-### Riegelsville Borough
-
-Ordinance (Township website): <https://riegelsville.org/?page_id=937>
-
-Find the zoning ordinance on the website, then upload the PDF or paste district links.
-
-- [ ] **C** Commercial
-- [ ] **I** Industrial
-- [ ] **R-1** Residential
-- [ ] **R-2** Residential
-- [ ] **RP** Resource Protection
 
 ### Telford Borough
 
