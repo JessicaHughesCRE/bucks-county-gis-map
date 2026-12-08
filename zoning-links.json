@@ -108,6 +108,23 @@
    "label": "Open Uses by Right, Conditional Uses, and Uses Not Permitted, all districts"
   }
  },
+ "Riegelsville Borough": {
+  "source": "Zoning Ordinance #222, March 2012",
+  "pdf": "https://riegelsville.org/wp-content/uploads/Zoning-Book-March-2012-Ord-222-PDF-1.pdf",
+  "pdfPageOffset": 11,
+  "useTable": {
+   "page": 107,
+   "label": "Open the Table of Use Regulations, all districts"
+  },
+  "districts": {
+   "RP": { "page": 112, "section": "401" },
+   "R-1": { "page": 114, "section": "501" },
+   "R-2": { "page": 116, "section": "601" },
+   "R-3": { "page": 118, "section": "701" },
+   "C": { "page": 120, "section": "801" },
+   "I": { "page": 123, "section": "901" }
+  }
+ },
  "Silverdale Borough": {
   "code": "https://ecode360.com/9515234",
   "wholeCodeLink": true,
