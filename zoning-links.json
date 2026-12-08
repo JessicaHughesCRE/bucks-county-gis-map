@@ -468,6 +468,53 @@
    "label": "Open Article 4, Use Regulations, all districts"
   }
  },
+ "Tinicum Township": {
+  "source": "Codified Zoning Ordinance, revised August 7, 2023 (township website)",
+  "pdf": "https://tinicumtownship.org/wp-content/uploads/2024/01/CODIFIED_ZONING_ORDINANCE_REVISED%208-7-23.pdf",
+  "pdfPageOffset": 8,
+  "districts": {
+   "RC": {
+    "page": 29,
+    "section": "400.2"
+   },
+   "RA": {
+    "page": 31,
+    "section": "401.2"
+   },
+   "CR": {
+    "page": 33,
+    "section": "402.2"
+   },
+   "VR": {
+    "page": 36,
+    "section": "403.2"
+   },
+   "VC": {
+    "page": 39,
+    "section": "404.2"
+   },
+   "CC": {
+    "page": 42,
+    "section": "500.2"
+   },
+   "C": {
+    "page": 45,
+    "section": "501.2"
+   },
+   "LC": {
+    "page": 47,
+    "section": "502.2"
+   },
+   "PI": {
+    "page": 48,
+    "section": "600.2"
+   },
+   "E": {
+    "page": 51,
+    "section": "601.2"
+   }
+  }
+ },
  "Trumbauersville Borough": {
   "source": "Quakertown Area Zoning Ordinance, 1975 as amended, 1996 revision (scanned). One table, Section 403, lists every district's uses; there is no section per district.",
   "pdf": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf",
