@@ -87,7 +87,11 @@
  },
  "Springfield Township": {
   "code": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA",
-  "wholeCodeLink": true
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-5306",
+   "label": "Open Article 4, Use Regulations, all districts"
+  }
  },
  "Tullytown Borough": {
   "code": "https://ecode360.com/11443754",
