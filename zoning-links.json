@@ -111,7 +111,11 @@
  },
  "Tullytown Borough": {
   "code": "https://ecode360.com/11443754",
-  "wholeCodeLink": true
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/11443777",
+   "label": "Open the Use Regulations, all districts"
+  }
  },
  "Upper Southampton Township": {
   "code": "https://ecode360.com/12736423",
