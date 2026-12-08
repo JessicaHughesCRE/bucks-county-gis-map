@@ -189,6 +189,14 @@
    "label": "Open Article 4, Use Regulations, all districts"
   }
  },
+ "Telford Borough": {
+  "code": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborough_pa/0-0-0-6008",
+   "label": "Open § 27-414, Table of Use Regulations, all districts"
+  }
+ },
  "Trumbauersville Borough": {
   "code": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf",
   "wholeCodeLink": true,
