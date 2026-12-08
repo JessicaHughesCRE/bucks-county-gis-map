@@ -51,6 +51,14 @@
    "label": "Open Section 306, Table of Permitted Uses by District, all districts"
   }
  },
+ "Bristol Township": {
+  "source": "Chapter 205, Zoning, Attachment 1, Table of Use Regulations (eCode360, amended through 3-21-2024)",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/attachment/338517/BR1318-205a%20Table%20of%20Use%20Regulations.pdf",
+   "label": "Open the Table of Use Regulations, all districts"
+  }
+ },
  "Buckingham Township": {
   "source": "Zoning Ordinance incorporating amendments enacted to September 22, 2021",
   "pdf": "https://www.buckinghampa.org/DocumentCenter/View/634/Zoning-Ordinance-Incorporating-Amendments-Enacted-To-September-22-2021-PDF",
@@ -546,6 +554,14 @@
   "useTable": {
    "url": "https://ecode360.com/41359668",
    "label": "Open Table 300, Table of Permitted Land Uses by District, all districts"
+  }
+ },
+ "Yardley Borough": {
+  "source": "Zoning chapter on eCode360; the section was confirmed as Borough of Yardley with its districts.",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/44166369",
+   "label": "Open the use regulations, all districts"
   }
  }
 }
