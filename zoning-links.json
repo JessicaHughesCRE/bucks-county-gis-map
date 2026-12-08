@@ -51,6 +51,113 @@
    "label": "Open Section 306, Table of Permitted Uses by District, all districts"
   }
  },
+ "Buckingham Township": {
+  "source": "Zoning Ordinance incorporating amendments enacted to September 22, 2021",
+  "pdf": "https://www.buckinghampa.org/DocumentCenter/View/634/Zoning-Ordinance-Incorporating-Amendments-Enacted-To-September-22-2021-PDF",
+  "pdfPageOffset": 12,
+  "districts": {
+   "AG-1": {
+    "page": 101,
+    "section": "501"
+   },
+   "AG-2": {
+    "page": 106,
+    "section": "601"
+   },
+   "PBR": {
+    "page": 109,
+    "section": "701"
+   },
+   "R-1": {
+    "page": 113,
+    "section": "801"
+   },
+   "R-2": {
+    "page": 115,
+    "section": "901"
+   },
+   "R-3": {
+    "page": 117,
+    "section": "1001"
+   },
+   "R-4": {
+    "page": 119,
+    "section": "1101"
+   },
+   "R-5": {
+    "page": 121,
+    "section": "1201"
+   },
+   "R-6": {
+    "page": 123,
+    "section": "1301"
+   },
+   "R-7": {
+    "page": 124,
+    "section": "1401"
+   },
+   "R-8": {
+    "page": 126,
+    "section": "1501"
+   },
+   "R-9": {
+    "page": 128,
+    "section": "1601"
+   },
+   "MHP": {
+    "page": 130,
+    "section": "1701"
+   },
+   "I": {
+    "page": 132,
+    "section": "1801"
+   },
+   "VR-1": {
+    "page": 133,
+    "section": "1901"
+   },
+   "VR-3": {
+    "page": 136,
+    "section": "2101"
+   },
+   "VC-1": {
+    "page": 140,
+    "section": "2201"
+   },
+   "VC-2": {
+    "page": 142,
+    "section": "2301"
+   },
+   "VC-3": {
+    "page": 144,
+    "section": "2401"
+   },
+   "NVO": {
+    "page": 145,
+    "section": "2501"
+   },
+   "PC-1": {
+    "page": 146,
+    "section": "2601"
+   },
+   "PC-2": {
+    "page": 148,
+    "section": "2701"
+   },
+   "LC": {
+    "page": 149,
+    "section": "2801"
+   },
+   "PI": {
+    "page": 151,
+    "section": "2901"
+   },
+   "PI-2": {
+    "page": 154,
+    "section": "2901-A"
+   }
+  }
+ },
  "Doylestown Township": {
   "districts": {
    "R-4": {
