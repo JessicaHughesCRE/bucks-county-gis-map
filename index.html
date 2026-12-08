@@ -223,7 +223,7 @@
           var info = entry.districts[abbr];
           districts[normDistrict(abbr)] = typeof info === 'string' ? { url: info } : Object.assign({ abbr: abbr }, info);
         });
-        // 'sameAs' says a district allows the same uses as another (Hilltown: CR-2 is the same as RR),
+        // 'sameAs' says a district allows the same uses as another (Hilltown: RR is the same as CR-2),
         // so it opens that district's section.
         Object.keys(districts).forEach(function (key) {
           var district = districts[key];

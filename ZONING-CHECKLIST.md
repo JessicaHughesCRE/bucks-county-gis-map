@@ -54,14 +54,14 @@ Paste each district's link.
 
 - [ ] **AQRC** Aged Qualified Residential Community
 - [ ] **CR-1** Country Residential
-- [x] **CR-2** Country Residential: same uses as RR, so it uses RR's link (no link needed)
+- [ ] **CR-2** Country Residential
 - [ ] **HI** Heavy Industrial
 - [ ] **LI** Light Industrial
 - [ ] **MHP** Mobile Home Park
 - [ ] **PC-1** Planned Commercial
 - [ ] **PC-2** Planned Commercial
 - [ ] **Q** Quarry
-- [ ] **RR** Rural Residential
+- [x] **RR** Rural Residential: same uses as CR-2, so it uses CR-2's link (no link needed)
 - [ ] **VC** Village Center
 
 ### Morrisville Borough
