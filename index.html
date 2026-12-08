@@ -223,6 +223,15 @@
           var info = entry.districts[abbr];
           districts[normDistrict(abbr)] = typeof info === 'string' ? { url: info } : Object.assign({ abbr: abbr }, info);
         });
+        // 'sameAs' says a district allows the same uses as another (Hilltown: RR is the same as CR-2),
+        // so it opens that district's section.
+        Object.keys(districts).forEach(function (key) {
+          var district = districts[key];
+          var target = district.sameAs && districts[normDistrict(district.sameAs)];
+          if (!target) { return; }
+          if (!district.url && target.url) { district.url = target.url; }
+          if (!district.page && target.page) { district.page = target.page; district.section = district.section || target.section; }
+        });
         // 'aliases' maps the county map's code to the ordinance's, when they differ (Bedminster: IND is I).
         Object.keys(entry.aliases || {}).forEach(function (countyAbbr) {
           var target = normDistrict(entry.aliases[countyAbbr]);
@@ -262,7 +271,8 @@
     var entry = zoningLinks[normName(props.Municipali)];
     var abbr = String(props.ZoningAbbr || '').trim() || 'this district';
     var district = entry && entry.districts[normDistrict(props.ZoningAbbr)];
-    var usesLabel = 'Open permitted uses for ' + abbr;
+    var sameAs = district && district.sameAs ? ' (same as ' + district.sameAs + ')' : '';
+    var usesLabel = 'Open permitted uses for ' + abbr + sameAs;
     var links = [];
     if (district && isWebLink(district.url)) {
       links.push({ url: district.url, label: usesLabel });
@@ -284,7 +294,8 @@
       var whole = (entry && (resolveLink(entry.pdf) || (isWebLink(entry.code) && entry.code))) || (isWebLink(props.Website) && props.Website);
       if (whole) {
         links.push({ url: whole, label: 'Open the zoning ordinance',
-          note: 'This opens the whole ordinance. It does not jump to the ' + abbr + ' district yet.' });
+          note: 'This opens the whole ordinance. It does not jump to the ' + abbr + ' district yet.' +
+            (sameAs ? ' ' + abbr + ' allows the same uses as ' + district.sameAs + '.' : '') });
       }
     }
     return links;
