@@ -557,11 +557,43 @@
   }
  },
  "Yardley Borough": {
-  "source": "Zoning chapter on eCode360; the section was confirmed as Borough of Yardley with its districts.",
+  "source": "Chapter 27, Zoning, on eCode360. Each district's article has a Uses Permitted by Right section (R-R § 27-212, R-1 § 27-222, R-1A § 27-232, R-2 § 27-242, R-2A § 27-252, R-3 § 27-262, R-3A § 27-272, C-1, C-2, I-1). TND on the county map is R-3A, Traditional Neighborhood Development.",
+  "code": "https://ecode360.com/30868231",
   "wholeCodeLink": true,
-  "useTable": {
-   "url": "https://ecode360.com/44166369",
-   "label": "Open the use regulations, all districts"
+  "aliases": {
+   "TND": "R-3A"
+  },
+  "districts": {
+   "R-R": {
+    "url": "https://ecode360.com/44166373"
+   },
+   "R-1": {
+    "url": "https://ecode360.com/44166466"
+   },
+   "R-1A": {
+    "url": "https://ecode360.com/44166531"
+   },
+   "R-2": {
+    "url": "https://ecode360.com/44166642"
+   },
+   "R-2A": {
+    "url": "https://ecode360.com/44166722"
+   },
+   "R-3": {
+    "url": "https://ecode360.com/44166850"
+   },
+   "R-3A": {
+    "url": "https://ecode360.com/44167022"
+   },
+   "C-1": {
+    "url": "https://ecode360.com/44167052"
+   },
+   "C-2": {
+    "url": "https://ecode360.com/44167191"
+   },
+   "I-1": {
+    "url": "https://ecode360.com/44167260"
+   }
   }
  }
 }
