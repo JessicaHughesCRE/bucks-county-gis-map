@@ -95,7 +95,11 @@
  },
  "Silverdale Borough": {
   "code": "https://ecode360.com/9515234",
-  "wholeCodeLink": true
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/9515894",
+   "label": "Open the Table of Use Regulations, all districts"
+  }
  },
  "Springfield Township": {
   "code": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA",

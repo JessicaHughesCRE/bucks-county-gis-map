@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 32 of 54 municipalities go straight to the district. 3 need a link per district; 19 need page numbers or links.
+**Progress:** 33 of 54 municipalities go straight to the district. 2 need a link per district; 19 need page numbers or links.
 
 ## How to fill in a municipality
 
@@ -10,9 +10,9 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (32)
+## Done: goes straight to the district (33)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, and Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20). The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), and Silverdale Borough's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -39,6 +39,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Plumstead Township
 - [x] Quakertown Borough
 - [x] Sellersville Borough
+- [x] Silverdale Borough (Table of Use Regulations, all districts)
 - [x] Solebury Township
 - [x] Springfield Township (Article 4, Use Regulations, all districts)
 - [x] Upper Makefield Township
@@ -47,20 +48,9 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 
-## Needs a link per district (3)
+## Needs a link per district (2)
 
 The county map has only one link for the whole code here, so the button opens the whole ordinance.
-
-### Silverdale Borough
-
-Ordinance (eCode360): <https://ecode360.com/9515234>
-
-Paste each district's link.
-
-- [ ] **HD** High Density
-- [ ] **I/I** Institutional/Industrial
-- [ ] **R** Residential
-- [ ] **RC** Residential-Commercial
 
 ### Tullytown Borough
 
