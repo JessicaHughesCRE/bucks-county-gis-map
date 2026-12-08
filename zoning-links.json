@@ -555,5 +555,13 @@
    "url": "https://ecode360.com/41359668",
    "label": "Open Table 300, Table of Permitted Land Uses by District, all districts"
   }
+ },
+ "Yardley Borough": {
+  "source": "Zoning chapter on eCode360; the section was confirmed as Borough of Yardley with its districts.",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/30868231",
+   "label": "Open the use regulations, all districts"
+  }
  }
 }
