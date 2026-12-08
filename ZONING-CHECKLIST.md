@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 53 of 54 municipalities go straight to the district. 1 needs page numbers or links.
+**Progress:** All 54 municipalities are done: the button opens the clicked district's uses, or a table of uses covering every district.
 
 ## How to fill in a municipality
 
@@ -10,9 +10,9 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (53)
+## Done: goes straight to the district (54)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website, and Durham Township with its 2015 Zoning Ordinance PDF on the township website. Hulmeville Borough's buttons open each district in Part 5 of its 2012 Zoning Ordinance PDF. Newtown Borough's open each district in Article 6 of its ordinance PDF, Buckingham Township's open each district's Permitted Uses section in its 2021 ordinance PDF, Tinicum Township's open each district's Use Regulations in its 2023 codified ordinance PDF, and Haycock Township's open each district in its March 2025 ordinance PDF, plus its Appendix A Table of Permitted Land Uses. Bridgeton Township, Ivyland Borough, Langhorne Borough, Langhorne Manor Borough, Milford Township and Trumbauersville Borough have no section per district, so their button opens the one table of uses in their ordinance PDF. Hilltown Township's button opens its Table of Use Regulations on eCode360, Bristol Township's opens its Table of Use Regulations (Chapter 205, Attachment 1) on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, Upper Southampton Township's opens its Table of Use Regulations on eCode360, Warrington Township's opens Table 300, its Table of Permitted Land Uses by District, on eCode360, and Yardley Borough's open each district's Uses Permitted by Right on eCode360. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website, and Durham Township with its 2015 Zoning Ordinance PDF on the township website. Hulmeville Borough's buttons open each district in Part 5 of its 2012 Zoning Ordinance PDF. Newtown Borough's open each district in Article 6 of its ordinance PDF, Buckingham Township's open each district's Permitted Uses section in its 2021 ordinance PDF, Tinicum Township's open each district's Use Regulations in its 2023 codified ordinance PDF, and Haycock Township's open each district in its March 2025 ordinance PDF, plus its Appendix A Table of Permitted Land Uses. Bridgeton Township, Ivyland Borough, Langhorne Borough, Langhorne Manor Borough, Milford Township and Trumbauersville Borough have no section per district, so their button opens the one table of uses in their ordinance PDF. Hilltown Township's button opens its Table of Use Regulations on eCode360, Bristol Township's opens its Table of Use Regulations (Chapter 205, Attachment 1) on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Telford Borough's opens its § 27-414 Table of Use Regulations on American Legal (RR is not a column in it), Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, Upper Southampton Township's opens its Table of Use Regulations on eCode360, Warrington Township's opens Table 300, its Table of Permitted Land Uses by District, on eCode360, and Yardley Borough's open each district's Uses Permitted by Right on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -56,6 +56,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Silverdale Borough (Table of Use Regulations, all districts)
 - [x] Solebury Township
 - [x] Springfield Township (Article 4, Use Regulations, all districts)
+- [x] Telford Borough (§ 27-414 Table of Use Regulations, all districts; RR is not in it)
 - [x] Tinicum Township (2023 codified ordinance PDF, each district)
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all districts)
 - [x] Tullytown Borough (Use Regulations, all districts)
@@ -67,22 +68,3 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 - [x] Yardley Borough (each district's Uses Permitted by Right on eCode360; TND is R-3A)
-
-## Needs page numbers or links (1)
-
-The county map links only to the whole ordinance or the township's website.
-
-### Telford Borough
-
-Ordinance (American Legal): <https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning>
-
-Paste each district's link, or upload the zoning chapter as a PDF.
-
-- [ ] **A** Residential
-- [ ] **B** Residential
-- [ ] **C** Commercial
-- [ ] **I** Institutional
-- [ ] **LI** Limited Industrial
-- [ ] **PMR** Planned Mixed Residential
-- [ ] **RR** Retail Residential
-

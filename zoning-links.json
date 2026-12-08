@@ -476,6 +476,14 @@
    "label": "Open Article 4, Use Regulations, all districts"
   }
  },
+ "Telford Borough": {
+  "source": "Chapter 27, Zoning, § 27-414 Table of Use Regulations (American Legal). Its columns are A, B, PMR, INST, C-1, C-2, LPO and LI; the county map's I is INST and C is C-1 or C-2. RR, Retail Residential, is not a column in the table.",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborough_pa/0-0-0-6008",
+   "label": "Open § 27-414, Table of Use Regulations, all districts"
+  }
+ },
  "Tinicum Township": {
   "source": "Codified Zoning Ordinance, revised August 7, 2023 (township website)",
   "pdf": "https://tinicumtownship.org/wp-content/uploads/2024/01/CODIFIED_ZONING_ORDINANCE_REVISED%208-7-23.pdf",
