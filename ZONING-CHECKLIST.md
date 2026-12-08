@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 49 of 54 municipalities go straight to the district. 5 need page numbers or links.
+**Progress:** 50 of 54 municipalities go straight to the district. 4 need page numbers or links.
 
 ## How to fill in a municipality
 
@@ -10,9 +10,9 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (49)
+## Done: goes straight to the district (50)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website, and Durham Township with its 2015 Zoning Ordinance PDF on the township website. Hulmeville Borough's buttons open each district in Part 5 of its 2012 Zoning Ordinance PDF. Newtown Borough's open each district in Article 6 of its ordinance PDF, Buckingham Township's open each district's Permitted Uses section in its 2021 ordinance PDF, and Haycock Township's open each district in its March 2025 ordinance PDF, plus its Appendix A Table of Permitted Land Uses. Bridgeton Township, Ivyland Borough, Langhorne Borough, Langhorne Manor Borough, Milford Township and Trumbauersville Borough have no section per district, so their button opens the one table of uses in their ordinance PDF. Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website, and Durham Township with its 2015 Zoning Ordinance PDF on the township website. Hulmeville Borough's buttons open each district in Part 5 of its 2012 Zoning Ordinance PDF. Newtown Borough's open each district in Article 6 of its ordinance PDF, Buckingham Township's open each district's Permitted Uses section in its 2021 ordinance PDF, and Haycock Township's open each district in its March 2025 ordinance PDF, plus its Appendix A Table of Permitted Land Uses. Bridgeton Township, Ivyland Borough, Langhorne Borough, Langhorne Manor Borough, Milford Township and Trumbauersville Borough have no section per district, so their button opens the one table of uses in their ordinance PDF. Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, Upper Southampton Township's opens its Table of Use Regulations on eCode360, and Warrington Township's opens Table 300, its Table of Permitted Land Uses by District, on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -60,11 +60,12 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Upper Makefield Township
 - [x] Upper Southampton Township (Table of Use Regulations, all districts)
 - [x] Warminster Township
+- [x] Warrington Township (Table 300, Table of Permitted Land Uses by District, all districts)
 - [x] Warwick Township
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 
-## Needs page numbers or links (5)
+## Needs page numbers or links (4)
 
 The county map links only to the whole ordinance or the township's website.
 
@@ -118,37 +119,6 @@ Upload the PDF.
 - [ ] **RC** Residential Conservation
 - [ ] **VC** Village Center
 - [ ] **VR** Village Residential
-
-### Warrington Township
-
-Ordinance (eCode360 (PDF)): <https://ecode360.com/WA0807/laws/LF1411093.pdf>
-
-Upload the PDF.
-
-- [ ] **BZ** Business Zone
-- [ ] **CBD** Central Business
-- [ ] **CE** Cemetery
-- [ ] **CR** Commercial Residential
-- [ ] **EV** Eureka Village
-- [ ] **IST** Industrial Science Technology
-- [ ] **IU** Institutional
-- [ ] **J** Junkyard
-- [ ] **MR** Mixed Residential
-- [ ] **OI** Office Industrial
-- [ ] **OS/P** Open Space/Parkland
-- [ ] **PI-2** Planned Industrial
-- [ ] **Pl-1** Planned Industrial
-- [ ] **Pl-2** Planned Industrial
-- [ ] **Pl-1A** Planned Industrial
-- [ ] **Q** Quarry
-- [ ] **R1** Low Density Residential
-- [ ] **R2** Medium Density Residential
-- [ ] **R3** Single Family Cluster
-- [ ] **R-1C** Residential Single Family Cluster
-- [ ] **R2-I** Residential Infill
-- [ ] **RA** Residential Agricultural
-- [ ] **RA-2** Residential Agriculture
-- [ ] **WV** Warrington Village
 
 ### Yardley Borough
 
