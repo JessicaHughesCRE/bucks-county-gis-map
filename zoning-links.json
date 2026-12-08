@@ -49,6 +49,37 @@
    }
   }
  },
+ "Durham Township": {
+  "source": "Zoning Ordinance of 2015",
+  "pdf": "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf",
+  "pdfPageOffset": 1,
+  "useTable": {
+   "page": 114,
+   "label": "Open the Table of Use Regulations, all districts"
+  },
+  "districts": {
+   "AP": {
+    "page": 185,
+    "section": "601"
+   },
+   "RP": {
+    "page": 189,
+    "section": "602"
+   },
+   "RR": {
+    "page": 192,
+    "section": "604"
+   },
+   "VC": {
+    "page": 196,
+    "section": "606"
+   },
+   "PC-I": {
+    "page": 200,
+    "section": "608"
+   }
+  }
+ },
  "East Rockhill Township": {
   "districts": {
    "C-O": {
@@ -67,6 +98,66 @@
    "RR": {
     "sameAs": "CR-2"
    }
+  }
+ },
+ "Hulmeville Borough": {
+  "source": "2012 Zoning Ordinance, Part 5, Districts (a separate PDF that starts at printed page 93)",
+  "pdf": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf",
+  "pdfPageOffset": -92,
+  "districts": {
+   "R-1": {
+    "page": 93,
+    "section": "27-500"
+   },
+   "R-2": {
+    "page": 95,
+    "section": "27-501"
+   },
+   "R-3": {
+    "page": 97,
+    "section": "27-502"
+   },
+   "LIC": {
+    "page": 100,
+    "section": "27-503"
+   },
+   "C": {
+    "page": 105,
+    "section": "27-504"
+   },
+   "I": {
+    "page": 108,
+    "section": "27-505"
+   }
+  }
+ },
+ "Ivyland Borough": {
+  "source": "Chapter 27, Zoning (2020 posting). One table lists every district's uses; there is no section per district. The V-O district is not in this PDF.",
+  "pdf": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf",
+  "pdfPageOffset": 0,
+  "wholeCodeLink": true,
+  "useTable": {
+   "page": 25,
+   "label": "Open § 27-506, Table of Uses and Regulations, all districts"
+  }
+ },
+ "Langhorne Borough": {
+  "source": "Zoning Ordinance (scanned, posted 2023). One table lists every district's uses; there is no section per district. Pages are numbered by article (4-2), so the link uses the PDF page.",
+  "pdf": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf",
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf#page=70",
+   "label": "Open Section 404, Table of Land Use Regulations, all districts"
+  }
+ },
+ "Milford Township": {
+  "source": "Zoning Ordinance (2018 posting). One table lists every district's uses; there is no section per district.",
+  "pdf": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf",
+  "pdfPageOffset": 5,
+  "wholeCodeLink": true,
+  "useTable": {
+   "page": 35,
+   "label": "Open Section 403, Table of Use Regulations, all districts"
   }
  },
  "Morrisville Borough": {
@@ -117,12 +208,30 @@
    "label": "Open the Table of Use Regulations, all districts"
   },
   "districts": {
-   "RP": { "page": 112, "section": "401" },
-   "R-1": { "page": 114, "section": "501" },
-   "R-2": { "page": 116, "section": "601" },
-   "R-3": { "page": 118, "section": "701" },
-   "C": { "page": 120, "section": "801" },
-   "I": { "page": 123, "section": "901" }
+   "RP": {
+    "page": 112,
+    "section": "401"
+   },
+   "R-1": {
+    "page": 114,
+    "section": "501"
+   },
+   "R-2": {
+    "page": 116,
+    "section": "601"
+   },
+   "R-3": {
+    "page": 118,
+    "section": "701"
+   },
+   "C": {
+    "page": 120,
+    "section": "801"
+   },
+   "I": {
+    "page": 123,
+    "section": "901"
+   }
   }
  },
  "Silverdale Borough": {

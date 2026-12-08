@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 38 of 54 municipalities go straight to the district. 16 need page numbers or links.
+**Progress:** 43 of 54 municipalities go straight to the district. 11 need page numbers or links.
 
 ## How to fill in a municipality
 
@@ -10,9 +10,9 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (38)
+## Done: goes straight to the district (43)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website. Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website, and Durham Township with its 2015 Zoning Ordinance PDF on the township website. Hulmeville Borough's buttons open each district in Part 5 of its 2012 Zoning Ordinance PDF. Ivyland Borough, Langhorne Borough and Milford Township have no section per district, so their button opens the one table of uses in their ordinance PDF. Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -21,12 +21,17 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Doylestown Borough
 - [x] Doylestown Township
 - [x] Dublin Borough
+- [x] Durham Township (2015 ordinance PDF, each district plus Table of Use Regulations)
 - [x] East Rockhill Township
 - [x] Falls Township
 - [x] Hilltown Township (Table of Use Regulations, all districts)
+- [x] Hulmeville Borough (2012 ordinance PDF, Part 5, each district)
+- [x] Ivyland Borough (§ 27-506 Table of Uses and Regulations, all districts; V-O is not in it)
+- [x] Langhorne Borough (Section 404 Table of Land Use Regulations, all districts)
 - [x] Lower Makefield Township
 - [x] Lower Southampton Township
 - [x] Middletown Township
+- [x] Milford Township (Section 403 Table of Use Regulations, all districts)
 - [x] Morrisville Borough (Table of Land Uses, all districts)
 - [x] New Britain Borough
 - [x] New Britain Township
@@ -53,7 +58,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 
-## Needs page numbers or links (16)
+## Needs page numbers or links (11)
 
 The county map links only to the whole ordinance or the township's website.
 
@@ -125,18 +130,6 @@ Upload the PDF.
 - [ ] **VR-1** Village Residential
 - [ ] **VR-3** Village Residential
 
-### Durham Township
-
-Ordinance (PDF): <http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf>
-
-Upload the PDF.
-
-- [ ] **AP** Agricultural Preservation
-- [ ] **PC-I** Planned Commercial-Industrial
-- [ ] **RP** Resource Protection
-- [ ] **RR** Rural Residential
-- [ ] **VC** Village Center
-
 ### Haycock Township
 
 Ordinance (Township website): <http://www.haycocktwp.com/zoning_ordinance.htm>
@@ -151,51 +144,6 @@ Find the zoning ordinance on the website, then upload the PDF or paste district 
 - [ ] **SRH** Suburban Residential High
 - [ ] **VC-1** Village Center-1
 
-### Hulmeville Borough
-
-Ordinance (PDF): <http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf>
-
-Upload the PDF.
-
-- [ ] **C** Commercial
-- [ ] **I** Industrial
-- [ ] **LIC** Limited Industrial Conservation
-- [ ] **R-1** Residential
-- [ ] **R-2** Residential
-- [ ] **R-3** Residential
-
-### Ivyland Borough
-
-Ordinance (PDF): <https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf>
-
-Upload the PDF.
-
-- [ ] **BC** Borough Commercial
-- [ ] **GOV** Governmental
-- [ ] **I-C** Industrial-Commercial
-- [ ] **I-C-2** Industrial-Commercial-2
-- [ ] **LI** Limited Industrial
-- [ ] **R-1** Residence
-- [ ] **R-2** Residence
-- [ ] **R-3** Residence
-- [ ] **R-4** Residence
-- [ ] **V-O** Village Office
-
-### Langhorne Borough
-
-Ordinance (PDF): <https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf>
-
-Upload the PDF.
-
-- [ ] **C** Commercial
-- [ ] **C-1** Commercial
-- [ ] **LI** Light Industrial
-- [ ] **OR** Open Recreation
-- [ ] **PS** Professional Service
-- [ ] **R-1** Residence
-- [ ] **R-2** Residence
-- [ ] **RC** Retirement Community
-
 ### Langhorne Manor Borough
 
 Ordinance (Township website): <https://langhornemanor.org/document/zoning-ordinance-1993/>
@@ -206,22 +154,6 @@ Find the zoning ordinance on the website, then upload the PDF or paste district 
 - [ ] **RA** Residential A
 - [ ] **RB** Residential B
 - [ ] **RC** Residential C
-
-### Milford Township
-
-Ordinance (PDF): <https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf>
-
-Upload the PDF.
-
-- [ ] **PC** Planned Commercial
-- [ ] **PI** Planned Industrial
-- [ ] **RA** Rural Agriculture
-- [ ] **RD** Rural Development
-- [ ] **RP** Resource Protection
-- [ ] **SRL** Suburban Residential Low
-- [ ] **SRM** Suburban Residential Medium
-- [ ] **VC-1** Village Center-1
-- [ ] **VC-2** Village Center-2
 
 ### Newtown Borough
 
