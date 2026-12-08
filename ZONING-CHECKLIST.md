@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 43 of 54 municipalities go straight to the district. 11 need page numbers or links.
+**Progress:** 46 of 54 municipalities go straight to the district. 8 need page numbers or links.
 
 ## How to fill in a municipality
 
@@ -10,12 +10,13 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (43)
+## Done: goes straight to the district (46)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website, and Durham Township with its 2015 Zoning Ordinance PDF on the township website. Hulmeville Borough's buttons open each district in Part 5 of its 2012 Zoning Ordinance PDF. Ivyland Borough, Langhorne Borough and Milford Township have no section per district, so their button opens the one table of uses in their ordinance PDF. Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Riegelsville Borough does the same with its Zoning Ordinance #222 PDF on the borough website, and Durham Township with its 2015 Zoning Ordinance PDF on the township website. Hulmeville Borough's buttons open each district in Part 5 of its 2012 Zoning Ordinance PDF. Newtown Borough's open each district in Article 6 of its ordinance PDF. Bridgeton Township, Ivyland Borough, Langhorne Borough, Milford Township and Trumbauersville Borough have no section per district, so their button opens the one table of uses in their ordinance PDF. Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Richland Township's opens its Table of Use Regulations on eCode360, Richlandtown Borough's opens its Uses by Right, Conditional Uses, and Uses Not Permitted on eCode360, Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
+- [x] Bridgeton Township (Section 306 Table of Permitted Uses by District, all districts)
 - [x] Bristol Borough
 - [x] Chalfont Borough
 - [x] Doylestown Borough
@@ -36,6 +37,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] New Britain Borough
 - [x] New Britain Township
 - [x] New Hope Borough
+- [x] Newtown Borough (Article 6, each district; PS taken as BPS)
 - [x] Newtown Township
 - [x] Nockamixon Township
 - [x] Northampton Township
@@ -50,6 +52,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Silverdale Borough (Table of Use Regulations, all districts)
 - [x] Solebury Township
 - [x] Springfield Township (Article 4, Use Regulations, all districts)
+- [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all districts)
 - [x] Tullytown Borough (Use Regulations, all districts)
 - [x] Upper Makefield Township
 - [x] Upper Southampton Township (Table of Use Regulations, all districts)
@@ -58,25 +61,9 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 
-## Needs page numbers or links (11)
+## Needs page numbers or links (8)
 
 The county map links only to the whole ordinance or the township's website.
-
-### Bridgeton Township
-
-Ordinance (PDF): <https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf>
-
-Upload the PDF.
-
-- [ ] **CC** Commercial
-- [ ] **EC** Environmental Conservation
-- [ ] **ECA** Environmental Conservation-A
-- [ ] **I** Industrial
-- [ ] **R-1** Medium Density Residential
-- [ ] **R-2** Low Density Residential
-- [ ] **R-3** Lowest Density Residential
-- [ ] **VC** Village Center
-- [ ] **VR** Village Residential
 
 ### Bristol Township
 
@@ -155,24 +142,6 @@ Find the zoning ordinance on the website, then upload the PDF or paste district 
 - [ ] **RB** Residential B
 - [ ] **RC** Residential C
 
-### Newtown Borough
-
-Ordinance (PDF): <https://evogov.s3.amazonaws.com/media/71/media/49013.pdf>
-
-Upload the PDF.
-
-- [ ] **B-1** Business Gateway
-- [ ] **B-2** Business/Mixed Uses
-- [ ] **BPS** Borough Professional Services
-- [ ] **BR-1** Borough Residential
-- [ ] **BR-2** Borough Residential
-- [ ] **BR-3** Borough Residential
-- [ ] **BR-4** Borough Residential
-- [ ] **PS** Professional Service
-- [ ] **TC** Town Center
-- [ ] **V-1** Village Conservation
-- [ ] **V-2** Village Gateway
-
 ### Telford Borough
 
 Ordinance (American Legal): <https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning>
@@ -203,16 +172,6 @@ Upload the PDF.
 - [ ] **RC** Residential Conservation
 - [ ] **VC** Village Center
 - [ ] **VR** Village Residential
-
-### Trumbauersville Borough
-
-Ordinance (PDF): <https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf>
-
-Upload the PDF.
-
-- [ ] **CC** Central Commercial
-- [ ] **SRL** Suburban Residential Low
-- [ ] **SRM** Suburban Residential Medium
 
 ### Warrington Township
 
