@@ -79,7 +79,11 @@
  },
  "Penndel Borough": {
   "code": "https://ecode360.com/14501330",
-  "wholeCodeLink": true
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/14501364",
+   "label": "Open the Use Regulations, all districts"
+  }
  },
  "Perkasie Borough": {
   "code": "https://ecode360.com/10782907",

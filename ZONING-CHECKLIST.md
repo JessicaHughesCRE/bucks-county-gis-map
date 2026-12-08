@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 30 of 54 municipalities go straight to the district. 5 need a link per district; 19 need page numbers or links.
+**Progress:** 31 of 54 municipalities go straight to the district. 4 need a link per district; 19 need page numbers or links.
 
 ## How to fill in a municipality
 
@@ -10,9 +10,9 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (30)
+## Done: goes straight to the district (31)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, and Morrisville Borough's opens its Table of Land Uses on eCode360. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, and Penndel Borough's opens its Use Regulations on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -34,6 +34,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Newtown Township
 - [x] Nockamixon Township
 - [x] Northampton Township
+- [x] Penndel Borough (Use Regulations, all districts)
 - [x] Plumstead Township
 - [x] Quakertown Borough
 - [x] Sellersville Borough
@@ -45,25 +46,9 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 
-## Needs a link per district (5)
+## Needs a link per district (4)
 
 The county map has only one link for the whole code here, so the button opens the whole ordinance.
-
-### Penndel Borough
-
-Ordinance (eCode360): <https://ecode360.com/14501330>
-
-Paste each district's link.
-
-- [ ] **I** Industrial
-- [ ] **MB** Metropolitan Business
-- [ ] **OR** Open Recreation
-- [ ] **P** Professional
-- [ ] **R-1** Low Density Residential
-- [ ] **R-2** Moderate Density Residential
-- [ ] **R-3** Multi-Family Residential
-- [ ] **RC** Commercial - Retail
-- [ ] **SC** Commercial-Service
 
 ### Perkasie Borough
 
