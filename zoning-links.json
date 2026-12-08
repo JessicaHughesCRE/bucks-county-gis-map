@@ -119,6 +119,10 @@
  },
  "Upper Southampton Township": {
   "code": "https://ecode360.com/12736423",
-  "wholeCodeLink": true
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/12736459",
+   "label": "Open the Table of Use Regulations, all districts"
+  }
  }
 }

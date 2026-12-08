@@ -2,17 +2,17 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 34 of 54 municipalities go straight to the district. 1 needs a link per district; 19 need page numbers or links.
+**Progress:** 35 of 54 municipalities go straight to the district. 19 need page numbers or links.
 
 ## How to fill in a municipality
 
-- **eCode360, Municode, American Legal:** open the district's section (the part listing its permitted uses), copy the address from the browser bar, and paste it to Claude with the district code, like `R-1: https://ecode360.com/...`.
+- **eCode360, Municode, American Legal:** open the district's section (the part listing its permitted uses), copy the address from the browser bar, and paste it to Claude with the district code, like `R-1: https://ecode360.com/...`. A township-wide table of uses or use regulations section also works: one link covers every district.
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (34)
+## Done: goes straight to the district (35)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Silverdale Borough's opens its Table of Use Regulations on eCode360, and Tullytown Borough's opens its Use Regulations on eCode360. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, Morrisville Borough's opens its Table of Land Uses on eCode360, Penndel Borough's opens its Use Regulations on eCode360, Perkasie Borough's opens Article V, Zoning Districts, on eCode360 (each district's uses are in § 186-20), Silverdale Borough's opens its Table of Use Regulations on eCode360, Tullytown Borough's opens its Use Regulations on eCode360, and Upper Southampton Township's opens its Table of Use Regulations on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -44,31 +44,11 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Springfield Township (Article 4, Use Regulations, all districts)
 - [x] Tullytown Borough (Use Regulations, all districts)
 - [x] Upper Makefield Township
+- [x] Upper Southampton Township (Table of Use Regulations, all districts)
 - [x] Warminster Township
 - [x] Warwick Township
 - [x] West Rockhill Township
 - [x] Wrightstown Township
-
-## Needs a link per district (1)
-
-The county map has only one link for the whole code here, so the button opens the whole ordinance.
-
-### Upper Southampton Township
-
-Ordinance (eCode360): <https://ecode360.com/12736423>
-
-Paste each district's link.
-
-- [ ] **CC** Controlled Commercial
-- [ ] **CI** Campus Industrial
-- [ ] **LI** Limited Industrial
-- [ ] **R-1** Residential Conservation
-- [ ] **R-2** Low Density Residential
-- [ ] **R-3** Moderate Density Residential
-- [ ] **R-4** Moderately High Density Residential
-- [ ] **R-5** High Density Residential
-- [ ] **R-6** Highest Density Residential
-- [ ] **RS** Retail Service
 
 ## Needs page numbers or links (19)
 
