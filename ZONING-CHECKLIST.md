@@ -2,7 +2,7 @@
 
 When you click a parcel, the Zoning tab has a button that opens that township's or borough's zoning ordinance. This checklist tracks where the button already jumps straight to the clicked district's permitted uses, and where it still only opens the whole ordinance.
 
-**Progress:** 29 of 54 municipalities go straight to the district. 6 need a link per district; 19 need page numbers or links.
+**Progress:** 30 of 54 municipalities go straight to the district. 5 need a link per district; 19 need page numbers or links.
 
 ## How to fill in a municipality
 
@@ -10,9 +10,9 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 - **PDF ordinance:** upload the PDF to this repository (Add file, Upload files), named after the municipality, like `milford-zoning.pdf`. Claude finds each district's page and the table of uses, if there is one.
 - **Township website only:** find the zoning ordinance on the site and do whichever of the above fits.
 
-## Done: goes straight to the district (29)
+## Done: goes straight to the district (30)
 
-Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, and Springfield Township's opens Article 4, Use Regulations, on American Legal. The others use the county map's link for each district.
+Bedminster Township uses the ordinance PDF in this repository and also has a button for its Table of Use Regulations (every use, permitted or not, in every district). Hilltown Township's button opens its Table of Use Regulations on eCode360, Springfield Township's opens Article 4, Use Regulations, on American Legal, and Morrisville Borough's opens its Table of Land Uses on eCode360. The others use the county map's link for each district.
 
 - [x] Bedminster Township
 - [x] Bensalem Township
@@ -27,6 +27,7 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] Lower Makefield Township
 - [x] Lower Southampton Township
 - [x] Middletown Township
+- [x] Morrisville Borough (Table of Land Uses, all districts)
 - [x] New Britain Borough
 - [x] New Britain Township
 - [x] New Hope Borough
@@ -44,33 +45,9 @@ Bedminster Township uses the ordinance PDF in this repository and also has a but
 - [x] West Rockhill Township
 - [x] Wrightstown Township
 
-## Needs a link per district (6)
+## Needs a link per district (5)
 
 The county map has only one link for the whole code here, so the button opens the whole ordinance.
-
-### Morrisville Borough
-
-Ordinance (eCode360): <https://ecode360.com/6872394>
-
-Paste each district's link.
-
-- [ ] **C-1** Central Commercial
-- [ ] **C-2** Shopping Center
-- [ ] **C-3** Neighborhood Commercial
-- [ ] **C-4** Downtown
-- [ ] **CS-1** Community Service
-- [ ] **CS-2** Natural Lands Preservation
-- [ ] **I-1** Industrial
-- [ ] **I-2** Industrial/Technology
-- [ ] **LI** Light Industrial
-- [ ] **NPEH** Non-Profit Elderly Housing
-- [ ] **P-1** Professional
-- [ ] **R-1** Residential
-- [ ] **R-2** Residential
-- [ ] **R-3** Residential
-- [ ] **R-4** Residential
-- [ ] **R-2A** Residential
-- [ ] **RN** Riverview Neighborhood
 
 ### Penndel Borough
 

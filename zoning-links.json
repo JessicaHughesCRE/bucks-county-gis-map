@@ -71,7 +71,11 @@
  },
  "Morrisville Borough": {
   "code": "https://ecode360.com/6872394",
-  "wholeCodeLink": true
+  "wholeCodeLink": true,
+  "useTable": {
+   "url": "https://ecode360.com/attachment/336562/MO2399-465a%20Table%20465-17%20Land%20Uses.pdf",
+   "label": "Open Table 465-17, Table of Land Uses, all districts"
+  }
  },
  "Penndel Borough": {
   "code": "https://ecode360.com/14501330",
