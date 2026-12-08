@@ -54,7 +54,7 @@ Paste each district's link.
 
 - [ ] **AQRC** Aged Qualified Residential Community
 - [ ] **CR-1** Country Residential
-- [ ] **CR-2** Country Residential
+- [x] **CR-2** Country Residential: same uses as RR, so it uses RR's link (no link needed)
 - [ ] **HI** Heavy Industrial
 - [ ] **LI** Light Industrial
 - [ ] **MHP** Mobile Home Park
