@@ -203,6 +203,48 @@
    }
   }
  },
+ "Haycock Township": {
+  "source": "Zoning Ordinance, March 2025. Article IV has a section per district; Appendix A, the Table of Permitted Land Uses, comes after printed page 223, so its link uses the PDF page.",
+  "pdf": "https://haycocktownship.gov/wp-content/uploads/2025/11/Zoning-Ordinance-2025.pdf",
+  "pdfPageOffset": 6,
+  "aliases": {
+   "VC-1": "VC"
+  },
+  "useTable": {
+   "url": "https://haycocktownship.gov/wp-content/uploads/2025/11/Zoning-Ordinance-2025.pdf#page=235",
+   "label": "Open Appendix A, Table of Permitted Land Uses, all districts"
+  },
+  "districts": {
+   "RP": {
+    "page": 95,
+    "section": "406"
+   },
+   "RA": {
+    "page": 101,
+    "section": "407"
+   },
+   "VC": {
+    "page": 109,
+    "section": "408"
+   },
+   "SRH": {
+    "page": 115,
+    "section": "409"
+   },
+   "PC": {
+    "page": 123,
+    "section": "410"
+   },
+   "SC": {
+    "page": 129,
+    "section": "411"
+   },
+   "PI": {
+    "page": 135,
+    "section": "412"
+   }
+  }
+ },
  "Hilltown Township": {
   "code": "https://ecode360.com/11179636",
   "wholeCodeLink": true,
@@ -264,6 +306,16 @@
   "useTable": {
    "url": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf#page=70",
    "label": "Open Section 404, Table of Land Use Regulations, all districts"
+  }
+ },
+ "Langhorne Manor Borough": {
+  "source": "Zoning Ordinance of 1993 (scanned). One table, Section 404, lists every district's uses; there is no section per district. Ordinance 94-05-01 (1994) amended Section 403, Use Regulations.",
+  "pdf": "https://langhornemanor.org/document/zoning-code-1993/",
+  "pdfPageOffset": 7,
+  "wholeCodeLink": true,
+  "useTable": {
+   "page": 40,
+   "label": "Open Section 404, Table of Use Regulations, all districts"
   }
  },
  "Milford Township": {
