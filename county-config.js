@@ -44,10 +44,34 @@ window.COUNTY_CONFIG = {
   ownerInfo: [
     ['Owner', 'OWNER1'], ['Second owner', 'OWNER2'], ['In care of', 'CARE_OF'],
     ['Property address', 'ADDRESS'], ['Municipality', 'MUNICIPALI'], ['Parcel number', 'PARCEL_NUM'],
-    ['Deed area', 'DEED_AREA'], ['Land use', 'LAND_USE_C'], ['County record updated', 'MODIFY_DAT']
+    ['Deed area', 'DEED_AREA'], ['Land use', 'LAND_USE_C'],
+    ['Assessed land value', 'LAND_VALUE'], ['Assessed building value', 'BUILDING_V'], ['Total assessed value', 'TOTAL_VALU'],
+    ['County record updated', 'MODIFY_DAT']
   ],
+  // A line shown under the owner details (leave '' for none).
+  ownerInfoNote: 'Assessed values are the county\'s values for figuring property taxes, based on 1972 prices. They are not market value.',
   moneyFields: ['LAND_VALUE', 'BUILDING_V', 'TOTAL_VALU'],  // shown as dollars
   dateFields: ['MODIFY_DAT'],                                // shown as dates
+
+  // The layer and field that name each parcel's school district (leave match '' if the county has none).
+  schoolDistrict: { match: 'School Districts', field: 'Name' },
+
+  // More county layers people can turn on in the layer list. Each is drawn by the county's map service in the colors
+  // given here. 'info' lists [label, field] shown in a parcel's window when the layer is on and covers that spot.
+  // 'colorField' and 'colors' color shapes by a field's value instead of one color.
+  extraLayers: [
+    { label: 'School districts', match: 'School Districts', color: '#7c3aed', fillOpacity: 0, width: 2.5,
+      info: [['School district', 'Name']] },
+    { label: 'Preserved farmland and open space', match: 'Preserved Parcels', color: '#15803d', fillOpacity: 0.35,
+      info: [['Preserved as', 'Type'], ['Preserved acres', 'Acreage']] },
+    { label: 'Municipal parks and open space', match: 'Municipal Parks Open Space', color: '#0891b2', fillOpacity: 0.35,
+      info: [['Park or open space', 'Park_Name_']] },
+    { label: 'Steep slopes', match: 'Steep Slopes', minZoom: 13, fillOpacity: 0.45, width: 0,
+      colorField: 'SlopeCode', colors: { '2': ['#facc15', '8-15%'], '3': ['#f97316', '15-25%'], '4': ['#b91c1c', '25% or more'] },
+      info: [['Steep slope (percent)', 'SlopePerce']] },
+    { label: 'Proposed developments', match: 'Proposed Developments', color: '#db2777', fillOpacity: 0.25, dashed: true,
+      info: [['Proposed development', 'Proposal'], ['Applicant', 'Applicant'], ['Review stage', 'SubLevel'], ['Year', 'Year'], ['County review letter', 'ReviewLett']] }
+  ],
 
   // The Census layer for the township and borough outlines. In most of the Northeast and Midwest this is
   // 'County Subdivisions'. Where towns are incorporated places instead, use 'Incorporated Places'.
