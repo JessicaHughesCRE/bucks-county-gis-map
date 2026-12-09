@@ -183,6 +183,8 @@
   map.createPane('county').style.zIndex = 440;
   map.createPane('results').style.zIndex = 425;
   map.createPane('flood').style.zIndex = 415;
+  map.createPane('zip').style.zIndex = 435;
+  map.getPane('zip').style.pointerEvents = 'none';
   map.getPane('flood').style.pointerEvents = 'none';
 
   // ---------- Styling ----------
@@ -922,6 +924,8 @@
     var midLayer = L.layerGroup().addTo(map);
     var resultsLayer = null;
     var searchTimer = null;
+    var zipCode = '';           // ZIP code the search is limited to, if any
+    var zipLayer = null;        // its outline (U.S. Census ZIP Code Tabulation Area)
     var AREA_COLOR = '#1d6fd8';
 
     var control = L.control({ position: 'topright' });
@@ -958,7 +962,7 @@
     var message = box.querySelector('.msg');
     var resultsBox = box.querySelector('.results');
 
-    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, or an address starting with the house number, such as 55 E Court St. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
+    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, an address starting with the house number, such as 55 E Court St, or a ZIP code. Add a ZIP code to a word or address to search only that ZIP. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
     function setMessage(text) { message.textContent = text; }
     function hasSelection() { return Object.keys(selected).length > 0; }
     function activeArea() { return (drawnArea && !areaExcluded) ? drawnArea : null; }
@@ -1017,6 +1021,7 @@
     function renderChips() {
       chipsBox.innerHTML = '';
       if (countyMode) { addChip('Entire county', function () { setCountyMode(false); setMessage(IDLE_HINT); }); }
+      if (zipCode) { addChip('ZIP ' + zipCode, function () { clearZip(); setMessage('ZIP code removed. ' + IDLE_HINT); }); }
       Object.keys(selected).sort().forEach(function (name) {
         addChip(String(name).trim(), function () { toggleTown(name); });
       });
@@ -1399,10 +1404,10 @@
               var center = L.geoJSON(hit.feature).getBounds().getCenter();
               if (!areaBounds.contains(center)) { return false; }
             }
-            return true;
+            return insideZip(hit.feature);
           });
           if (!hits.length) {
-            setMessage('No parcel found with that address' + (hasSelection() ? ' in the selected townships' : '') +
+            setMessage('No parcel found with that address' + (hasSelection() ? ' in the selected townships' : '') + (zipCode ? ' in ZIP ' + zipCode : '') +
               '. Check the house number and street name, or try just the number and street, like 55 Court.');
             return;
           }
@@ -1474,11 +1479,90 @@
       return L.latLng(list[0].lat + (list[2].lat - list[0].lat) * 0.05, list[0].lng + (list[2].lng - list[0].lng) * 0.05);
     }
 
+    // ----- ZIP codes -----
+    // A 5-digit number typed in the search (not an address's house number) is a ZIP code. Its outline comes from the
+    // U.S. Census Bureau's ZIP Code Tabulation Areas, which closely follow the Postal Service's ZIP code areas.
+    var CENSUS_ZIPS = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer';
+    var zipLayerId = null;
+    // Splits the search into its ZIP code and the rest. A 5-digit number at the start is a house number when a street
+    // follows ("10001 Easton Rd"), and a ZIP code otherwise ("18940 industrial").
+    function splitZip(text) {
+      var words = String(text || '').split(/[\s,]+/).filter(Boolean);
+      var isZip = function (word) { return /^\d{5}(-\d{4})?$/.test(word); };
+      var isStreetWord = function (word) {
+        var lower = word.toLowerCase().replace(/\.$/, '');
+        return !!STREET_WORDS[lower] || /^(st|ave|rd|dr|ln|ct|cir|blvd|pl|ter|hwy|pkwy|pike|way|trl|aly|sq)$/.test(lower);
+      };
+      var zip = '', rest = [];
+      words.forEach(function (word, index) {
+        var houseNumber = index === 0 && words.slice(1).some(isStreetWord);
+        if (!zip && isZip(word) && !houseNumber) { zip = word.slice(0, 5); } else { rest.push(word); }
+      });
+      return { zip: zip, rest: rest.join(' ') };
+    }
+    function clearZip() {
+      if (zipLayer) { map.removeLayer(zipLayer); zipLayer = null; }
+      zipCode = '';
+      renderChips();
+    }
+    function loadZip(zip, done) {
+      function query() {
+        var q = L.esri.query({ url: CENSUS_ZIPS + '/' + zipLayerId }).where("ZCTA5='" + zip + "'").fields(['ZCTA5']);
+        q.params.maxAllowableOffset = 0.0002;  // a lighter outline is plenty for searching
+        q.run(function (error, fc) {
+          if (error || !fc) { setMessage('The ZIP code lookup could not finish. Please try again in a moment.'); done(false); return; }
+          if (!fc.features || !fc.features.length) { setMessage('ZIP code ' + zip + ' was not found. Check the number and try again.'); done(false); return; }
+          clearZip();
+          zipCode = zip;
+          zipLayer = L.geoJSON(fc, { pane: 'zip', interactive: false,
+            style: function () { return { color: '#6d28d9', weight: 3, dashArray: '8 6', fill: true, fillColor: '#6d28d9', fillOpacity: 0.06, interactive: false }; } }).addTo(map);
+          renderChips();
+          done(true);
+        });
+      }
+      if (zipLayerId != null) { query(); return; }
+      setMessage('Looking up ZIP code ' + zip + '...');
+      fetch(CENSUS_ZIPS + '/layers?f=json').then(function (response) { return response.json(); }).then(function (data) {
+        (data.layers || []).forEach(function (layer) { if (zipLayerId == null && /ZIP Code Tabulation Areas/i.test(layer.name)) { zipLayerId = layer.id; } });
+        if (zipLayerId == null) { throw new Error('no ZIP layer'); }
+        query();
+      }).catch(function () { setMessage('The ZIP code lookup could not finish. Please try again in a moment.'); done(false); });
+    }
+    // About what share of a district lies inside the ZIP: sample a grid of points across each of its shapes.
+    function zipShare(layers) {
+      var inDistrict = 0, inZip = 0, GRID = 8;
+      layers.forEach(function (layer) {
+        var b = layer.getBounds();
+        for (var i = 0; i < GRID; i++) {
+          for (var j = 0; j < GRID; j++) {
+            var pt = L.latLng(b.getSouth() + (i + 0.5) / GRID * (b.getNorth() - b.getSouth()), b.getWest() + (j + 0.5) / GRID * (b.getEast() - b.getWest()));
+            if (!pointInsideLayer(layer, pt)) { continue; }
+            inDistrict += 1;
+            var hit = false;
+            zipLayer.eachLayer(function (z) { if (!hit && pointInsideLayer(z, pt)) { hit = true; } });
+            if (hit) { inZip += 1; }
+          }
+        }
+      });
+      return inDistrict ? inZip / inDistrict : 0;
+    }
+    function insideZip(feature) {
+      if (!zipLayer) { return true; }
+      var center = L.geoJSON(feature).getBounds().getCenter();
+      var inside = false;
+      zipLayer.eachLayer(function (layer) { if (!inside && pointInsideLayer(layer, center)) { inside = true; } });
+      return inside;
+    }
+
     function runSearch() {
       clearResults();
-      if (looksLikeAddress(input.value)) { runAddressSearch(input.value); return; }
-      var area = activeArea();
-      var queryWords = tokenize(input.value).filter(function (word) { return STOP_WORDS.indexOf(word) < 0; });
+      // A ZIP code in the search limits it to that ZIP: look up its outline first, then search.
+      var parts = splitZip(input.value);
+      if (parts.zip && parts.zip !== zipCode) { loadZip(parts.zip, function (ok) { if (ok) { runSearch(); } }); return; }
+      if (looksLikeAddress(parts.rest)) { runAddressSearch(parts.rest); return; }
+      var area = activeArea() || zipLayer;
+      var areaName = activeArea() ? 'inside your area' : (zipLayer ? 'in ZIP ' + zipCode : '');
+      var queryWords = tokenize(parts.rest).filter(function (word) { return STOP_WORDS.indexOf(word) < 0; });
       if (!queryWords.length && !hasSelection() && !area && !countyMode) {
         setMessage('Type a word, click townships or the whole county on the map, or draw an area first. ' + IDLE_HINT);
         return;
@@ -1527,14 +1611,28 @@
           }
         }).addTo(map);
 
+        // In a ZIP search, leave out districts that only touch the ZIP's edge, and count the acres inside it.
+        var zipMode = zipLayer && !activeArea();
+        if (zipMode) {
+          entries = entries.filter(function (entry) {
+            entry.zipShare = zipShare(entry.layers);
+            if (entry.zipShare > 0) { return true; }
+            entry.layers.forEach(function (layer) { resultsLayer.removeLayer(layer); });
+            return false;
+          });
+        }
         if (!entries.length) {
-          setMessage(area ? 'No matching zoning found inside your drawn area.' : 'No matching zoning shapes found.');
+          setMessage(area ? 'No matching zoning found ' + areaName + '.' : 'No matching zoning shapes found.');
           return;
         }
-        entries.sort(function (a, b) { return (b.score - a.score) || a.muni.localeCompare(b.muni) || a.abbr.localeCompare(b.abbr); });
+        entries.sort(function (a, b) {
+          // In a ZIP search, the districts with the most land in the ZIP come first.
+          var bySize = zipMode ? (b.acres * b.zipShare) - (a.acres * a.zipShare) : 0;
+          return (b.score - a.score) || bySize || a.muni.localeCompare(b.muni) || a.abbr.localeCompare(b.abbr);
+        });
         var towns = {};
         entries.forEach(function (entry) { towns[entry.muni] = true; });
-        var note = entries.length + ' zoning districts in ' + Object.keys(towns).length + ' municipalities' + (area ? ' inside your area' : '') + '. Hover over a result to highlight it, or click it to zoom to it.';
+        var note = entries.length + ' zoning districts in ' + Object.keys(towns).length + ' municipalities' + (area ? ' ' + areaName : '') + '. Hover over a result to highlight it, or click it to zoom to it.';
         if (response && response.exceededTransferLimit) { note += ' The county limits how many shapes load at once, so select fewer townships or draw a smaller area to see everything.'; }
         setMessage(note);
 
@@ -1542,7 +1640,9 @@
           var row = document.createElement('div');
           row.className = 'result';
           row.innerHTML = '<strong>' + esc(entry.abbr) + '</strong> ' + esc(entry.name) + '<br><small>' + esc(entry.muni) +
-            (entry.gen ? ' - ' + esc(entry.gen) : '') + ' - ' + Math.round(entry.acres) + ' acres</small>';
+            (entry.gen ? ' - ' + esc(entry.gen) : '') + ' - ' +
+            (zipMode && entry.zipShare < 0.97 ? 'about ' + Math.max(1, Math.round(entry.acres * entry.zipShare)) + ' of ' + Math.round(entry.acres) + ' acres in this ZIP'
+                                              : Math.round(entry.acres) + ' acres') + '</small>';
           row.addEventListener('mouseenter', function () { emphasize(entry, true); });
           row.addEventListener('mouseleave', function () { emphasize(entry, false); });
           row.addEventListener('click', function () { focusEntry(entry); });
@@ -1566,6 +1666,7 @@
       clearTimeout(searchTimer);
       clearResults();
       clearArea();
+      clearZip();
       selected = {};
       applySelectionStyle();
       renderChips();
