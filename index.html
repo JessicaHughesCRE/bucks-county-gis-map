@@ -66,12 +66,21 @@
   .hazard .risk-moderate { color: #9a5b00; font-weight: 600; }
   .hazard .risk-low { color: #1f6f3a; font-weight: 600; }
   .leaflet-container .hazard a { color: #1d5fa8; }
-  .floodlegend { background: rgba(255,255,255,0.95); padding: 6px 8px; border-radius: 4px; font-size: 0.78rem; line-height: 1.5; box-shadow: 0 1px 4px rgba(0,0,0,0.25); max-width: 220px; }
-  .floodlegend strong { display: block; margin-bottom: 2px; }
-  .floodlegend i { display: inline-block; width: 16px; height: 12px; margin-right: 6px; border: 1px solid #9aa5b1; vertical-align: middle; background-color: #f3efe9; }
+  .floodlegend { background: rgba(255,255,255,0.95); padding: 4px 6px; border-radius: 4px; font-size: 0.7rem; line-height: 1.4; box-shadow: 0 1px 4px rgba(0,0,0,0.25); width: 190px; box-sizing: border-box; }
+  .floodlegend .khead, .leaflet-control-layers .khead { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 600; }
+  .floodlegend .kbody { max-height: 120px; overflow-y: auto; margin-top: 2px; }
+  .floodlegend.collapsed .kbody { display: none; }
+  .ktoggle { flex: none; width: 18px; height: 18px; padding: 0; border: 1px solid #17324d; background: #fff; color: #17324d; border-radius: 3px; font: inherit; font-size: 0.8rem; line-height: 1; cursor: pointer; }
+  .floodlegend i { display: inline-block; width: 13px; height: 10px; margin-right: 5px; border: 1px solid #9aa5b1; vertical-align: middle; background-color: #f3efe9; }
   .floodlegend i b { display: block; width: 100%; height: 100%; opacity: 0.5; }
   .floodlegend .far { color: #8a3b00; }
-  .floodlegend .what { color: #4a5a6a; margin-top: 4px; font-size: 0.74rem; line-height: 1.35; }
+  .floodlegend .what { color: #4a5a6a; margin-top: 3px; font-size: 0.66rem; line-height: 1.3; }
+  /* The layer list: smaller, scrolls when long, and folds away with its button. */
+  .leaflet-control-layers.layerbox { font-size: 0.74rem; padding: 4px 6px 4px 4px; }
+  .leaflet-control-layers.layerbox .khead { padding: 0 0 2px 2px; }
+  .leaflet-control-layers.layerbox .leaflet-control-layers-list { max-height: 32vh; overflow-y: auto; }
+  .leaflet-control-layers.layerbox.folded .leaflet-control-layers-list { display: none; }
+  .leaflet-control-layers.layerbox label { margin: 1px 0; }
   .leaflet-control-layers small.keynote { color: #5a6876; font-size: 0.72rem; margin-left: 2px; }
   .sheetwrap { position: fixed; inset: 0; z-index: 3000; background: #e9eef3; overflow: auto; }
   .sheet { background: #fff; color: #1b2733; max-width: 7.5in; margin: 16px auto; padding: 20px 28px; font-size: 13px; box-shadow: 0 1px 6px rgba(0,0,0,0.2); }
@@ -108,6 +117,9 @@
     .sheet .mapbox { width: 82%; margin: 4px auto 0; }
     .sheet .note { margin-top: 10px; font-size: 9.5px; }
   }
+  .leaflet-control-layers i.sw { display: inline-block; width: 12px; height: 10px; margin: 0 4px 0 2px; border: 2px solid; vertical-align: -1px; box-sizing: border-box; }
+  .info .extras { margin-top: 6px; }
+  .info .extras th { width: 45%; }
   .zoomhint { background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
 </style>
 </head>
@@ -176,6 +188,24 @@
   ]);
   streets.addTo(map);
   var layerControl = L.control.layers({ 'Street map': streets, 'Satellite with roads': satellite }, {}, { collapsed: false, position: 'bottomleft' }).addTo(map);
+  (function () {
+    var box = layerControl.getContainer();
+    box.classList.add('layerbox');
+    var head = L.DomUtil.create('div', 'khead');
+    head.appendChild(document.createTextNode('Map layers'));
+    var toggle = L.DomUtil.create('button', 'ktoggle', head);
+    toggle.type = 'button';
+    box.insertBefore(head, box.firstChild);
+    function setFolded(folded) {
+      box.classList.toggle('folded', folded);
+      toggle.textContent = folded ? '+' : '\u2212';
+      toggle.title = folded ? 'Show the layer list' : 'Hide the layer list';
+      toggle.setAttribute('aria-label', toggle.title);
+    }
+    setFolded(false);
+    toggle.addEventListener('click', function () { setFolded(!box.classList.contains('folded')); });
+    L.DomEvent.disableScrollPropagation(box);
+  })();
 
   // Draw order: zoning and parcels share one pane, boundaries sit on top and let clicks pass through.
   map.createPane('dataPane').style.zIndex = 410;
@@ -184,6 +214,8 @@
   map.createPane('results').style.zIndex = 425;
   map.createPane('flood').style.zIndex = 415;
   map.createPane('zip').style.zIndex = 435;
+  map.createPane('extra').style.zIndex = 412;
+  map.getPane('extra').style.pointerEvents = 'none';
   map.getPane('zip').style.pointerEvents = 'none';
   map.getPane('flood').style.pointerEvents = 'none';
 
@@ -258,6 +290,7 @@
     if (MONEY_FIELDS.indexOf(key) >= 0 && typeof value === 'number') { return '$' + value.toLocaleString('en-US'); }
     if (DATE_FIELDS.indexOf(key) >= 0 && typeof value === 'number') { return new Date(value).toLocaleDateString('en-US'); }
     if (key === Z.acres && typeof value === 'number') { return value.toFixed(2); }
+    if (typeof value === 'number' && !Number.isInteger(value)) { return value.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
     return String(value).trim();
   }
   function tableFrom(fields, props) {
@@ -579,7 +612,7 @@
   // ---------- Printable one-page parcel summary ----------
   // Covers the map with a page of the parcel's owner details, zoning, flood zone and a small map,
   // ready to print or save as PDF. Only this page prints.
-  function printSummary(parcel, zone) {
+  function printSummary(parcel, zone, extras) {
     var props = parcel.properties || {};
     var address = String(props[P.address] || '').trim();
     var muni = String(props[P.municipality] || '').trim();
@@ -611,7 +644,7 @@
     drawSummaryMap(document, add('div', '', 'mapbox'), parcel);
 
     add('h2', 'Owner and parcel');
-    add('div', tableFrom(OWNER_FIELDS, props) || '<p>No owner details on file for this parcel.</p>');
+    add('div', (tableFrom(OWNER_FIELDS, props) || '<p>No owner details on file for this parcel.</p>') + extrasTable(extras) + ownerNoteHtml(props));
 
     add('h2', 'Zoning');
     if (zone) {
@@ -635,7 +668,8 @@
 
     add('p', 'Public records from ' + esc(CFG.countyName || 'the county') + ', FEMA and the U.S. Census Bureau, looked up ' + esc(new Date().toLocaleString('en-US')) +
       '. For reference only: not a survey, title search, official zoning determination, flood determination or insurance rating. ' +
-      'Verify zoning with the municipality before relying on it.', 'note');
+      'Verify zoning with the municipality before relying on it.' +
+      (props[P.parcelNumber] ? ' Online: ' + esc(parcelLink(props[P.parcelNumber])) : ''), 'note');
     wrap.scrollTop = 0;
   }
 
@@ -680,7 +714,23 @@
     box.insertAdjacentHTML('beforeend', svg);
   }
 
-  function buildPopup(parcelFc, zoningFc) {
+  // School district and the turned-on extra layers at the clicked spot, as table rows.
+  function extrasTable(extras) {
+    var html = '';
+    (extras || []).forEach(function (row) {
+      var value = String(row[1] == null ? '' : row[1]).trim();
+      if (!value) { return; }
+      var cell = isWebLink(value) ? '<a href="' + esc(value) + '" target="_blank" rel="noopener">Open</a>' : esc(value);
+      html += '<tr><th>' + esc(row[0]) + '</th><td>' + cell + '</td></tr>';
+    });
+    return html ? '<table class="extras">' + html + '</table>' : '';
+  }
+  function ownerNoteHtml(props) {
+    var hasMoney = MONEY_FIELDS.some(function (key) { return props[key] != null && props[key] !== ''; });
+    return CFG.ownerInfoNote && hasMoney ? '<p class="linknote">' + esc(CFG.ownerInfoNote) + '</p>' : '';
+  }
+
+  function buildPopup(parcelFc, zoningFc, extras) {
     var parcel = parcelFc && parcelFc.features && parcelFc.features[0];
     var zone = zoningFc && zoningFc.features && zoningFc.features[0];
 
@@ -695,15 +745,32 @@
     zoningPane.hidden = true;
 
     ownerPane.innerHTML = parcel
-      ? (tableFrom(OWNER_FIELDS, parcel.properties) || '<p>No owner details on file for this parcel.</p>')
-      : '<p>Zoom in and click directly on a parcel to see its owner details.</p>';
+      ? (tableFrom(OWNER_FIELDS, parcel.properties) || '<p>No owner details on file for this parcel.</p>') + extrasTable(extras) + ownerNoteHtml(parcel.properties)
+      : '<p>Zoom in and click directly on a parcel to see its owner details.</p>' + extrasTable(extras);
     if (parcel && parcel.geometry) {
       addHazardButton(ownerPane, parcel);
       var printButton = L.DomUtil.create('button', 'linkbtn', ownerPane);
       printButton.type = 'button';
       printButton.textContent = 'Print parcel summary';
       L.DomEvent.disableClickPropagation(printButton);
-      printButton.addEventListener('click', function () { printSummary(parcel, zone); });
+      printButton.addEventListener('click', function () { printSummary(parcel, zone, extras); });
+      var number = parcel.properties[P.parcelNumber];
+      if (number) {
+        var copyButton = L.DomUtil.create('button', 'linkbtn', ownerPane);
+        copyButton.type = 'button';
+        copyButton.textContent = 'Copy link to this parcel';
+        copyButton.style.marginLeft = '6px';
+        L.DomEvent.disableClickPropagation(copyButton);
+        copyButton.addEventListener('click', function () {
+          var link = parcelLink(number);
+          function done() { copyButton.textContent = 'Link copied'; setTimeout(function () { copyButton.textContent = 'Copy link to this parcel'; }, 2500); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(done, function () { window.prompt('Copy this link:', link); });
+          } else {
+            window.prompt('Copy this link:', link);
+          }
+        });
+      }
     }
 
     var zoningHtml = zone
@@ -727,6 +794,28 @@
     return root;
   }
 
+  // Is the point inside the parcel's outline? (ray casting on the first ring of each polygon)
+  function pointInsideLayer(layer, latlng) {
+    var rings = layer.getLatLngs();
+    function flatten(list) { return Array.isArray(list[0]) ? [].concat.apply([], list.map(flatten)) : [list]; }
+    return flatten(rings).some(function (ring) {
+      var inside = false;
+      for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        var a = ring[i], b = ring[j];
+        if (((a.lat > latlng.lat) !== (b.lat > latlng.lat)) &&
+            (latlng.lng < (b.lng - a.lng) * (latlng.lat - a.lat) / (b.lat - a.lat) + a.lng)) { inside = !inside; }
+      }
+      return inside;
+    });
+  }
+  function firstVertex(layer) {
+    var list = layer.getLatLngs();
+    while (Array.isArray(list) && Array.isArray(list[0])) { list = list[0]; }
+    if (!list || list.length < 3) { return null; }
+    // A point just inside the first corner, nudged toward the third corner.
+    return L.latLng(list[0].lat + (list[2].lat - list[0].lat) * 0.05, list[0].lng + (list[2].lng - list[0].lng) * 0.05);
+  }
+
   var layerIds = {};
   var parcelHighlight = null;
   function clearParcelHighlight() {
@@ -738,13 +827,17 @@
     if (map.getZoom() < PARCEL_MIN_ZOOM) { return; }
     if (layerIds.parcel == null && layerIds.zoning == null) { return; }
     var parts = { parcel: null, zoning: null };
+    var extraRows = {};   // by layer, so they list in the same order every time
     var waiting = 0;
     function finish() {
       waiting -= 1;
       if (waiting > 0) { return; }
-      L.popup({ minWidth: 280, maxWidth: 360 }).setLatLng(e.latlng).setContent(buildPopup(parts.parcel, parts.zoning)).openOn(map);
+      var extras = [];
+      Object.keys(extraRows).sort().forEach(function (key) { extras = extras.concat(extraRows[key]); });
+      L.popup({ minWidth: 280, maxWidth: 360 }).setLatLng(e.latlng).setContent(buildPopup(parts.parcel, parts.zoning, extras)).openOn(map);
       clearParcelHighlight();
       var chosen = parts.parcel && parts.parcel.features && parts.parcel.features[0];
+      setParcelHash(chosen && chosen.properties[P.parcelNumber]);
       if (chosen) {
         parcelHighlight = L.geoJSON(chosen, { pane: 'results', style: function () {
           return { color: '#1d6fd8', weight: 3, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.3, interactive: false };
@@ -759,7 +852,102 @@
         .returnGeometry(name === 'parcel')
         .run(function (error, fc) { parts[name] = error ? null : fc; finish(); });
     });
+    // The school district always; the extra layers only when turned on.
+    var asks = [];
+    if (layerIds.school != null && CFG.schoolDistrict) { asks.push({ key: '0', id: layerIds.school, info: [['School district', CFG.schoolDistrict.field]] }); }
+    extraLayerList.forEach(function (item, index) {
+      if (!map.hasLayer(item.layer) || !item.cfg.info || item.id === layerIds.school) { return; }
+      asks.push({ key: String(index + 1).padStart(3, '0'), id: item.id, info: item.cfg.info });
+    });
+    asks.forEach(function (ask) {
+      waiting += 1;
+      L.esri.query({ url: BASE + '/' + ask.id }).intersects(e.latlng)
+        .fields(ask.info.map(function (pair) { return pair[1]; })).returnGeometry(false)
+        .run(function (error, fc) {
+          var rows = [];
+          ((!error && fc && fc.features) || []).slice(0, 3).forEach(function (f) {
+            ask.info.forEach(function (pair) { rows.push([pair[0], formatValue(pair[1], f.properties[pair[1]])]); });
+          });
+          extraRows[ask.key] = rows;
+          finish();
+        });
+    });
   });
+
+  // ---------- Links to a parcel (the page address ends in #parcel=<number>) ----------
+  function parcelLink(number) {
+    return window.location.href.replace(/#.*$/, '') + '#parcel=' + encodeURIComponent(number);
+  }
+  function setParcelHash(number) {
+    if (!window.history || !history.replaceState) { return; }
+    var url = number ? parcelLink(number) : window.location.href.replace(/#.*$/, '');
+    if (url !== window.location.href) { history.replaceState(null, '', url); }
+  }
+  map.on('popupclose', function () { if (/^#parcel=/.test(window.location.hash)) { setParcelHash(''); } });
+  // Opens the parcel named in the page address, if any.
+  function openParcelFromHash() {
+    var match = window.location.hash.match(/^#parcel=(.+)$/);
+    if (!match || layerIds.parcel == null) { return; }
+    var number = decodeURIComponent(match[1]);
+    L.esri.query({ url: BASE + '/' + layerIds.parcel }).where(P.parcelNumber + '=' + sqlText(number)).limit(1)
+      .run(function (error, fc) {
+        var feature = !error && fc && fc.features && fc.features[0];
+        if (!feature) { showStatus('Parcel ' + number + ' from the link was not found.', true); return; }
+        var shape = L.geoJSON(feature).getLayers()[0];
+        var bounds = shape.getBounds();
+        var point = bounds.getCenter();
+        if (!pointInsideLayer(shape, point)) { point = firstVertex(shape) || point; }
+        var opened = false;
+        function open() { if (opened) { return; } opened = true; map.off('moveend', open); map.fire('click', { latlng: point }); }
+        map.once('moveend', open);
+        map.setView(bounds.getCenter(), Math.max(PARCEL_MIN_ZOOM, Math.min(18, map.getBoundsZoom(bounds.pad(0.3)))));
+        setTimeout(open, 800);  // in case the map was already there and did not move
+      });
+  }
+  window.addEventListener('hashchange', openParcelFromHash);
+
+  // ---------- More county layers (county-config.js extraLayers), drawn by the county's map service ----------
+  var extraLayerList = [];
+  function rgba(hex, alpha) {
+    var h = String(hex || '#000000').replace('#', '');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), Math.round(255 * alpha)];
+  }
+  function fillSymbol(color, cfg) {
+    var width = cfg.width == null ? 1.5 : cfg.width;
+    return {
+      type: 'esriSFS', style: cfg.fillOpacity ? 'esriSFSSolid' : 'esriSFSNull', color: rgba(color, cfg.fillOpacity || 0),
+      outline: width ? { type: 'esriSLS', style: cfg.dashed ? 'esriSLSDash' : 'esriSLSSolid', color: rgba(color, 1), width: width } : null
+    };
+  }
+  function swatch(color, cfg) {
+    return '<i class="sw" style="border-color:' + color + ';background:' + (cfg.fillOpacity ? color : 'transparent') +
+      (cfg.dashed ? ';border-style:dashed' : '') + '"></i>';
+  }
+  function addExtraLayers(find, matcher) {
+    (CFG.extraLayers || []).forEach(function (cfg) {
+      var found = find(matcher(cfg));
+      if (!found) { return; }
+      var renderer, label;
+      if (cfg.colorField && cfg.colors) {
+        var keys = Object.keys(cfg.colors);
+        renderer = { type: 'uniqueValue', field1: cfg.colorField, uniqueValueInfos: keys.map(function (value) {
+          return { value: value, label: cfg.colors[value][1], symbol: fillSymbol(cfg.colors[value][0], cfg) };
+        }) };
+        label = esc(cfg.label) + ' <small class="keynote">' + keys.map(function (value) {
+          return swatch(cfg.colors[value][0], { fillOpacity: 1 }) + esc(cfg.colors[value][1]);
+        }).join(' ') + (cfg.minZoom ? ' (zoom in to see)' : '') + '</small>';
+      } else {
+        renderer = { type: 'simple', symbol: fillSymbol(cfg.color, cfg) };
+        label = swatch(cfg.color, cfg) + esc(cfg.label);
+      }
+      var layer = L.esri.dynamicMapLayer({
+        url: BASE, pane: 'extra', minZoom: cfg.minZoom || 0, format: 'png32',
+        dynamicLayers: [{ id: found.id, source: { type: 'mapLayer', mapLayerId: found.id }, drawingInfo: { renderer: renderer } }]
+      });
+      extraLayerList.push({ cfg: cfg, id: found.id, layer: layer });
+      layerControl.addOverlay(layer, label);
+    });
+  }
 
   // ---------- Find the county layers by name, then draw them ----------
   fetch(BASE + '/layers?f=pjson')
@@ -802,7 +990,13 @@
         }).addTo(map);
       }
       Object.keys(overlays).forEach(function (name) { layerControl.addOverlay(overlays[name], name); });
+      if (CFG.schoolDistrict && CFG.schoolDistrict.match) {
+        var school = find(matcher(CFG.schoolDistrict));
+        if (school) { layerIds.school = school.id; }
+      }
+      addExtraLayers(find, matcher);
       addFloodLayer();
+      openParcelFromHash();
     })
     .catch(function () {
       showStatus('Could not reach the county map service. Check your internet connection, then reload the page.', true);
@@ -1457,28 +1651,6 @@
           }
         });
     }
-    // Is the point inside the parcel's outline? (ray casting on the first ring of each polygon)
-    function pointInsideLayer(layer, latlng) {
-      var rings = layer.getLatLngs();
-      function flatten(list) { return Array.isArray(list[0]) ? [].concat.apply([], list.map(flatten)) : [list]; }
-      return flatten(rings).some(function (ring) {
-        var inside = false;
-        for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-          var a = ring[i], b = ring[j];
-          if (((a.lat > latlng.lat) !== (b.lat > latlng.lat)) &&
-              (latlng.lng < (b.lng - a.lng) * (latlng.lat - a.lat) / (b.lat - a.lat) + a.lng)) { inside = !inside; }
-        }
-        return inside;
-      });
-    }
-    function firstVertex(layer) {
-      var list = layer.getLatLngs();
-      while (Array.isArray(list) && Array.isArray(list[0])) { list = list[0]; }
-      if (!list || list.length < 3) { return null; }
-      // A point just inside the first corner, nudged toward the third corner.
-      return L.latLng(list[0].lat + (list[2].lat - list[0].lat) * 0.05, list[0].lng + (list[2].lng - list[0].lng) * 0.05);
-    }
-
     // ----- ZIP codes -----
     // A 5-digit number typed in the search (not an address's house number) is a ZIP code. Its outline comes from the
     // U.S. Census Bureau's ZIP Code Tabulation Areas, which closely follow the Postal Service's ZIP code areas.
@@ -1731,10 +1903,25 @@
       var legend = L.control({ position: 'bottomright' });
       legend.onAdd = function () {
         var div = L.DomUtil.create('div', 'floodlegend');
+        var head = L.DomUtil.create('div', 'khead', div);
+        head.appendChild(document.createTextNode('Flood zones (FEMA)'));
+        var toggle = L.DomUtil.create('button', 'ktoggle', head);
+        toggle.type = 'button';
+        var body = L.DomUtil.create('div', 'kbody', div);
+        function setFolded(folded) {
+          div.classList.toggle('collapsed', folded);
+          toggle.textContent = folded ? '+' : '\u2212';
+          toggle.title = folded ? 'Show the flood key' : 'Hide the flood key';
+          toggle.setAttribute('aria-label', toggle.title);
+        }
+        setFolded(false);
+        toggle.addEventListener('click', function () { setFolded(!div.classList.contains('collapsed')); });
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
         function update() {
           // Swatches are see-through like the layer, and the floodway is striped as FEMA draws it.
           function swatch(css) { return '<i><b style="' + css + '"></b></i>'; }
-          div.innerHTML = '<strong>Flood zones (FEMA)</strong>' +
+          body.innerHTML = '' +
             '<div>' + swatch('background:rgb(0,230,255)') + 'High risk (100-year flood)</div>' +
             '<div>' + swatch('background:repeating-linear-gradient(-45deg,rgb(255,0,0) 0 2px,transparent 2px 5px);opacity:0.75') + 'Floodway (red stripes)</div>' +
             '<div>' + swatch('background:rgb(255,128,0)') + 'Moderate risk (500-year flood)</div>' +
