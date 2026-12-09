@@ -89,6 +89,13 @@
   var BASE = 'https://services.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer';
   // FEMA's public National Flood Hazard Layer. The button asks it each time, so it always shows FEMA's current maps.
   var FEMA_NFHL = 'https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer';
+  // FEMA's National Risk Index, by census tract: used for the wildfire risk rating, also looked up live.
+  var FEMA_NRI_TRACTS = 'https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Census_Tracts/FeatureServer/0';
+  // FEMA's wildfire ratings, lowest to highest. The wildfire section appears only for parcels rated
+  // WILDFIRE_SHOW_FROM or higher, so it stays hidden in low-risk places like Bucks County.
+  // To use this map for another county, change this to any rating in the list (e.g. 'Relatively High').
+  var WILDFIRE_RATINGS = ['Very Low', 'Relatively Low', 'Relatively Moderate', 'Relatively High', 'Very High'];
+  var WILDFIRE_SHOW_FROM = 'Relatively Moderate';
 
   var ZONING_MIN_ZOOM = 11;
   var PARCEL_MIN_ZOOM = 16;
@@ -456,18 +463,51 @@
   }
 
 
+  // Wildfire risk from FEMA's National Risk Index, shown only where the rating is WILDFIRE_SHOW_FROM or higher.
+  function showWildfire(target, parcel) {
+    target.innerHTML = '';
+    var threshold = WILDFIRE_RATINGS.indexOf(WILDFIRE_SHOW_FROM);
+    if (threshold < 0) { return; }
+    var tries = 0;
+    (function ask() {
+      tries += 1;
+      L.esri.query({ url: FEMA_NRI_TRACTS }).intersects(L.geoJSON(parcel))
+        .fields(['WFIR_RISKR', 'WFIR_RISKS', 'NRI_VER']).returnGeometry(false)
+        .run(function (error, fc) {
+          if (error && tries < 2) { setTimeout(ask, 1500); return; }
+          if (error || !fc) { return; } // Stay quiet: this section is only for higher-risk places.
+          var worst = null, worstRank = -1;
+          (fc.features || []).forEach(function (f) {
+            var rank = WILDFIRE_RATINGS.indexOf(String(f.properties.WFIR_RISKR || '').trim());
+            if (rank > worstRank) { worstRank = rank; worst = f.properties; }
+          });
+          if (!worst || worstRank < threshold) { return; }
+          var cls = worstRank >= 3 ? 'risk-high' : 'risk-moderate';
+          var score = typeof worst.WFIR_RISKS === 'number' ? Math.round(worst.WFIR_RISKS) : null;
+          target.innerHTML = '<h4>Wildfire risk (FEMA)</h4>' +
+            '<p><span class="' + cls + '">' + esc(worst.WFIR_RISKR) + '</span> wildfire risk for this area (census tract)' +
+            (score != null ? ', scoring higher than about ' + score + '% of U.S. census tracts' : '') + '.</p>' +
+            '<p>In higher-risk areas, homeowners insurance can cost more, exclude wildfire, or require a separate policy. Ask an insurer about this property.</p>' +
+            '<p><a href="https://hazards.fema.gov/nri/map" target="_blank" rel="noopener">Open FEMA\'s National Risk Index map</a>' +
+            (worst.NRI_VER ? ' (ratings from ' + esc(worst.NRI_VER) + ')' : '') + '</p>';
+        });
+    })();
+  }
+
   function addHazardButton(pane, parcel) {
     var holder = L.DomUtil.create('div', 'hazard', pane);
     var button = L.DomUtil.create('button', 'linkbtn', holder);
     button.type = 'button';
     button.textContent = 'Flood zone';
     var floodBox = L.DomUtil.create('div', '', holder);
+    var wildfireBox = L.DomUtil.create('div', '', holder);
     var note = null;
     L.DomEvent.disableClickPropagation(holder);
     button.addEventListener('click', function () {
       button.disabled = true;
       var center = L.geoJSON(parcel).getBounds().getCenter();
       showFlood(floodBox, parcel, center);
+      showWildfire(wildfireBox, parcel);
       // The popup scrolls; bring the answers into view under the button.
       var scroller = holder.closest ? holder.closest('.info') : null;
       if (scroller) {
