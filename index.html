@@ -290,6 +290,10 @@
         links.push({ url: tableUrl, label: (table.label || 'Open the Table of Use Regulations') + (table.page ? ' (p. ' + table.page + ')' : '') });
       }
     }
+    // A district with a 'note' but no link of its own (Telford's RR is not in the use table): show it under the table.
+    if (district && district.note && !isWebLink(district.url) && !district.page && links.length) {
+      links[links.length - 1].note = district.note;
+    }
     if (!links.length) {
       var whole = (entry && (resolveLink(entry.pdf) || (isWebLink(entry.code) && entry.code))) || (isWebLink(props.Website) && props.Website);
       if (whole) {
