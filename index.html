@@ -57,6 +57,15 @@
   .tabpane p { margin: 4px 0; font-size: 0.85rem; }
   .leaflet-container a.linkbtn { display: inline-block; margin-top: 8px; padding: 6px 10px; background: #17324d; color: #fff; border-radius: 4px; text-decoration: none; font-size: 0.85rem; }
   .linknote { color: #6a7785; font-size: 0.75rem; margin: 4px 0 0; }
+  .leaflet-container button.linkbtn { display: inline-block; margin-top: 8px; padding: 6px 10px; background: #17324d; color: #fff; border: 0; border-radius: 4px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+  .leaflet-container button.linkbtn:disabled { opacity: 0.6; cursor: default; }
+  .hazard h4 { margin: 10px 0 2px; font-size: 0.88rem; }
+  .hazard p, .hazard li { font-size: 0.82rem; margin: 3px 0; }
+  .hazard ul { margin: 2px 0; padding-left: 18px; }
+  .hazard .risk-high { color: #a4161a; font-weight: 600; }
+  .hazard .risk-moderate { color: #9a5b00; font-weight: 600; }
+  .hazard .risk-low { color: #1f6f3a; font-weight: 600; }
+  .leaflet-container .hazard a { color: #1d5fa8; }
   .zoomhint { background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
 </style>
 </head>
@@ -78,6 +87,8 @@
 (function () {
   // The county's public map service. If the county moves it, this is the one line to change.
   var BASE = 'https://services.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer';
+  // FEMA's public National Flood Hazard Layer. The button asks it each time, so it always shows FEMA's current maps.
+  var FEMA_NFHL = 'https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer';
 
   var ZONING_MIN_ZOOM = 11;
   var PARCEL_MIN_ZOOM = 16;
@@ -305,6 +316,175 @@
     return links;
   }
 
+  // ---------- Flood zone (Owner info tab) ----------
+  // FEMA's layers are found by name, like the county's, so the button keeps working if FEMA renumbers them.
+  var femaLayerIds = null;
+  function femaLayers(callback, retried) {
+    if (femaLayerIds) { callback(null, femaLayerIds); return; }
+    fetch(FEMA_NFHL + '/layers?f=json')
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        var ids = {};
+        (data.layers || []).forEach(function (layer) {
+          if (/^Flood Hazard Zones$/i.test(layer.name)) { ids.zones = layer.id; }
+          if (/^FIRM Panels$/i.test(layer.name)) { ids.panels = layer.id; }
+          if (/^LOMRs$/i.test(layer.name)) { ids.lomrs = layer.id; }
+        });
+        if (ids.zones == null) { throw new Error('no flood zone layer'); }
+        femaLayerIds = ids;
+        callback(null, ids);
+      })
+      .catch(function (error) {
+        if (!retried) { setTimeout(function () { femaLayers(callback, true); }, 1500); return; }
+        callback(error);
+      });
+  }
+  function femaDate(value) {
+    return typeof value === 'number' ? new Date(value).toLocaleDateString('en-US', { timeZone: 'UTC' }) : '';
+  }
+  // Plain-language meaning of a FEMA flood zone.
+  function floodZoneText(attrs) {
+    var zone = String(attrs.FLD_ZONE || '').trim();
+    var sub = String(attrs.ZONE_SUBTY || '').trim().toUpperCase();
+    var bfe = typeof attrs.STATIC_BFE === 'number' && attrs.STATIC_BFE > -9000 ? attrs.STATIC_BFE : null;
+    var text, risk;
+    if (attrs.SFHA_TF === 'T' || /^(A|V)/.test(zone)) {
+      risk = 'high';
+      text = 'High risk: in the 1% annual chance ("100-year") floodplain, FEMA\'s Special Flood Hazard Area. Lenders generally require flood insurance on federally backed mortgages here.';
+      if (/FLOODWAY/.test(sub)) { text += ' This part is in the regulatory floodway, where building is most restricted.'; }
+    } else if (/0\.2 PCT|500/.test(sub)) {
+      risk = 'moderate';
+      text = 'Moderate risk: in the 0.2% annual chance ("500-year") floodplain.';
+    } else if (/LEVEE/.test(sub)) {
+      risk = 'moderate';
+      text = 'Reduced risk because of a levee. Flooding is still possible if the levee fails.';
+    } else if (zone === 'D') {
+      risk = 'moderate';
+      text = 'Undetermined risk: FEMA has not studied flooding here.';
+    } else if (zone === 'X') {
+      risk = 'low';
+      text = 'Minimal flood hazard (outside the 100-year and 500-year floodplains).';
+    } else {
+      risk = 'moderate';
+      text = 'See FEMA\'s flood map for what this zone means.';
+    }
+    if (bfe !== null) { text += ' Base flood elevation: ' + bfe + ' ft.'; }
+    return { label: 'Zone ' + (zone || '?') + (sub && zone !== 'X' ? ' (' + sub.toLowerCase() + ')' : ''), text: text, risk: risk };
+  }
+  var RISK_ORDER = { high: 0, moderate: 1, low: 2 };
+
+  function showFlood(target, parcel, center) {
+    target.innerHTML = '<h4>Flood zone (FEMA)</h4><p>Asking FEMA...</p>';
+    var address = String(parcel.properties.ADDRESS || '').trim();
+    var muni = String(parcel.properties.MUNICIPALI || '').trim();
+    var mscQuery = address ? address + ', ' + muni + ', PA' : center.lat.toFixed(5) + ',' + center.lng.toFixed(5);
+    var mscLink = '<p><a target="_blank" rel="noopener" href="https://msc.fema.gov/portal/search?AddressQuery=' +
+      encodeURIComponent(mscQuery) + '">Open FEMA\'s official flood map for this address</a></p>';
+    var shape = L.geoJSON(parcel);
+    femaLayers(function (error, ids) {
+      if (error) {
+        target.innerHTML = '<h4>Flood zone (FEMA)</h4><p>FEMA\'s flood map service did not answer. Try again in a minute.</p>' + mscLink;
+        return;
+      }
+      var results = { zones: null, panels: null, lomrs: null };
+      var waiting = 0;
+      function done() {
+        waiting -= 1;
+        if (waiting > 0) { return; }
+        if (!results.zones) {
+          target.innerHTML = '<h4>Flood zone (FEMA)</h4><p>FEMA\'s flood map service did not answer. Try again in a minute.</p>' + mscLink;
+          return;
+        }
+        var seen = {}, zones = [];
+        (results.zones.features || []).forEach(function (f) {
+          var z = floodZoneText(f.properties);
+          if (seen[z.label]) { return; }
+          seen[z.label] = true; zones.push(z);
+        });
+        zones.sort(function (a, b) { return RISK_ORDER[a.risk] - RISK_ORDER[b.risk]; });
+        var html = '<h4>Flood zone (FEMA)</h4>';
+        if (!zones.length) {
+          html += '<p>FEMA has no flood zone mapped for this parcel.</p>';
+        } else {
+          if (zones.length > 1) { html += '<p>This parcel crosses more than one flood zone:</p>'; }
+          html += '<ul>';
+          zones.forEach(function (z) {
+            html += '<li><span class="risk-' + z.risk + '">' + esc(z.label) + '</span>: ' + esc(z.text) + '</li>';
+          });
+          html += '</ul>';
+        }
+        var panels = (results.panels && results.panels.features) || [];
+        // Panels from New Jersey's maps overlap the river, so keep Bucks County's own (42017).
+        var bucksPanels = panels.filter(function (f) { return /^42017/.test(f.properties.FIRM_PAN || ''); });
+        if (bucksPanels.length) { panels = bucksPanels; }
+        var seenPanels = {};
+        panels = panels.filter(function (f) {
+          var key = f.properties.FIRM_PAN;
+          if (!key || seenPanels[key]) { return false; }
+          seenPanels[key] = true;
+          return true;
+        });
+        if (panels.length) {
+          html += '<p>Flood map panel' + (panels.length > 1 ? 's ' : ' ') + esc(panels.map(function (f) {
+            var p = f.properties;
+            return p.FIRM_PAN + (p.EFF_DATE ? ', effective ' + femaDate(p.EFF_DATE) : '');
+          }).join('; ')) + '.</p>';
+        }
+        var lomrs = (results.lomrs && results.lomrs.features) || [];
+        if (lomrs.length) {
+          html += '<p>FEMA has revised the flood map here (Letter of Map Revision ' + esc(lomrs.map(function (f) {
+            return f.properties.CASE_NO + (f.properties.EFF_DATE ? ', ' + femaDate(f.properties.EFF_DATE) : '');
+          }).join('; ')) + '). The zones above include it.</p>';
+        }
+        html += mscLink;
+        target.innerHTML = html;
+      }
+      [['zones', 'FLD_ZONE,ZONE_SUBTY,SFHA_TF,STATIC_BFE'], ['panels', 'FIRM_PAN,EFF_DATE'], ['lomrs', 'CASE_NO,EFF_DATE']].forEach(function (pair) {
+        if (ids[pair[0]] == null) { return; }
+        waiting += 1;
+        var tries = 0;
+        (function ask() {
+          tries += 1;
+          L.esri.query({ url: FEMA_NFHL + '/' + ids[pair[0]] }).intersects(shape).fields(pair[1].split(','))
+            .returnGeometry(false).run(function (err, fc) {
+              if (err && tries < 2) { setTimeout(ask, 1500); return; }
+              results[pair[0]] = err ? null : fc; done();
+            });
+        })();
+      });
+    });
+  }
+
+
+  function addHazardButton(pane, parcel) {
+    var holder = L.DomUtil.create('div', 'hazard', pane);
+    var button = L.DomUtil.create('button', 'linkbtn', holder);
+    button.type = 'button';
+    button.textContent = 'Flood zone';
+    var floodBox = L.DomUtil.create('div', '', holder);
+    var note = null;
+    L.DomEvent.disableClickPropagation(holder);
+    button.addEventListener('click', function () {
+      button.disabled = true;
+      var center = L.geoJSON(parcel).getBounds().getCenter();
+      showFlood(floodBox, parcel, center);
+      // The popup scrolls; bring the answers into view under the button.
+      var scroller = holder.closest ? holder.closest('.info') : null;
+      if (scroller) {
+        scroller.scrollTop += button.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 4;
+      }
+      if (!note) {
+        note = L.DomUtil.create('p', 'linknote', holder);
+        note.textContent = 'Public reference information from FEMA, looked up live each time. Not an official flood determination or insurance rating.';
+      }
+      // Let people ask again, e.g. if FEMA's service was slow to answer.
+      setTimeout(function () {
+        button.disabled = false;
+        button.textContent = 'Check flood zone again';
+      }, 3000);
+    });
+  }
+
   function buildPopup(parcelFc, zoningFc) {
     var parcel = parcelFc && parcelFc.features && parcelFc.features[0];
     var zone = zoningFc && zoningFc.features && zoningFc.features[0];
@@ -322,6 +502,7 @@
     ownerPane.innerHTML = parcel
       ? (tableFrom(OWNER_FIELDS, parcel.properties) || '<p>No owner details on file for this parcel.</p>')
       : '<p>Zoom in and click directly on a parcel to see its owner details.</p>';
+    if (parcel && parcel.geometry) { addHazardButton(ownerPane, parcel); }
 
     var zoningHtml = zone
       ? (tableFrom(ZONING_FIELDS, zone.properties) || '<p>No zoning details found here.</p>')
