@@ -626,22 +626,22 @@
   }
  },
  "Falls Township": {
-  "source": "Falls Township's other districts use the county map's links. The county map gives BP, RD-1, RD-2 and RD-3 one link, ecode360.com/7125081, the start of Chapter 209 (Zoning). RD-1 to RD-3 now open the RD Riverfront District, § 209-32.4 (ecode360.com/7126828, found by the user); uses are in § 209-44. The ordinance lists no BP district.",
+  "source": "Falls Township's other districts use the county map's links. The county map gives BP, RD-1, RD-2 and RD-3 one link, ecode360.com/7125081, the start of Chapter 209 (Zoning). RD-1 to RD-3 now open § 209-44, Riverfront uses (ecode360.com/7127010); the RD Riverfront District itself is § 209-32.4 (ecode360.com/7126828). Both links were found by the user. The ordinance lists no BP district.",
   "districts": {
    "RD-1": {
-    "url": "https://ecode360.com/7126828",
-    "section": "§ 209-32.4",
-    "note": "Part of Falls Township's RD Riverfront District (§ 209-32.4). The uses allowed there are listed in § 209-44, Riverfront uses."
+    "url": "https://ecode360.com/7127010",
+    "section": "§ 209-44",
+    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
    },
    "RD-2": {
-    "url": "https://ecode360.com/7126828",
-    "section": "§ 209-32.4",
-    "note": "Part of Falls Township's RD Riverfront District (§ 209-32.4). The uses allowed there are listed in § 209-44, Riverfront uses."
+    "url": "https://ecode360.com/7127010",
+    "section": "§ 209-44",
+    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
    },
    "RD-3": {
-    "url": "https://ecode360.com/7126828",
-    "section": "§ 209-32.4",
-    "note": "Part of Falls Township's RD Riverfront District (§ 209-32.4). The uses allowed there are listed in § 209-44, Riverfront uses."
+    "url": "https://ecode360.com/7127010",
+    "section": "§ 209-44",
+    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
    },
    "BP": {
     "url": "https://ecode360.com/7125081",
