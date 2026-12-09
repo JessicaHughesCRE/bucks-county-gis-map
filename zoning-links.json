@@ -1,5 +1,5 @@
 {
- "_help": "One entry per township or borough, named as the county names it. It says where each district's permitted uses are in the zoning ordinance, so the map's button opens right there. 'districts' gives, per district code, either 'url' (a web link straight to that district's section) or 'page' (the printed page number in the ordinance PDF), with an optional 'section'. 'pdf' is the ordinance PDF's web address or the name of a PDF file in this repository, and 'pdfPageOffset' is added to a printed page number to get the PDF page. 'useTable' adds a second button for a township-wide table of uses, by 'page' or 'url'. 'aliases' maps a district code on the county map to the ordinance's code when they differ, like {\"IND\": \"I\"}. 'wholeCodeLink': true means the county map's link for this municipality opens the whole code rather than each district. A municipality with no entry uses the county map's own link for each district. A district can say {\"sameAs\": \"CR-2\"} when the ordinance says it allows the same uses as another district; its button then opens that district's section.",
+ "_help": "One entry per township or borough, named as the county names it. It says where each district's permitted uses are in the zoning ordinance, so the map's button opens right there. 'districts' gives, per district code, either 'url' (a web link straight to that district's section) or 'page' (the printed page number in the ordinance PDF), with an optional 'section'. 'pdf' is the ordinance PDF's web address or the name of a PDF file in this repository, and 'pdfPageOffset' is added to a printed page number to get the PDF page. 'useTable' adds a second button for a township-wide table of uses, by 'page' or 'url'. 'aliases' maps a district code on the county map to the ordinance's code when they differ, like {\"IND\": \"I\"}. 'wholeCodeLink': true means the county map's link for this municipality opens the whole code rather than each district. A municipality with no entry uses the county map's own link for each district. A district can add a 'note', shown under its button. A district can say {\"sameAs\": \"CR-2\"} when the ordinance says it allows the same uses as another district; its button then opens that district's section.",
  "Bedminster Township": {
   "source": "Zoning Ordinance, January 1, 2024 printing (through Ordinance 259)",
   "pdf": "bedminster-zoning-ordinance.pdf",
@@ -170,6 +170,15 @@
   "districts": {
    "R-4": {
     "url": "https://ecode360.com/10731077"
+   }
+  }
+ },
+ "Dublin Borough": {
+  "source": "Dublin Borough has no other entry here: its other districts use the county map's links. C-1, Central Commercial (former § 27-403), was repealed 4/24/2017 by Ord. 312, but the county map still shows C-1 parcels.",
+  "districts": {
+   "C-1": {
+    "url": "https://ecode360.com/32266604",
+    "note": "Dublin repealed the C-1 Central Commercial district in 2017 (Ord. 312), so this section only says it was repealed. Check the borough's current zoning map for how this parcel is zoned now."
    }
   }
  },

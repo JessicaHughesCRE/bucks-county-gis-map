@@ -275,10 +275,10 @@
     var usesLabel = 'Open permitted uses for ' + abbr + sameAs;
     var links = [];
     if (district && isWebLink(district.url)) {
-      links.push({ url: district.url, label: usesLabel });
+      links.push({ url: district.url, label: usesLabel, note: district.note || '' });
     } else if (entry && district && district.page && resolveLink(entry.pdf)) {
       links.push({ url: pdfPageLink(entry, district.page),
-        label: usesLabel + ' (Section ' + (district.section || district.abbr) + ', p. ' + district.page + ')' });
+        label: usesLabel + ' (Section ' + (district.section || district.abbr) + ', p. ' + district.page + ')', note: district.note || '' });
     } else if (isWebLink(props.Website) && looksDirect(props.Website) && !(entry && entry.wholeCodeLink)) {
       links.push({ url: props.Website, label: usesLabel });
     }
