@@ -54,14 +54,13 @@ window.COUNTY_CONFIG = {
   dateFields: ['MODIFY_DAT'],                                // shown as dates
 
   // The layer and field that name each parcel's school district (leave match '' if the county has none).
+  // School districts can also be searched by name in the search box.
   schoolDistrict: { match: 'School Districts', field: 'Name' },
 
   // More county layers people can turn on in the layer list. Each is drawn by the county's map service in the colors
   // given here. 'info' lists [label, field] shown in a parcel's window when the layer is on and covers that spot.
   // 'colorField' and 'colors' color shapes by a field's value instead of one color.
   extraLayers: [
-    { label: 'School districts', match: 'School Districts', color: '#7c3aed', fillOpacity: 0, width: 2.5,
-      info: [['School district', 'Name']] },
     { label: 'Preserved farmland and open space', match: 'Preserved Parcels', color: '#15803d', fillOpacity: 0.35,
       info: [['Preserved as', 'Type'], ['Preserved acres', 'Acreage']] },
     { label: 'Municipal parks and open space', match: 'Municipal Parks Open Space', color: '#0891b2', fillOpacity: 0.35,
