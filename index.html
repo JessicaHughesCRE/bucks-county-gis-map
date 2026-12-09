@@ -68,8 +68,11 @@
   .leaflet-container .hazard a { color: #1d5fa8; }
   .floodlegend { background: rgba(255,255,255,0.95); padding: 6px 8px; border-radius: 4px; font-size: 0.78rem; line-height: 1.5; box-shadow: 0 1px 4px rgba(0,0,0,0.25); max-width: 220px; }
   .floodlegend strong { display: block; margin-bottom: 2px; }
-  .floodlegend i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; border: 1px solid #555; vertical-align: middle; }
+  .floodlegend i { display: inline-block; width: 16px; height: 12px; margin-right: 6px; border: 1px solid #9aa5b1; vertical-align: middle; background-color: #f3efe9; }
+  .floodlegend i b { display: block; width: 100%; height: 100%; opacity: 0.5; }
   .floodlegend .far { color: #8a3b00; }
+  .floodlegend .what { color: #4a5a6a; margin-top: 4px; font-size: 0.74rem; line-height: 1.35; }
+  .leaflet-control-layers small.keynote { color: #5a6876; font-size: 0.72rem; margin-left: 2px; }
   .sheetwrap { position: fixed; inset: 0; z-index: 3000; background: #e9eef3; overflow: auto; }
   .sheet { background: #fff; color: #1b2733; max-width: 7.5in; margin: 16px auto; padding: 20px 28px; font-size: 13px; box-shadow: 0 1px 6px rgba(0,0,0,0.2); }
   .sheet h1 { font-size: 20px; margin: 0 0 2px; }
@@ -1623,16 +1626,20 @@
         url: FEMA_NFHL, layers: [ids.zones], opacity: 0.5, pane: 'flood', minZoom: FLOOD_MIN_ZOOM,
         attribution: 'Flood zones: FEMA'
       });
-      layerControl.addOverlay(floodLayer, 'Flood zones (FEMA)');
+      layerControl.addOverlay(floodLayer, 'Flood zones (FEMA) <small class="keynote">key appears at bottom right</small>');
       var legend = L.control({ position: 'bottomright' });
       legend.onAdd = function () {
         var div = L.DomUtil.create('div', 'floodlegend');
         function update() {
+          // Swatches are see-through like the layer, and the floodway is striped as FEMA draws it.
+          function swatch(css) { return '<i><b style="' + css + '"></b></i>'; }
           div.innerHTML = '<strong>Flood zones (FEMA)</strong>' +
-            '<div><i style="background:rgb(0,230,255)"></i>High risk (100-year)</div>' +
-            '<div><i style="background:rgb(255,0,0)"></i>Floodway</div>' +
-            '<div><i style="background:rgb(255,128,0)"></i>Moderate risk (500-year)</div>' +
-            '<div><i style="background:rgb(242,230,115)"></i>Not yet studied</div>' +
+            '<div>' + swatch('background:rgb(0,230,255)') + 'High risk (100-year flood)</div>' +
+            '<div>' + swatch('background:repeating-linear-gradient(-45deg,rgb(255,0,0) 0 2px,transparent 2px 5px);opacity:0.75') + 'Floodway (red stripes)</div>' +
+            '<div>' + swatch('background:rgb(255,128,0)') + 'Moderate risk (500-year flood)</div>' +
+            '<div>' + swatch('background:rgb(242,230,115)') + 'Not yet studied</div>' +
+            '<div class="what">Blue and striped areas: lenders usually require flood insurance for a federally backed mortgage. ' +
+            'No color: minimal flood risk. Colors mix with the zoning colors underneath.</div>' +
             (map.getZoom() < FLOOD_MIN_ZOOM ? '<div class="far">Zoom in closer to see flood zones.</div>' : '');
         }
         map.on('zoomend', update);
