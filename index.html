@@ -316,7 +316,7 @@
     return links;
   }
 
-  // ---------- Flood zone and fire coverage (Owner info tab) ----------
+  // ---------- Flood zone (Owner info tab) ----------
   // FEMA's layers are found by name, like the county's, so the button keeps working if FEMA renumbers them.
   var femaLayerIds = null;
   function femaLayers(callback, retried) {
@@ -455,68 +455,19 @@
     });
   }
 
-  // The county's fire station list names the municipalities each company serves, with a few spelling differences.
-  var FIRE_NAME_FIXES = { nothamptontwp: 'northamptontwp', langhornemanor: 'langhornemanorboro' };
-  function fireName(text) {
-    var key = normName(text);
-    return FIRE_NAME_FIXES[key] || key;
-  }
-  function showFire(target, parcel, center) {
-    target.innerHTML = '<h4>Fire coverage</h4><p>Looking up fire companies...</p>';
-    if (layerIds.fire == null) { target.innerHTML = '<h4>Fire coverage</h4><p>The county\'s fire station list is not available right now.</p>'; return; }
-    var muni = String(parcel.properties.MUNICIPALI || '').trim();
-    L.esri.query({ url: BASE + '/' + layerIds.fire }).where('1=1').run(function (error, fc) {
-      if (error || !fc) { target.innerHTML = '<h4>Fire coverage</h4><p>The county\'s fire station list did not load. Try again in a minute.</p>'; return; }
-      var stations = (fc.features || []).filter(function (f) { return !/inactive|closed/i.test(f.properties.Status || ''); });
-      stations.forEach(function (f) {
-        var c = f.geometry && f.geometry.coordinates;
-        f.miles = c ? map.distance(center, L.latLng(c[1], c[0])) / 1609.344 : Infinity;
-      });
-      var key = fireName(muni);
-      var serving = stations.filter(function (f) {
-        var p = f.properties;
-        return ['MuniServed', 'MuniServ_1', 'MuniServ_2', 'MuniServ_3', 'MuniServ_4'].some(function (k) { return p[k] && fireName(p[k]) === key; });
-      }).sort(function (a, b) { return a.miles - b.miles; });
-      function stationLine(f) {
-        var p = f.properties;
-        var line = '<strong>' + esc(String(p.NAME || '').trim()) + '</strong>';
-        var addr = String(p.googleaddr || p.ADDRESS || '').trim();
-        if (addr) { line += ', ' + esc(addr); }
-        if (isFinite(f.miles)) { line += ' (' + f.miles.toFixed(1) + ' mi)'; }
-        var tel = String(p.Tel || '').trim();
-        if (tel) { line += ', ' + esc(tel); }
-        var web = String(p.Web || '').trim();
-        if (/^https?:\/\//i.test(web)) { line += ', <a target="_blank" rel="noopener" href="' + esc(web) + '">website</a>'; }
-        return '<li>' + line + '</li>';
-      }
-      var html = '<h4>Fire coverage</h4>';
-      if (serving.length) {
-        html += '<p>Fire companies the county lists as serving ' + esc(muni) + ':</p><ul>' + serving.map(stationLine).join('') + '</ul>';
-      } else {
-        html += '<p>The county\'s list does not name a fire company for ' + esc(muni || 'this municipality') + '.</p>';
-      }
-      var nearest = stations.slice().sort(function (a, b) { return a.miles - b.miles; })[0];
-      if (nearest && serving.indexOf(nearest) < 0) {
-        html += '<p>Nearest fire station (may not be the one that responds):</p><ul>' + stationLine(nearest) + '</ul>';
-      }
-      html += '<p class="linknote">Distances are straight-line from the parcel, not driving distance. Which company responds is set by the county\'s 911 dispatch.</p>';
-      target.innerHTML = html;
-    });
-  }
+
   function addHazardButton(pane, parcel) {
     var holder = L.DomUtil.create('div', 'hazard', pane);
     var button = L.DomUtil.create('button', 'linkbtn', holder);
     button.type = 'button';
-    button.textContent = 'Flood zone & fire coverage';
+    button.textContent = 'Flood zone';
     var floodBox = L.DomUtil.create('div', '', holder);
-    var fireBox = L.DomUtil.create('div', '', holder);
     var note = null;
     L.DomEvent.disableClickPropagation(holder);
     button.addEventListener('click', function () {
       button.disabled = true;
       var center = L.geoJSON(parcel).getBounds().getCenter();
       showFlood(floodBox, parcel, center);
-      showFire(fireBox, parcel, center);
       // The popup scrolls; bring the answers into view under the button.
       var scroller = holder.closest ? holder.closest('.info') : null;
       if (scroller) {
@@ -524,12 +475,12 @@
       }
       if (!note) {
         note = L.DomUtil.create('p', 'linknote', holder);
-        note.textContent = 'Public reference information from FEMA and Bucks County, looked up live each time. Not an official flood determination or insurance rating.';
+        note.textContent = 'Public reference information from FEMA, looked up live each time. Not an official flood determination or insurance rating.';
       }
       // Let people ask again, e.g. if FEMA's service was slow to answer.
       setTimeout(function () {
         button.disabled = false;
-        button.textContent = 'Check flood zone & fire coverage again';
+        button.textContent = 'Check flood zone again';
       }, 3000);
     });
   }
@@ -619,8 +570,6 @@
       }
       var zoning = find(function (n) { return /Municipal Zoning/i.test(n); });
       var parcels = find(function (n) { return /Parcels/i.test(n) && !/Owned|Preserved/i.test(n); });
-      var fire = find(function (n) { return /Fire Stations/i.test(n); });
-      if (fire) { layerIds.fire = fire.id; }
 
       var missing = [];
       if (!zoning) { missing.push('zoning'); }
