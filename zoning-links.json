@@ -624,5 +624,26 @@
     "url": "https://ecode360.com/44167260"
    }
   }
+ },
+ "Falls Township": {
+  "source": "Falls Township's other districts use the county map's links. The county map gives BP, RD-1, RD-2 and RD-3 one link, ecode360.com/7125081, the start of Chapter 209 (Zoning), not a district section. The ordinance's district list has an RD Riverfront District (§ 209-32.4, uses in § 209-44) and no BP district.",
+  "districts": {
+   "RD-1": {
+    "url": "https://ecode360.com/7125081",
+    "note": "Part of Falls Township's RD Riverfront District (§ 209-32.4); the uses allowed are in § 209-44, Riverfront uses. This link opens the start of the zoning chapter: scroll or search the chapter for § 209-32.4 and § 209-44."
+   },
+   "RD-2": {
+    "url": "https://ecode360.com/7125081",
+    "note": "Part of Falls Township's RD Riverfront District (§ 209-32.4); the uses allowed are in § 209-44, Riverfront uses. This link opens the start of the zoning chapter: scroll or search the chapter for § 209-32.4 and § 209-44."
+   },
+   "RD-3": {
+    "url": "https://ecode360.com/7125081",
+    "note": "Part of Falls Township's RD Riverfront District (§ 209-32.4); the uses allowed are in § 209-44, Riverfront uses. This link opens the start of the zoning chapter: scroll or search the chapter for § 209-32.4 and § 209-44."
+   },
+   "BP": {
+    "url": "https://ecode360.com/7125081",
+    "note": "Falls Township's zoning ordinance does not list a BP district, so this link opens the start of the zoning chapter. Check the township's current zoning map or ask the zoning office how this parcel is zoned."
+   }
+  }
  }
 }
