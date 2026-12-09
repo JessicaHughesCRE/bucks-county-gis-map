@@ -314,6 +314,11 @@
   "useTable": {
    "page": 25,
    "label": "Open § 27-506, Table of Uses and Regulations, all districts"
+  },
+  "districts": {
+   "V-O": {
+    "note": "V-O, Village Office, is not in this table or in the borough's list of districts (§ 27-402, last amended in 2005 by Ord. 2005-13), so it was likely added later. Ask the borough where V-O's uses are listed."
+   }
   }
  },
  "Langhorne Borough": {
@@ -354,12 +359,9 @@
   }
  },
  "Newtown Borough": {
-  "source": "Zoning Ordinance (scanned). Article 6 has a section per district. Amendments shifted the printed page numbers, so each link uses the PDF page. PS on the county map is taken to be BPS, Borough Professional Service, the only professional service district in the ordinance.",
+  "source": "Zoning Ordinance (scanned). Article 6 has a section per district. Amendments shifted the printed page numbers, so each link uses the PDF page. The ordinance has no PS district and no amendment renaming it; PS on the county map opens BPS, Borough Professional Service, with a note.",
   "pdf": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf",
   "wholeCodeLink": true,
-  "aliases": {
-   "PS": "BPS"
-  },
   "districts": {
    "BR-1": {
     "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=93",
@@ -400,6 +402,11 @@
    "B-2": {
     "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=115",
     "section": "609"
+   },
+   "PS": {
+    "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf#page=102",
+    "section": "604",
+    "note": "The zoning ordinance has no PS district, and nothing in it renames PS. This opens BPS, Borough Professional Service, its only professional service district."
    }
   }
  },
@@ -491,6 +498,11 @@
   "useTable": {
    "url": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborough_pa/0-0-0-6008",
    "label": "Open § 27-414, Table of Use Regulations, all districts"
+  },
+  "districts": {
+   "RR": {
+    "note": "RR, Retail Residential, is not a column in this table. § 27-414 was last amended in 2016 (Ord. 407), so RR may be newer. Ask the borough where RR's uses are listed."
+   }
   }
  },
  "Tinicum Township": {
