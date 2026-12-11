@@ -1,0 +1,4489 @@
+[
+ {
+  "municipality": "Bedminster Township",
+  "district": "AP",
+  "name": "Agricultural Preservation",
+  "general": "Agricultural",
+  "link": "https://bedminsterpa.com/building-zoning/"
+ },
+ {
+  "municipality": "Bedminster Township",
+  "district": "C-1",
+  "name": "Commercial-1",
+  "general": "Commercial",
+  "link": "https://bedminsterpa.com/building-zoning/"
+ },
+ {
+  "municipality": "Bedminster Township",
+  "district": "C-2",
+  "name": "Commercial-2",
+  "general": "Commercial",
+  "link": "https://bedminsterpa.com/building-zoning/"
+ },
+ {
+  "municipality": "Bedminster Township",
+  "district": "IND",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://bedminsterpa.com/building-zoning/"
+ },
+ {
+  "municipality": "Bedminster Township",
+  "district": "R-3",
+  "name": "Residential-3",
+  "general": "Residential",
+  "link": "https://bedminsterpa.com/building-zoning/"
+ },
+ {
+  "municipality": "Bedminster Township",
+  "district": "VR-1",
+  "name": "Village Residential-1",
+  "general": "Residential",
+  "link": "https://bedminsterpa.com/building-zoning/"
+ },
+ {
+  "municipality": "Bedminster Township",
+  "district": "VR-2",
+  "name": "Village Residential-2",
+  "general": "Residential",
+  "link": "https://bedminsterpa.com/building-zoning/"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "A-D",
+  "name": "Apartment",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV13APDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "BP",
+  "name": "Business & Professional",
+  "general": "Office",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTIXBPBUPRDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "BP",
+  "name": "Business and Professional",
+  "general": "Office",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTIXBPBUPRDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "CSD",
+  "name": "Convention Stadium",
+  "general": "Commercial",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIISTCOREDI_DIV1CSCOSTDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "G-C",
+  "name": "General Commercial",
+  "general": "Commercial",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVIIICODI_DIV1GECODI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "G-I",
+  "name": "General Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIINDI_DIV2GEINDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "H-C1",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVIIICODI_DIV21HICODI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "IN",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVIIININDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "L-I",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIINDI_DIV1LIINDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIINDI_DIV1LIINDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "MHP",
+  "name": "Mobile Home Park",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTIVMHMAHOPADI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "MXD",
+  "name": "Mixed Use Waterfront Development",
+  "general": "Mixed Use",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV15MXMIEWADEDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "PCD",
+  "name": "Planned Commercial Park",
+  "general": "Office",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXPCPLCOPADI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "PCD-UD",
+  "name": "Planned Commercial Park Unified",
+  "general": "Office",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTX-APPLCOPAUNDEDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV4REDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-11",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV9R-REDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV5REDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-22",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV10R-REDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-3",
+  "name": "Townhouse",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV6TODI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-33",
+  "name": "Townhouse/Residential",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV11R-INDEREDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-3A",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV7REDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-44",
+  "name": "Residential/Commercial Districts",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV11.5R-RECODI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-55",
+  "name": "Planned Residential Community",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV12R-RIREDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-55",
+  "name": "Riverfront Revitalization",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV12R-RIREDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-66",
+  "name": "Intergenerational District",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV14R-INRECODI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-A",
+  "name": "Rural",
+  "general": "Agricultural",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV1RUDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-A-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV21REDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-A-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV32REDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "R-AA",
+  "name": "Rural",
+  "general": "Agricultural",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV8DI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "REC",
+  "name": "Recreation",
+  "general": "Resource Protection",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIISTCOREDI_DIV2REREDI"
+ },
+ {
+  "municipality": "Bensalem Township",
+  "district": "SCH",
+  "name": "Specialized Citizens Housing Overlay",
+  "general": "Residential",
+  "link": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVIOV_DIV1SCSPCIHOOV"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "CC",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "EC",
+  "name": "Environmental Conservation",
+  "general": "Resource Protection",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "ECA",
+  "name": "Environmental Conservation-A",
+  "general": "Resource Protection",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "I",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "R-1",
+  "name": "Medium Density Residential",
+  "general": "Residential",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "R-2",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "R-3",
+  "name": "Lowest Density Residential",
+  "general": "Residential",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bridgeton Township",
+  "district": "VR",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "C",
+  "name": "Conservation",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31427237"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "GC",
+  "name": "General Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31427025"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "HC-1",
+  "name": "Highway Commercial-1",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31426846"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "HC-2",
+  "name": "Highway Commercial-2",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31426917"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "HI",
+  "name": "Heavy Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31427156"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "II",
+  "name": "Intermediate Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31427113"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31427073"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "MX",
+  "name": "Mixed Use",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/31427190"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "NC",
+  "name": "Neighborhood Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31426799"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31426553"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "R-1A",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31426583"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31426617"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "R-3",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31426656"
+ },
+ {
+  "municipality": "Bristol Borough",
+  "district": "TC",
+  "name": "Town Center",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/31426690"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "C",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "CN",
+  "name": "Neighborhood Commercial",
+  "general": "Commercial",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "CS",
+  "name": "Shopping Center",
+  "general": "Commercial",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "M-1",
+  "name": "Light Manufacturing",
+  "general": "Industrial/Utility",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "M-2",
+  "name": "Heavy Manufacturing",
+  "general": "Industrial/Utility",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "MS",
+  "name": "Municipal Service",
+  "general": "Municipal",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "MS",
+  "name": "Municipal Services",
+  "general": "Municipal",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "P-I",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "PM",
+  "name": "Park Municipal",
+  "general": "Resource Protection",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "PO",
+  "name": "Professional Office Commercial",
+  "general": "Office",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "R-1",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "R-2",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "R-3",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Bristol Township",
+  "district": "R-4",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/BristolTownship/"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "AG-1",
+  "name": "Agricultural",
+  "general": "Agricultural",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "AG-2",
+  "name": "Agricultural",
+  "general": "Agricultural",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "I",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "LC",
+  "name": "Limited Commercial",
+  "general": "Commercial",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "MHP",
+  "name": "Mobile Home Park",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "NVO",
+  "name": "Neighborhood Village Office",
+  "general": "Office",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "PBR",
+  "name": "Planned Business and Residential",
+  "general": "Mixed Use",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "PC-1",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "PC-2",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "PI",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "PI-2",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-3",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-4",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-5",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-6",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-7",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-8",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "R-9",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "VC-1",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "VC-2",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "VC-2",
+  "name": "Village Commercial",
+  "general": "Commercial",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "VC-3",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "VR-1",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Buckingham Township",
+  "district": "VR-3",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "BC",
+  "name": "Borough Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/32736453"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "CC",
+  "name": "Corridor Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/32736209"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/32736523"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "OS/P",
+  "name": "Open Space/Parkland",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/32736652"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "R-1",
+  "name": "Suburban Residential District",
+  "general": "Residential",
+  "link": "https://ecode360.com/32735894"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "R-2",
+  "name": "Village Residential Development",
+  "general": "Residential",
+  "link": "https://ecode360.com/32735945"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "R-3",
+  "name": "Planned Residential Development",
+  "general": "Residential",
+  "link": "https://ecode360.com/32736089"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "R-4",
+  "name": "Small Lot Single Family Residential Development",
+  "general": "Residential",
+  "link": "https://ecode360.com/32736178"
+ },
+ {
+  "municipality": "Chalfont Borough",
+  "district": "VOC",
+  "name": "Village Office Commercial",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/32736584"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "CC",
+  "name": "Central Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/16053586"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "CI",
+  "name": "Central Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/16053626"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "CR",
+  "name": "Central Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053566"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "CRH",
+  "name": "Central Residential High Rise",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053572"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "FC",
+  "name": "Freestanding Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/16053591"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "FC",
+  "name": "Freestanding Commercial",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053591"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "O",
+  "name": "Office",
+  "general": "Office",
+  "link": "https://ecode360.com/16053576"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "PI",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/16053630"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053556"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "R-2",
+  "name": "Residential-2",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053557"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "R-3",
+  "name": "Residential-3",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053562"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "R2A",
+  "name": "Cluster Development",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053560"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "RC",
+  "name": "Retail Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/16053584"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "RC-1",
+  "name": "Retail Commercial-1",
+  "general": "Commercial",
+  "link": "https://ecode360.com/16053585"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "TND-1",
+  "name": "Traditional Neighborhood",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053633"
+ },
+ {
+  "municipality": "Doylestown Borough",
+  "district": "TND-2",
+  "name": "Traditional Neighborhood-2",
+  "general": "Residential",
+  "link": "https://ecode360.com/16053635"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "C-1",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/10731137"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "C-2",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/10731163"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "C-3",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/10731196"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "C-4",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/10731209"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "CR",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/10731094"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "I",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://ecode360.com/10731272"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "I-2",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://ecode360.com/10731291"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "LI",
+  "name": "Limited Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/10731239"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "ME",
+  "name": "Mineral Extraction",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/10731222"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10731000"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "R-1A",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10730983"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10731017"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "R-4",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10731077"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "R2A",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10731034"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "R2B",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10731066"
+ },
+ {
+  "municipality": "Doylestown Township",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/10731122"
+ },
+ {
+  "municipality": "Dublin Borough",
+  "district": "C-1",
+  "name": "Central Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/32266604"
+ },
+ {
+  "municipality": "Dublin Borough",
+  "district": "IND",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/32266625"
+ },
+ {
+  "municipality": "Dublin Borough",
+  "district": "IP",
+  "name": "Institutional Public",
+  "general": "Institutional",
+  "link": "https://ecode360.com/32266618"
+ },
+ {
+  "municipality": "Dublin Borough",
+  "district": "PVD",
+  "name": "Planned Village Development",
+  "general": "Commercial",
+  "link": "https://ecode360.com/32391985"
+ },
+ {
+  "municipality": "Dublin Borough",
+  "district": "R-1",
+  "name": "Mixed Use Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/32266591"
+ },
+ {
+  "municipality": "Dublin Borough",
+  "district": "R-2",
+  "name": "Neighborhood Conservation Residential",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/32266597"
+ },
+ {
+  "municipality": "Dublin Borough",
+  "district": "TC-1",
+  "name": "Town Center",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/32266632"
+ },
+ {
+  "municipality": "Dublin Borough",
+  "district": "TC-2",
+  "name": "Town Center 2",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/32391963"
+ },
+ {
+  "municipality": "Durham Township",
+  "district": "AP",
+  "name": "Agricultural Preservation",
+  "general": "Agricultural",
+  "link": "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf"
+ },
+ {
+  "municipality": "Durham Township",
+  "district": "PC-I",
+  "name": "Planned Commercial-Industrial",
+  "general": "Industrial/Utility",
+  "link": "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf"
+ },
+ {
+  "municipality": "Durham Township",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf"
+ },
+ {
+  "municipality": "Durham Township",
+  "district": "RR",
+  "name": "Rural Residential",
+  "general": "Agricultural",
+  "link": "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf"
+ },
+ {
+  "municipality": "Durham Township",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "AP",
+  "name": "Agricultural Preservation",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/31224127#31224127"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "C-E",
+  "name": "Commercial-Educational",
+  "general": "Institutional",
+  "link": "https://ecode360.com/31224448#31224448"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "C-O",
+  "name": "Commercial-Office",
+  "general": "Office",
+  "link": "https://ecode360.com/31224497#31224497"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "E",
+  "name": "Extraction",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31224694#31224694"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "I-1",
+  "name": "Industrial-1",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31224552#31224552"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "I-2",
+  "name": "Industrial-2",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31224624#31224624"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31224293#31224293"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31224071#31224071"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "RR",
+  "name": "Rural Residential",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/31224192#31224192"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "S",
+  "name": "Suburban",
+  "general": "Residential",
+  "link": "https://ecode360.com/31224248#31224248"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "VC",
+  "name": "Village Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31224381#31224381"
+ },
+ {
+  "municipality": "East Rockhill Township",
+  "district": "VR",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31224338#31224338"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "AQ",
+  "name": "Age Qualified",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125540"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "AQ",
+  "name": "Age-Qualified",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125540"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "BP",
+  "name": "Business and Professional",
+  "general": "Office",
+  "link": "https://ecode360.com/7125081"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "BP",
+  "name": "Business and Professional",
+  "general": "Office",
+  "link": "https://ecode360.com/7125081v"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "CR",
+  "name": "Commerical Recreation",
+  "general": "Commercial",
+  "link": "https://ecode360.com/7125895"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "FM",
+  "name": "Farming and Mining",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/7125916"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "HC",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/7125819"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "HD",
+  "name": "Historical",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/7125656"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "HI",
+  "name": "Heavy Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/7126549"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "HIA",
+  "name": "Heavy Industrial-A",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/7126814"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "HR",
+  "name": "High Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125491"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "HRTH",
+  "name": "High Density Townhouse",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125527"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "IN",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://ecode360.com/7125719"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/7126415"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "LMR",
+  "name": "Low Medium Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125354"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "LR",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125295"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "MHC",
+  "name": "Manufactured Home Community",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125561"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "MHR",
+  "name": "Medium High Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125442"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "MPM",
+  "name": "Materials Processing and Manufacturing",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/7126591"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "MR",
+  "name": "Medium Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125376"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "NC",
+  "name": "Neighborhood Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/7125787"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "NC",
+  "name": "Neighborhood Commerical",
+  "general": "Commercial",
+  "link": "https://ecode360.com/7125787"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "NCR",
+  "name": "Neighborhood Conservation Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/7125680"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "OIP",
+  "name": "Office/Industrial Park",
+  "general": "Office",
+  "link": "https://ecode360.com/7126690"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "OSP",
+  "name": "Open Space Preservation",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/7125342"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "PIP",
+  "name": "Planned Industrial Park",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/7126541"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "RD-1",
+  "name": "Riverport 1",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/7125081"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "RD-2",
+  "name": "Riverport 2",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/7125081"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "RD-3",
+  "name": "Riverport 3",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/7125081"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "RR",
+  "name": "Resource Recovery",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/7126691"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "SC",
+  "name": "Shopping Center Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/7125867"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "SC",
+  "name": "Shopping Center Commerical",
+  "general": "Commercial",
+  "link": "https://ecode360.com/7125867"
+ },
+ {
+  "municipality": "Falls Township",
+  "district": "SL",
+  "name": "Sanitary Landfill",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/7126658"
+ },
+ {
+  "municipality": "Haycock Township",
+  "district": "PC",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "http://www.haycocktwp.com/zoning_ordinance.htm"
+ },
+ {
+  "municipality": "Haycock Township",
+  "district": "PI",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "http://www.haycocktwp.com/zoning_ordinance.htm"
+ },
+ {
+  "municipality": "Haycock Township",
+  "district": "RA",
+  "name": "Rural Agricultural",
+  "general": "Agricultural",
+  "link": "http://www.haycocktwp.com/zoning_ordinance.htm"
+ },
+ {
+  "municipality": "Haycock Township",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "http://www.haycocktwp.com/zoning_ordinance.htm"
+ },
+ {
+  "municipality": "Haycock Township",
+  "district": "SC",
+  "name": "Select Commercial",
+  "general": "Commercial",
+  "link": "http://www.haycocktwp.com/zoning_ordinance.htm"
+ },
+ {
+  "municipality": "Haycock Township",
+  "district": "SC",
+  "name": "Select Commercial",
+  "general": "Residential",
+  "link": "http://www.haycocktwp.com/zoning_ordinance.htm"
+ },
+ {
+  "municipality": "Haycock Township",
+  "district": "SRH",
+  "name": "Suburban Residential High",
+  "general": "Residential",
+  "link": "http://www.haycocktwp.com/zoning_ordinance.htm"
+ },
+ {
+  "municipality": "Haycock Township",
+  "district": "VC-1",
+  "name": "Village Center-1",
+  "general": "Commercial",
+  "link": "http://www.haycocktwp.com/zoning_ordinance.htm"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "AQRC",
+  "name": "Aged Qualified Residential Community",
+  "general": "Residential",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "CR-1",
+  "name": "Country Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "CR-2",
+  "name": "Country Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "HI",
+  "name": "Heavy Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "MHP",
+  "name": "Mobile Home Park",
+  "general": "Residential",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "PC-1",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "PC-2",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "Q",
+  "name": "Quarry",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "RR",
+  "name": "Rural Residential",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hilltown Township",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11179636"
+ },
+ {
+  "municipality": "Hulmeville Borough",
+  "district": "C",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf"
+ },
+ {
+  "municipality": "Hulmeville Borough",
+  "district": "I",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf"
+ },
+ {
+  "municipality": "Hulmeville Borough",
+  "district": "LIC",
+  "name": "Limited Industrial Conservation",
+  "general": "Industrial/Utility",
+  "link": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf"
+ },
+ {
+  "municipality": "Hulmeville Borough",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf"
+ },
+ {
+  "municipality": "Hulmeville Borough",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf"
+ },
+ {
+  "municipality": "Hulmeville Borough",
+  "district": "R-3",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "BC",
+  "name": "Borough Commercial",
+  "general": "Commercial",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "GOV",
+  "name": "Governmental",
+  "general": "Municipal",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "I-C",
+  "name": "Industrial-Commercial",
+  "general": "Industrial/Utility",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "I-C-2",
+  "name": "Industrial-Commercial-2",
+  "general": "Industrial/Utility",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "LI",
+  "name": "Limited Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "R-1",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "R-2",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "R-3",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "R-4",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Ivyland Borough",
+  "district": "V-O",
+  "name": "Village Office",
+  "general": "Office",
+  "link": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf"
+ },
+ {
+  "municipality": "Langhorne Borough",
+  "district": "C",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf"
+ },
+ {
+  "municipality": "Langhorne Borough",
+  "district": "C-1",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf"
+ },
+ {
+  "municipality": "Langhorne Borough",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf"
+ },
+ {
+  "municipality": "Langhorne Borough",
+  "district": "OR",
+  "name": "Open Recreation",
+  "general": "Resource Protection",
+  "link": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf"
+ },
+ {
+  "municipality": "Langhorne Borough",
+  "district": "PS",
+  "name": "Professional Service",
+  "general": "Office",
+  "link": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf"
+ },
+ {
+  "municipality": "Langhorne Borough",
+  "district": "R-1",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf"
+ },
+ {
+  "municipality": "Langhorne Borough",
+  "district": "R-2",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf"
+ },
+ {
+  "municipality": "Langhorne Borough",
+  "district": "RC",
+  "name": "Retirement Community",
+  "general": "Residential",
+  "link": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf"
+ },
+ {
+  "municipality": "Langhorne Manor Borough",
+  "district": "I",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://langhornemanor.org/document/zoning-ordinance-1993/"
+ },
+ {
+  "municipality": "Langhorne Manor Borough",
+  "district": "RA",
+  "name": "Residential A",
+  "general": "Residential",
+  "link": "https://langhornemanor.org/document/zoning-ordinance-1993/"
+ },
+ {
+  "municipality": "Langhorne Manor Borough",
+  "district": "RB",
+  "name": "Residential B",
+  "general": "Residential",
+  "link": "https://langhornemanor.org/document/zoning-ordinance-1993/"
+ },
+ {
+  "municipality": "Langhorne Manor Borough",
+  "district": "RC",
+  "name": "Residential C",
+  "general": "Residential",
+  "link": "https://langhornemanor.org/document/zoning-ordinance-1993/"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "C-1",
+  "name": "Commercial Neighborhood Shopping",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11226848"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "C-1 or C-2",
+  "name": "Com. Neighborhood Shopping or Com. Highway Serv.",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11226848"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "C-2",
+  "name": "Commercial Highway Services",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11226891"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "C-3",
+  "name": "General Business/Industrial",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/11226930"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "H/C",
+  "name": "Historical Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11226556"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "O/R",
+  "name": "Office Research",
+  "general": "Office",
+  "link": "https://ecode360.com/11227077"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "R-1",
+  "name": "Residential Low Density",
+  "general": "Residential",
+  "link": "https://ecode360.com/11226315"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "R-2",
+  "name": "Residential Medium Density",
+  "general": "Residential",
+  "link": "https://ecode360.com/11226362"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "R-3",
+  "name": "Residential Single Family High Density",
+  "general": "Residential",
+  "link": "https://ecode360.com/11226403"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "R-3M",
+  "name": "Single Family High Density Modified",
+  "general": "Residential",
+  "link": "https://ecode360.com/11226459"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "R-4",
+  "name": "Residential Multiple Family High Density",
+  "general": "Residential",
+  "link": "https://ecode360.com/11226496"
+ },
+ {
+  "municipality": "Lower Makefield Township",
+  "district": "R-RP",
+  "name": "Residential- Resource Protection",
+  "general": "Residential",
+  "link": "https://ecode360.com/11226273"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "BT",
+  "name": "Business Technology",
+  "general": "Office",
+  "link": "https://ecode360.com/29169435"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "C1",
+  "name": "Light Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/29169394"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "C2",
+  "name": "Heavy Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/29169408"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "I",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/29169422"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "M",
+  "name": "Municipal",
+  "general": "Municipal",
+  "link": "https://ecode360.com/29169448"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "R-1",
+  "name": "Residence 20,000 SQ. FT.",
+  "general": "Residential",
+  "link": "https://ecode360.com/29169303"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "R-2",
+  "name": "Residence 12,000 SF",
+  "general": "Residential",
+  "link": "https://ecode360.com/29169320"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "R-2",
+  "name": "Residence 12,000 SQ. FT.",
+  "general": "Residential",
+  "link": "https://ecode360.com/29169320"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "R-3",
+  "name": "Residence 9,000 SQ. FT.",
+  "general": "Residential",
+  "link": "https://ecode360.com/29169335"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "R-4",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ecode360.com/29169349"
+ },
+ {
+  "municipality": "Lower Southampton Township",
+  "district": "TC",
+  "name": "Town Center",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/29169461"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "AO",
+  "name": "Apartment Office",
+  "general": "Office",
+  "link": "https://ecode360.com/13028179"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "AQC",
+  "name": "Age Qualified Community",
+  "general": "Residential",
+  "link": "https://ecode360.com/13029033"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "C",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/13028460"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "CS",
+  "name": "Shopping Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/13028567"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "GB",
+  "name": "General Business",
+  "general": "Commercial",
+  "link": "https://ecode360.com/13028607"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "M-1",
+  "name": "LIght Manufacturing",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/13028709"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "M-1",
+  "name": "Light Manufacturing",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/13028709"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "MHP",
+  "name": "Mobile Home Park",
+  "general": "Residential",
+  "link": "https://ecode360.com/13028426"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "MR",
+  "name": "Mulit-Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/13028294"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "MR",
+  "name": "Multi-Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/13028294"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "OC",
+  "name": "Office Campus",
+  "general": "Office",
+  "link": "https://ecode360.com/13028994"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "OR",
+  "name": "Open Recreation",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/13028078"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "P",
+  "name": "Professional",
+  "general": "Office",
+  "link": "https://ecode360.com/13028678"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "R-1",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ecode360.com/13028097"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "R-2",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ecode360.com/13028132"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "RA-1",
+  "name": "Residence Agricultural",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/13027886"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "RA-2",
+  "name": "Residence Agricultural",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/13028003"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "RA-3",
+  "name": "Residence Agricultural",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/13028040"
+ },
+ {
+  "municipality": "Middletown Township",
+  "district": "RC",
+  "name": "Retirement Community",
+  "general": "Residential",
+  "link": "https://ecode360.com/13028391"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "PC",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "PI",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "RA",
+  "name": "Rural Agriculture",
+  "general": "Agricultural",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "RD",
+  "name": "Rural Development",
+  "general": "Agricultural",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "SRL",
+  "name": "Suburban Residential Low",
+  "general": "Residential",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "SRM",
+  "name": "Suburban Residential Medium",
+  "general": "Residential",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "VC-1",
+  "name": "Village Center-1",
+  "general": "Commercial",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Milford Township",
+  "district": "VC-2",
+  "name": "Village Center-2",
+  "general": "Commercial",
+  "link": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "C-1",
+  "name": "Central Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "C-2",
+  "name": "Shopping Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "C-3",
+  "name": "Neighborhood Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "C-4",
+  "name": "Downtown",
+  "general": "Commercial",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "CS-1",
+  "name": "Community Service",
+  "general": "Municipal",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "CS-2",
+  "name": "Natural Lands Preservation",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "I-1",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "I-2",
+  "name": "Industrial/Technology",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "NPEH",
+  "name": "Non-Profit Elderly Housing",
+  "general": "Residential",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "P-1",
+  "name": "Professional",
+  "general": "Office",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "R-2A",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "R-3",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "R-4",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "Morrisville Borough",
+  "district": "RN",
+  "name": "Riverview Neighborhood",
+  "general": "Residential",
+  "link": "https://ecode360.com/6872394"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "C-1",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/15490671"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "C-2",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/15490696"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "C-3",
+  "name": "Office Commercial",
+  "general": "Office",
+  "link": "https://ecode360.com/15490711"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "C-U",
+  "name": "College/University",
+  "general": "Institutional",
+  "link": "https://ecode360.com/15490804"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "E-I",
+  "name": "Educational-Institutional",
+  "general": "Institutional",
+  "link": "https://ecode360.com/15490832"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "HC",
+  "name": "Historic Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/15490726"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/15490779"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "MHP",
+  "name": "Mobile Home Park",
+  "general": "Residential",
+  "link": "https://ecode360.com/15490628"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "P-OS",
+  "name": "Park-Open Space",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/15490847"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/15490562"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/15490587"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "SC",
+  "name": "Shopping Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/15490752"
+ },
+ {
+  "municipality": "New Britain Borough",
+  "district": "VH",
+  "name": "Village Historic",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/15490613"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "C-1",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31576075"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "C-2",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31576086"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "C-3",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31576098"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "CR",
+  "name": "Conservation and Recreation",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31575886"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "I",
+  "name": "Industrial District",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31576143"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "IN",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://ecode360.com/31576132"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "IO",
+  "name": "Industrial Office",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31576161"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "MHP",
+  "name": "Manufactured Home Park",
+  "general": "Residential",
+  "link": "https://ecode360.com/31576065"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "OP",
+  "name": "Office Park",
+  "general": "Office",
+  "link": "https://ecode360.com/31576113"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "RR",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31576027"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "SR-1",
+  "name": "Single Family Residential-1",
+  "general": "Residential",
+  "link": "https://ecode360.com/31575996"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "SR-2",
+  "name": "Single Family Residential-2",
+  "general": "Residential",
+  "link": "https://ecode360.com/31576012"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "VR",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31576052"
+ },
+ {
+  "municipality": "New Britain Township",
+  "district": "WS",
+  "name": "Watershed",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31575905"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "CC",
+  "name": "Central Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11747027"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "HC",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11747085"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "LC",
+  "name": "Limited Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11747308"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/11747270"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "MU",
+  "name": "Mixed Use",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/11747190"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "PRD",
+  "name": "Planned Residential Development",
+  "general": "Residential",
+  "link": "https://ecode360.com/11747232"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "R-1",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11746830"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "R-2",
+  "name": "Rural Residential",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/11746869"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "RB",
+  "name": "Urban Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11746894"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "RC",
+  "name": "Multi-Family Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11746944"
+ },
+ {
+  "municipality": "New Hope Borough",
+  "district": "SC",
+  "name": "Shopping Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11747152"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "B-1",
+  "name": "Business Gateway",
+  "general": "Mixed Use",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "B-2",
+  "name": "Business/Mixed Uses",
+  "general": "Mixed Use",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "BPS",
+  "name": "Borough Professional Services",
+  "general": "Office",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "BR-1",
+  "name": "Borough Residential",
+  "general": "Residential",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "BR-2",
+  "name": "Borough Residential",
+  "general": "Residential",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "BR-3",
+  "name": "Borough Residential",
+  "general": "Residential",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "BR-4",
+  "name": "Borough Residential",
+  "general": "Residential",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "PS",
+  "name": "Professional Service",
+  "general": "Office",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "TC",
+  "name": "Town Center",
+  "general": "Mixed Use",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "V-1",
+  "name": "Village Conservation",
+  "general": "Mixed Use",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Borough",
+  "district": "V-2",
+  "name": "Village Gateway",
+  "general": "Mixed Use",
+  "link": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "CC",
+  "name": "Convenience Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31186864"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "CM",
+  "name": "Conservation Management",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31185736"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "EIR",
+  "name": "Educational, Institutional, Recreational",
+  "general": "Institutional",
+  "link": "https://ecode360.com/31187408"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31187132"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "MS",
+  "name": "Municipal Services",
+  "general": "Municipal",
+  "link": "https://ecode360.com/31187347"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "O-LI",
+  "name": "Office Light Industrial",
+  "general": "Office",
+  "link": "https://ecode360.com/31187290"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "OR",
+  "name": "Office Research",
+  "general": "Office",
+  "link": "https://ecode360.com/31186598"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "PC",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31186573"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "POS",
+  "name": "Park and Open Space",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31187441"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "PS-2",
+  "name": "Professional Service 2",
+  "general": "Office",
+  "link": "https://ecode360.com/31186639"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "R-1",
+  "name": "Residential-1",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185874"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "R-2",
+  "name": "Residential-2",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185915"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "TC",
+  "name": "Town Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31186952"
+ },
+ {
+  "municipality": "Newtown Township",
+  "district": "TC2",
+  "name": "Town Commercial-2",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31187012"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "C",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/33337202"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "I",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/33337208"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "LI",
+  "name": "Limited Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/33337214"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "OSM",
+  "name": "Open Space Management",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/33337164"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "Q",
+  "name": "Quarry",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/33337220"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "R",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/33337190"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "RA",
+  "name": "Residential/Agricultural",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/33337184"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/33337178"
+ },
+ {
+  "municipality": "Nockamixon Township",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/33337196"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "AR",
+  "name": "Agricultural Residential",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/34428755"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "C-2",
+  "name": "General Commercial/Office",
+  "general": "Commercial",
+  "link": "https://ecode360.com/34429123"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "C-3",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/34429173"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "CR",
+  "name": "Country Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/34428857"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "EP",
+  "name": "Environmental Protection",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/34428829"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "I-1",
+  "name": "Planned Industrial/Office",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/34429253"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "IP",
+  "name": "Institutional Public",
+  "general": "Institutional",
+  "link": "https://ecode360.com/34429346"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "PO",
+  "name": "Professional Office",
+  "general": "Office",
+  "link": "https://ecode360.com/34429217"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/34428895"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "R-1",
+  "name": "Single Family",
+  "general": "Residential",
+  "link": "https://ecode360.com/34428895"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "R-2",
+  "name": "Single Family",
+  "general": "Residential",
+  "link": "https://ecode360.com/34428932"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "R-3",
+  "name": "Multi-Family",
+  "general": "Residential",
+  "link": "https://ecode360.com/34428969"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "R-5",
+  "name": "Mobile Home",
+  "general": "Residential",
+  "link": "https://ecode360.com/34429036"
+ },
+ {
+  "municipality": "Northampton Township",
+  "district": "REC",
+  "name": "Recreation",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/34429392"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "I",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "MB",
+  "name": "Metropolitan Business",
+  "general": "Office",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "OR",
+  "name": "Open Recreation",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "P",
+  "name": "Professional",
+  "general": "Office",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "R-1",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "R-2",
+  "name": "Moderate Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "R-3",
+  "name": "Multi-Family Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "RC",
+  "name": "Commercial - Retail",
+  "general": "Commercial",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Penndel Borough",
+  "district": "SC",
+  "name": "Commercial-Service",
+  "general": "Commercial",
+  "link": "https://ecode360.com/14501330"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "A",
+  "name": "Apartment",
+  "general": "Residential",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "C-1",
+  "name": "Business Professional",
+  "general": "Office",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "C-2",
+  "name": "General Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "I-1",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "I-2",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "I-3",
+  "name": "Airport Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "R-1A",
+  "name": "Single Family Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "R-1B",
+  "name": "Single Family Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "R-2",
+  "name": "Two Family Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "R-3",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Perkasie Borough",
+  "district": "R-3",
+  "name": "Multi-Family Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/10782907"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "C-1",
+  "name": "Neighborhood Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/14150299"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "C-2",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/14150308"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "C-3",
+  "name": "Planned Shopping Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/14150315"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/14150348"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "MHP",
+  "name": "Mobile Home Park",
+  "general": "Residential",
+  "link": "https://ecode360.com/14150323"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "Q",
+  "name": "Quarry District",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/14150355"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "R-1",
+  "name": "Rural Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14150144"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14150190"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "R-3",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14150210"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "R-4",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14150223"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "R-5",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14150236"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "RO",
+  "name": "Rural Residential",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/14150125"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/14150107"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/14150269"
+ },
+ {
+  "municipality": "Plumstead Township",
+  "district": "VR",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14150164"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "H",
+  "name": "Hospital",
+  "general": "Office",
+  "link": "https://ecode360.com/14362231"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "HC",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/14362142"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "HR",
+  "name": "High Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14361961"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/14362255"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "LR",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14361901"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "MR",
+  "name": "Medium Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/14361929"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "NC",
+  "name": "Neighborhood Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/14362075"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "OB",
+  "name": "Office/Business",
+  "general": "Office",
+  "link": "https://ecode360.com/14362208"
+ },
+ {
+  "municipality": "Quakertown Borough",
+  "district": "TC",
+  "name": "Town Center",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/14362005"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "EXT",
+  "name": "Extraction",
+  "general": "Industrial/Utility",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "PC",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "PI",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "PRD-RA",
+  "name": "Planned Residential Development/Rural Agriculture",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "PRD-SRL",
+  "name": "Planned Res Dev/Suburban Residential Low",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "RA",
+  "name": "Rural Agriculture",
+  "general": "Agricultural",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "SRC",
+  "name": "Suburban Residential Conservation",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "SRC",
+  "name": "Suburban Residential Low",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "SRH",
+  "name": "Suburban Residential High",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "SRL",
+  "name": "Suburban Residential Low",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "SRM",
+  "name": "Suburban Residential Medium",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richland Township",
+  "district": "URL",
+  "name": "Urban Residential Low",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/RichlandTownship/"
+ },
+ {
+  "municipality": "Richlandtown Borough",
+  "district": "HC",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://www.richlandtownborough.org/"
+ },
+ {
+  "municipality": "Richlandtown Borough",
+  "district": "RS",
+  "name": "Residential Subdivision",
+  "general": "Residential",
+  "link": "https://www.richlandtownborough.org/"
+ },
+ {
+  "municipality": "Richlandtown Borough",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://www.richlandtownborough.org/"
+ },
+ {
+  "municipality": "Riegelsville Borough",
+  "district": "C",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://riegelsville.org/?page_id=937"
+ },
+ {
+  "municipality": "Riegelsville Borough",
+  "district": "I",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://riegelsville.org/?page_id=937"
+ },
+ {
+  "municipality": "Riegelsville Borough",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://riegelsville.org/?page_id=937"
+ },
+ {
+  "municipality": "Riegelsville Borough",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://riegelsville.org/?page_id=937"
+ },
+ {
+  "municipality": "Riegelsville Borough",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "https://riegelsville.org/?page_id=937"
+ },
+ {
+  "municipality": "Sellersville Borough",
+  "district": "BC",
+  "name": "Borough Core",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/27025320"
+ },
+ {
+  "municipality": "Sellersville Borough",
+  "district": "I",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/27025399"
+ },
+ {
+  "municipality": "Sellersville Borough",
+  "district": "LR",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/27025069"
+ },
+ {
+  "municipality": "Sellersville Borough",
+  "district": "MR",
+  "name": "Medium Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/27025114"
+ },
+ {
+  "municipality": "Sellersville Borough",
+  "district": "MR-1",
+  "name": "Medium Density Residential 1",
+  "general": "Residential",
+  "link": "https://ecode360.com/30692894"
+ },
+ {
+  "municipality": "Sellersville Borough",
+  "district": "NC",
+  "name": "Neighborhood Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/27025238"
+ },
+ {
+  "municipality": "Sellersville Borough",
+  "district": "PR",
+  "name": "Planned Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/27025179"
+ },
+ {
+  "municipality": "Silverdale Borough",
+  "district": "HD",
+  "name": "High Density",
+  "general": "Residential",
+  "link": "https://ecode360.com/9515234"
+ },
+ {
+  "municipality": "Silverdale Borough",
+  "district": "I/I",
+  "name": "Institutional/Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/9515234"
+ },
+ {
+  "municipality": "Silverdale Borough",
+  "district": "R",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/9515234"
+ },
+ {
+  "municipality": "Silverdale Borough",
+  "district": "RC",
+  "name": "Residential-Commercial",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/9515234"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31526261"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "OR",
+  "name": "Outdoor Recreational",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31526365"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "QA",
+  "name": "Quarry/Agricultural",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31526325"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "R-1",
+  "name": "Small Lot Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31525542"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "RA",
+  "name": "Residential/Agricultural",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/31525209"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "RB",
+  "name": "Residential/Agricultural",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/31525355"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "RC",
+  "name": "Rural Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31526119"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "RD",
+  "name": "Residential Development",
+  "general": "Residential",
+  "link": "https://ecode360.com/31525645"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "RDC",
+  "name": "Residential Development/Conservation",
+  "general": "Residential",
+  "link": "https://ecode360.com/31525765"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "TNC",
+  "name": "Traditional Neighborhood Commercial",
+  "general": "Residential",
+  "link": "https://ecode360.com/31526152"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "VC",
+  "name": "Village Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31525921"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "VC-1",
+  "name": "Aquetong Village Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31526057"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "VC-C",
+  "name": "Carversville Village Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31525977"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "VR",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31525488"
+ },
+ {
+  "municipality": "Solebury Township",
+  "district": "VR-C",
+  "name": "Carversville Village Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/31525570"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "AD",
+  "name": "Agricultural",
+  "general": "Agricultural",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "DD",
+  "name": "Development District",
+  "general": "Mixed Use",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "HC",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "PI",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "RP",
+  "name": "Resource Protection",
+  "general": "Resource Protection",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "RR",
+  "name": "Rural Residential",
+  "general": "Agricultural",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "VC",
+  "name": "Village Commercial",
+  "general": "Commercial",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "VR",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Springfield Township",
+  "district": "WS",
+  "name": "Watershed",
+  "general": "Resource Protection",
+  "link": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA"
+ },
+ {
+  "municipality": "Telford Borough",
+  "district": "A",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning"
+ },
+ {
+  "municipality": "Telford Borough",
+  "district": "B",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning"
+ },
+ {
+  "municipality": "Telford Borough",
+  "district": "C",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning"
+ },
+ {
+  "municipality": "Telford Borough",
+  "district": "I",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning"
+ },
+ {
+  "municipality": "Telford Borough",
+  "district": "LI",
+  "name": "Limited Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning"
+ },
+ {
+  "municipality": "Telford Borough",
+  "district": "PMR",
+  "name": "Planned Mixed Residential",
+  "general": "Residential",
+  "link": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning"
+ },
+ {
+  "municipality": "Telford Borough",
+  "district": "RR",
+  "name": "Retail Residential",
+  "general": "Residential",
+  "link": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "C",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "CC",
+  "name": "Controlled Commercial",
+  "general": "Commercial",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "CR",
+  "name": "Country Residential",
+  "general": "Residential",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "E",
+  "name": "Extraction",
+  "general": "Industrial/Utility",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "LC",
+  "name": "Limited Commercial",
+  "general": "Commercial",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "PI",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "RA",
+  "name": "Residential Agricultural",
+  "general": "Agricultural",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "RC",
+  "name": "Residential Conservation",
+  "general": "Residential",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Tinicum Township",
+  "district": "VR",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+ },
+ {
+  "municipality": "Trumbauersville Borough",
+  "district": "CC",
+  "name": "Central Commercial",
+  "general": "Commercial",
+  "link": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf"
+ },
+ {
+  "municipality": "Trumbauersville Borough",
+  "district": "SRL",
+  "name": "Suburban Residential Low",
+  "general": "Residential",
+  "link": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf"
+ },
+ {
+  "municipality": "Trumbauersville Borough",
+  "district": "SRM",
+  "name": "Suburban Residential Medium",
+  "general": "Residential",
+  "link": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf"
+ },
+ {
+  "municipality": "Tullytown Borough",
+  "district": "BC",
+  "name": "Borough Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11443754"
+ },
+ {
+  "municipality": "Tullytown Borough",
+  "district": "HC",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11443754"
+ },
+ {
+  "municipality": "Tullytown Borough",
+  "district": "LI",
+  "name": "Light Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/11443754"
+ },
+ {
+  "municipality": "Tullytown Borough",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11443754"
+ },
+ {
+  "municipality": "Tullytown Borough",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11443754"
+ },
+ {
+  "municipality": "Tullytown Borough",
+  "district": "SC",
+  "name": "Shopping Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11443754"
+ },
+ {
+  "municipality": "Tullytown Borough",
+  "district": "SWD",
+  "name": "Solid Waste Disposal",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/11443754"
+ },
+ {
+  "municipality": "Tullytown Borough",
+  "district": "SWS",
+  "name": "Solid Waste Staging",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/11443754"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "CM",
+  "name": "Conservation Management",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31185736"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "CR-1",
+  "name": "Country Residential-1",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185785"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "CR-2",
+  "name": "Country Residential-2",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185831"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "EIR",
+  "name": "Educational, Institutional, Recreational",
+  "general": "Institutional",
+  "link": "https://ecode360.com/31187408"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "JM",
+  "name": "Jericho Mountain",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31185695"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "MS",
+  "name": "Municipal Services",
+  "general": "Municipal",
+  "link": "https://ecode360.com/31187347"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "POS",
+  "name": "Park and Open Space",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31187441"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "R-2",
+  "name": "Residential-2",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185915"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "VC-1",
+  "name": "Village Commercial-1",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31186749"
+ },
+ {
+  "municipality": "Upper Makefield Township",
+  "district": "VR-1",
+  "name": "Village Residential-1",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185958"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "CC",
+  "name": "Controlled Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "CI",
+  "name": "Campus Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "LI",
+  "name": "Limited Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "R-1",
+  "name": "Residential Conservation",
+  "general": "Residential",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "R-2",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "R-3",
+  "name": "Moderate Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "R-4",
+  "name": "Moderately High Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "R-5",
+  "name": "High Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "R-6",
+  "name": "Highest Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Upper Southampton Township",
+  "district": "RS",
+  "name": "Retail Service",
+  "general": "Commercial",
+  "link": "https://ecode360.com/12736423"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "AQC",
+  "name": "Age Qualified Community",
+  "general": "Residential",
+  "link": "https://ecode360.com/36208160"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "C-1",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/36208263"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "C-2",
+  "name": "Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/36208279"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "CCRC",
+  "name": "Continuing Care Retirement Community",
+  "general": "Residential",
+  "link": "https://ecode360.com/36208101"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "CCRC-2",
+  "name": "Continuing Care Retirement Community",
+  "general": "Residential",
+  "link": "https://ecode360.com/36208130"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "G",
+  "name": "Government/Public District",
+  "general": "Municipal",
+  "link": "https://ecode360.com/36208328"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "I",
+  "name": "Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/36208295"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "IO",
+  "name": "Industrial/Office",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/36208311"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "R-1",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ecode360.com/36207959"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "R-2",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ecode360.com/36207981"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "R-3",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ecode360.com/36208036"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "R-4",
+  "name": "Residence",
+  "general": "Residential",
+  "link": "https://ecode360.com/36208054"
+ },
+ {
+  "municipality": "Warminster Township",
+  "district": "R-4",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/36208054"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "BZ",
+  "name": "Business Zone",
+  "general": "Commercial",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "CBD",
+  "name": "Central Business",
+  "general": "Commercial",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "CE",
+  "name": "Cemetery",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "CR",
+  "name": "Commercial Residential",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "EV",
+  "name": "Eureka Village",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "IST",
+  "name": "Industrial Science Technology",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "IU",
+  "name": "Institutional",
+  "general": "Institutional",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "J",
+  "name": "Junkyard",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "MR",
+  "name": "Mixed Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "OI",
+  "name": "Office Industrial",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "OS/P",
+  "name": "Open Space/Parkland",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "PI-2",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "Pl-1",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "Pl-1A",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "Pl-2",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "Q",
+  "name": "Quarry",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "R-1C",
+  "name": "Residential Single Family Cluster",
+  "general": "Residential",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "R1",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "R2",
+  "name": "Medium Density Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "R2-I",
+  "name": "Residential Infill",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "R3",
+  "name": "Single Family Cluster",
+  "general": "Residential",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "RA",
+  "name": "Residential Agricultural",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "RA",
+  "name": "Residential Agriculture",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "RA-2",
+  "name": "Residential Agriculture",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warrington Township",
+  "district": "WV",
+  "name": "Warrington Village",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/WA0807/laws/LF1411093.pdf"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "C-1",
+  "name": "Local Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11667093"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "C-2",
+  "name": "Highway Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11667106"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "C-3",
+  "name": "Commercial-Multi-Family",
+  "general": "Mixed Use",
+  "link": "https://ecode360.com/11667115"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "H",
+  "name": "Historical",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/11667965"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "LI",
+  "name": "Limited Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/11667276"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "MF-1",
+  "name": "Multi-Family",
+  "general": "Residential",
+  "link": "https://ecode360.com/11667051"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "MF-2",
+  "name": "Multi-Family Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11667060"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "MHP",
+  "name": "MHP Mobile Home Park District",
+  "general": "Residential",
+  "link": "https://ecode360.com/32026849"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "O",
+  "name": "Office/Non-Manufacturing",
+  "general": "Office",
+  "link": "https://ecode360.com/11667124"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "R-1",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11667006"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "R-1A",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11667015"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "R-2",
+  "name": "Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11667024"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "RA",
+  "name": "Residential - Agricultural District",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/11666988"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "RG",
+  "name": "Residential - Golf District",
+  "general": "Residential",
+  "link": "https://ecode360.com/11667042"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "RR",
+  "name": "Restricted Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/11667033"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "VC",
+  "name": "Village Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11667072"
+ },
+ {
+  "municipality": "Warwick Township",
+  "district": "VC-2",
+  "name": "Village Commercial-2",
+  "general": "Commercial",
+  "link": "https://ecode360.com/11667084"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "EXT",
+  "name": "Extraction",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/34154378#34154378"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "IS",
+  "name": "Insitutional Service",
+  "general": "Institutional",
+  "link": "https://ecode360.com/34154300#34154300"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "MHP",
+  "name": "Mobile Home Park",
+  "general": "Residential",
+  "link": "https://ecode360.com/34154435#34154435"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "PC",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/34154053#34154053"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "PC-2",
+  "name": "Planned Commercial",
+  "general": "Commercial",
+  "link": "https://ecode360.com/34154127#34154127"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "PI",
+  "name": "Planned Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/34154214#34154214"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "RA",
+  "name": "Residential Agricultural",
+  "general": "Agricultural",
+  "link": "https://ecode360.com/34153612#34153612"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "RC",
+  "name": "Residential Conservation",
+  "general": "Residential",
+  "link": "https://ecode360.com/34153517#34153517"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "REC",
+  "name": "Recreational Service",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/34154406#34154406"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "SR",
+  "name": "Suburban Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/34153706#34153706"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "VC",
+  "name": "Village Center",
+  "general": "Commercial",
+  "link": "https://ecode360.com/34153771#34153771"
+ },
+ {
+  "municipality": "West Rockhill Township",
+  "district": "VR",
+  "name": "Village Residential",
+  "general": "Residential",
+  "link": "https://ecode360.com/34153949#34153949"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "CM",
+  "name": "Conservation Management",
+  "general": "Resource Protection",
+  "link": "https://ecode360.com/31185736"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "CR-1",
+  "name": "Country Residential-1",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185785"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "CR-2",
+  "name": "Country Residential-2",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31185831"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "EIR",
+  "name": "Educational, Institutional, Recreational",
+  "general": "Institutional",
+  "link": "https://ecode360.com/31187408"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "MS",
+  "name": "Municipal Services",
+  "general": "Municipal",
+  "link": "https://ecode360.com/31187347"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "PS",
+  "name": "Professional Service",
+  "general": "Office",
+  "link": "https://ecode360.com/31186573"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "QA",
+  "name": "Quarry",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31187191"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "QA-A",
+  "name": "Quarry/Agricultural - A",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31187469"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "R-2",
+  "name": "Residential-2",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185915"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "RI",
+  "name": "Rural Industrial",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31187072"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "RIA",
+  "name": "Rural Industrial-A",
+  "general": "Industrial/Utility",
+  "link": "https://ecode360.com/31187227"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "VC-1",
+  "name": "Village Commercial-1",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31186749"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "VC-2",
+  "name": "Village Commercial-2",
+  "general": "Commercial",
+  "link": "https://ecode360.com/31186806"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "VR-1",
+  "name": "Village Residential-1",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185958"
+ },
+ {
+  "municipality": "Wrightstown Township",
+  "district": "VR-4",
+  "name": "Village Residential-4",
+  "general": "Residential",
+  "link": "https://ecode360.com/31185998"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "C-1",
+  "name": "Pedestrian-Oriented Commercial",
+  "general": "Commercial",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "C-2",
+  "name": "Vehicular-Oriented Commercial",
+  "general": "Commercial",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "I-1",
+  "name": "Industrial District",
+  "general": "Industrial/Utility",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "R-1",
+  "name": "Low Density Residential",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "R-1A",
+  "name": "Medium/Low Density Residential",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "R-2",
+  "name": "Medium Density Residential",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "R-2A",
+  "name": "Medium/High Density Residential",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "R-3",
+  "name": "High Density Residential",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "R-R",
+  "name": "Residential/Recreational",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ },
+ {
+  "municipality": "Yardley Borough",
+  "district": "TND",
+  "name": "Traditional Neighborhood Development",
+  "general": "Residential",
+  "link": "https://www.codepublishing.com/PA/YardleyBorough/"
+ }
+]

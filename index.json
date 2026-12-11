@@ -1,0 +1,2967 @@
+[
+ {
+  "url": "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf",
+  "municipalities": [
+   "Durham Township"
+  ],
+  "status": "ok",
+  "file": "files/95fe5700f170.pdf",
+  "sha256": "97664ea5caebb62e84463b8388072dc681adc833e36e26586be4984496b8dc2b",
+  "bytes": 1673495
+ },
+ {
+  "url": "http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf",
+  "municipalities": [
+   "Tinicum Township"
+  ],
+  "status": "HTTP 404"
+ },
+ {
+  "url": "http://www.haycocktwp.com/zoning_ordinance.htm",
+  "municipalities": [
+   "Haycock Township"
+  ],
+  "status": "HTTP 000"
+ },
+ {
+  "url": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf",
+  "municipalities": [
+   "Hulmeville Borough"
+  ],
+  "status": "ok",
+  "file": "files/824f219b223d.pdf",
+  "sha256": "7870b67a4cbf82542d20436ef5771b03c190691bebc7af2cdfc8c3ddd26bf5d7",
+  "bytes": 265805
+ },
+ {
+  "url": "https://bedminsterpa.com/building-zoning/",
+  "municipalities": [
+   "Bedminster Township"
+  ],
+  "status": "ok",
+  "file": "files/d3dffff0e755.html",
+  "sha256": "9b7afa5de2a64507bd4ce582688fc5c4a5c25c39b75ccc6793d3b06c645a1b96",
+  "bytes": 83362
+ },
+ {
+  "url": "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf",
+  "municipalities": [
+   "Bridgeton Township"
+  ],
+  "status": "ok",
+  "file": "files/75fe5594509e.pdf",
+  "sha256": "e38ab429e8396d6956489a78f70efe0ae6bf9268b7bd829e4cd34529e393e591",
+  "bytes": 13248537
+ },
+ {
+  "url": "https://bridgetontwp.org/wp-content/uploads/2015/09/zoning_ordinance_bridgeton_022317.pdf",
+  "municipalities": [
+   "Bridgeton Township"
+  ],
+  "status": "ok",
+  "file": "files/b7889ca98815.pdf",
+  "sha256": "e38ab429e8396d6956489a78f70efe0ae6bf9268b7bd829e4cd34529e393e591",
+  "bytes": 13248537
+ },
+ {
+  "url": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755",
+  "municipalities": [
+   "Springfield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-5306",
+  "municipalities": [
+   "Springfield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborough_pa/0-0-0-6008",
+  "municipalities": [
+   "Telford Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://codelibrary.amlegal.com/codes/telfordborpa/latest/telfordborpa/chapter_27__zoning",
+  "municipalities": [
+   "Telford Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/10730983",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/28dd89839579.html",
+  "sha256": "c4ae905425d5cf4a5b02b22758f87758296b74f6026f7942e8783aa921e7ef0f",
+  "bytes": 117654
+ },
+ {
+  "url": "https://ecode360.com/10731000",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/fac8b829d45a.html",
+  "sha256": "dd832a4378a84394dee84cbc91838b57c731a67dec42cfc2eab683992b2e7017",
+  "bytes": 118870
+ },
+ {
+  "url": "https://ecode360.com/10731017",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/0a54e94b69d3.html",
+  "sha256": "686800224dccc6a9a14dab0034b20d031eee7c6f7a0e11e88bd31b8a165820f5",
+  "bytes": 130848
+ },
+ {
+  "url": "https://ecode360.com/10731034",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/ff2ebf805786.html",
+  "sha256": "d1f51ccec4116df8f5de18afd5076b8701ad037637b20a1f368024cf2fffc879",
+  "bytes": 127427
+ },
+ {
+  "url": "https://ecode360.com/10731066",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/513c04e89658.html",
+  "sha256": "70647f9abea4d4b853f9ffa0001f4a7dec6774325e4dfcad0ba322b11e91b201",
+  "bytes": 120231
+ },
+ {
+  "url": "https://ecode360.com/10731077",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/3bcb24cccdae.html",
+  "sha256": "773022d8647590d717b57120ebbaeb83fffdfd0cec944e8b4d49aa7ef0737c0e",
+  "bytes": 131314
+ },
+ {
+  "url": "https://ecode360.com/10731094",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/c576ad2668be.html",
+  "sha256": "08788f2bb420d2bc58ed76c44d0ac20988dce630675af34c9f103f064466e49c",
+  "bytes": 91694
+ },
+ {
+  "url": "https://ecode360.com/10731122",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/c591d4929d20.html",
+  "sha256": "a6b8f5ed580e3c8a070229ce8b0649a4e067d7c65d773f66dec6d2f5165d4b87",
+  "bytes": 103776
+ },
+ {
+  "url": "https://ecode360.com/10731137",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/3fc37354fbf8.html",
+  "sha256": "df5b9d9eb03217aa2ff014c3a0f05573f2a28c87865e4a1672e2a32a613bc09f",
+  "bytes": 103722
+ },
+ {
+  "url": "https://ecode360.com/10731163",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "ok",
+  "file": "files/a6fbe3a81dd4.html",
+  "sha256": "59a771fad17e55c686f0559fb817d739b07d25a30ad28060af785c30d6468d11",
+  "bytes": 109666
+ },
+ {
+  "url": "https://ecode360.com/10731196",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/10731209",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/10731222",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/10731239",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/10731272",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/10731291",
+  "municipalities": [
+   "Doylestown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/10782907",
+  "municipalities": [
+   "Perkasie Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11179636",
+  "municipalities": [
+   "Hilltown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226273",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226315",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226362",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226403",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226459",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226496",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226556",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226848",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226891",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11226930",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11227077",
+  "municipalities": [
+   "Lower Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11443754",
+  "municipalities": [
+   "Tullytown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11443777",
+  "municipalities": [
+   "Tullytown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11666988",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667006",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667015",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667024",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667033",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667042",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667051",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667060",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667072",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667084",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667093",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667106",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667115",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667124",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667276",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11667965",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11746830",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11746869",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11746894",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "ok",
+  "file": "files/aff94547848c.html",
+  "sha256": "8c44fb44799e0db666c331079677588c1d547f69ba724c3538cd77f9c52fe234",
+  "bytes": 357211
+ },
+ {
+  "url": "https://ecode360.com/11746944",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11747027",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11747085",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11747152",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11747190",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11747232",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11747270",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/11747308",
+  "municipalities": [
+   "New Hope Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/12736423",
+  "municipalities": [
+   "Upper Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/12736459",
+  "municipalities": [
+   "Upper Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13027886",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028003",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028040",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028078",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028097",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028132",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028179",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "ok",
+  "file": "files/a5da8b6945a3.html",
+  "sha256": "5866e0f5e4c7cefecc8bc690f071be31a01d3c8567b11e44f5de8bb78dcd62e3",
+  "bytes": 144559
+ },
+ {
+  "url": "https://ecode360.com/13028294",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028391",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028426",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028460",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028567",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028607",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028678",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028709",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13028994",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/13029033",
+  "municipalities": [
+   "Middletown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150107",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150125",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "ok",
+  "file": "files/1a7b55d10b60.html",
+  "sha256": "250a9dc717fcfd800d97209e93e35bba2c6b3597b31886948a651749ac4860fe",
+  "bytes": 90626
+ },
+ {
+  "url": "https://ecode360.com/14150144",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150164",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150190",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150210",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150223",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150236",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150269",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150299",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150308",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150315",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150323",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150348",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14150355",
+  "municipalities": [
+   "Plumstead Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14361901",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14361929",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "ok",
+  "file": "files/dfbb8145fe98.html",
+  "sha256": "4053d5c42302360d7cbaf53b273d3b281ebef37f6e292eba4945601029d39ab7",
+  "bytes": 736540
+ },
+ {
+  "url": "https://ecode360.com/14361961",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14362005",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14362075",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14362142",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14362208",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14362231",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14362255",
+  "municipalities": [
+   "Quakertown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14501330",
+  "municipalities": [
+   "Penndel Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/14501364",
+  "municipalities": [
+   "Penndel Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490562",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490587",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490613",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490628",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490671",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490696",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "ok",
+  "file": "files/6c63e70e4212.html",
+  "sha256": "8adc1762e1532221729a66b252aae186293064860328cb63db43188c95201e10",
+  "bytes": 477449
+ },
+ {
+  "url": "https://ecode360.com/15490711",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490726",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490752",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490779",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490804",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490832",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/15490847",
+  "municipalities": [
+   "New Britain Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053556",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053557",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053560",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053562",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053566",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053572",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053576",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053584",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053585",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "ok",
+  "file": "files/59d4ff2a467a.html",
+  "sha256": "68fc448a5cf9ec94a9e7d8870879c5a307cd0d69c25f73f1b7b3a9b7aa63e9af",
+  "bytes": 195060
+ },
+ {
+  "url": "https://ecode360.com/16053586",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053591",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053626",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053630",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053633",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/16053635",
+  "municipalities": [
+   "Doylestown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/27025069",
+  "municipalities": [
+   "Sellersville Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/27025114",
+  "municipalities": [
+   "Sellersville Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/27025179",
+  "municipalities": [
+   "Sellersville Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/27025238",
+  "municipalities": [
+   "Sellersville Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/27025320",
+  "municipalities": [
+   "Sellersville Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/27025399",
+  "municipalities": [
+   "Sellersville Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169303",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169320",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169335",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169349",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169394",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "ok",
+  "file": "files/34d631e5718a.html",
+  "sha256": "51ab3a6566cf2276c6106dcd38caeec0e51bf255b764426f36ce97b4c59bfcb7",
+  "bytes": 80516
+ },
+ {
+  "url": "https://ecode360.com/29169408",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169422",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169435",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169448",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/29169461",
+  "municipalities": [
+   "Lower Southampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/30692894",
+  "municipalities": [
+   "Sellersville Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/30868231",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31185695",
+  "municipalities": [
+   "Upper Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31185736",
+  "municipalities": [
+   "Newtown Township",
+   "Upper Makefield Township",
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31185785",
+  "municipalities": [
+   "Upper Makefield Township",
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31185831",
+  "municipalities": [
+   "Upper Makefield Township",
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31185874",
+  "municipalities": [
+   "Newtown Township"
+  ],
+  "status": "ok",
+  "file": "files/48d06c27f03e.html",
+  "sha256": "9fe915dbb3c74ef50cb1d7f100065e5c5d647ae1e5708b6f2b6296b36828d8f9",
+  "bytes": 378813
+ },
+ {
+  "url": "https://ecode360.com/31185915",
+  "municipalities": [
+   "Newtown Township",
+   "Upper Makefield Township",
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31185958",
+  "municipalities": [
+   "Upper Makefield Township",
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31185998",
+  "municipalities": [
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31186573",
+  "municipalities": [
+   "Newtown Township",
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31186598",
+  "municipalities": [
+   "Newtown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31186639",
+  "municipalities": [
+   "Newtown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31186749",
+  "municipalities": [
+   "Upper Makefield Township",
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31186806",
+  "municipalities": [
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31186864",
+  "municipalities": [
+   "Newtown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31186952",
+  "municipalities": [
+   "Newtown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187012",
+  "municipalities": [
+   "Newtown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187072",
+  "municipalities": [
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187132",
+  "municipalities": [
+   "Newtown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187191",
+  "municipalities": [
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187227",
+  "municipalities": [
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187290",
+  "municipalities": [
+   "Newtown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187347",
+  "municipalities": [
+   "Newtown Township",
+   "Upper Makefield Township",
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187408",
+  "municipalities": [
+   "Newtown Township",
+   "Upper Makefield Township",
+   "Wrightstown Township"
+  ],
+  "status": "ok",
+  "file": "files/73eb69adace3.html",
+  "sha256": "34ae9dd1977b215eec0956254a0217b5924d7bf00b34101a86ba8e6821de2a08",
+  "bytes": 232094
+ },
+ {
+  "url": "https://ecode360.com/31187441",
+  "municipalities": [
+   "Newtown Township",
+   "Upper Makefield Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31187469",
+  "municipalities": [
+   "Wrightstown Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224071",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224127",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224192",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224248",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224293",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224338",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224381",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224448",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224497",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224552",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224624",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31224694",
+  "municipalities": [
+   "East Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31426553",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31426583",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31426617",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "ok",
+  "file": "files/4e14b1bd5e54.html",
+  "sha256": "208124177da90ef4c51c7dcbc464f634b21137b23c46ef593c34e947fdd1cfb9",
+  "bytes": 957274
+ },
+ {
+  "url": "https://ecode360.com/31426656",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31426690",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31426799",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31426846",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31426917",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31427025",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31427073",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31427113",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31427156",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31427190",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "ok",
+  "file": "files/8e54e862f149.html",
+  "sha256": "c79e61a4fe2da3761956878b1e936b0c96040c7563d0a5b50e3d600d53dcc4f6",
+  "bytes": 957271
+ },
+ {
+  "url": "https://ecode360.com/31427237",
+  "municipalities": [
+   "Bristol Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525209",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525355",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525488",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525542",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525570",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525645",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525765",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525921",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31525977",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "ok",
+  "file": "files/5bbf97347e7f.html",
+  "sha256": "1bf76cf8b95a7c2aa7bdafe77efbf127ead7e7e28f07621979e137b81d3b34f7",
+  "bytes": 108867
+ },
+ {
+  "url": "https://ecode360.com/31526057",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31526119",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31526152",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31526261",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31526325",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31526365",
+  "municipalities": [
+   "Solebury Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31575886",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "ok",
+  "file": "files/d0eaf9e32236.html",
+  "sha256": "908ea44b12bd830152c1d71498f194ba6093d986ac79c07584ae65f1c167d36c",
+  "bytes": 97844
+ },
+ {
+  "url": "https://ecode360.com/31575905",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31575996",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576012",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576027",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576052",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576065",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576075",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576086",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576098",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576113",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576132",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "ok",
+  "file": "files/816cbf1161b6.html",
+  "sha256": "f4d225aac07cea9d3d4dfd66acf601000244136676b9326ed2dffe496cfb62fa",
+  "bytes": 89931
+ },
+ {
+  "url": "https://ecode360.com/31576143",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/31576161",
+  "municipalities": [
+   "New Britain Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32026849",
+  "municipalities": [
+   "Warwick Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32266591",
+  "municipalities": [
+   "Dublin Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32266597",
+  "municipalities": [
+   "Dublin Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32266604",
+  "municipalities": [
+   "Dublin Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32266618",
+  "municipalities": [
+   "Dublin Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32266625",
+  "municipalities": [
+   "Dublin Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32266632",
+  "municipalities": [
+   "Dublin Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32391963",
+  "municipalities": [
+   "Dublin Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32391985",
+  "municipalities": [
+   "Dublin Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32735894",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32735945",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32736089",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "ok",
+  "file": "files/423ca3c4aba4.html",
+  "sha256": "1f1b09f06c015716ae5bd3e7dab18b6f9979709121fe330b09e501717de3f425",
+  "bytes": 86122
+ },
+ {
+  "url": "https://ecode360.com/32736178",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32736209",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32736453",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32736523",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32736584",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/32736652",
+  "municipalities": [
+   "Chalfont Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/33337164",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/33337178",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/33337184",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/33337190",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/33337196",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/33337202",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/33337208",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "ok",
+  "file": "files/eef6e6dc6cdc.html",
+  "sha256": "d2532cc3413d3575824726935de2a16796a0d245464036a49656895b7d7f92b8",
+  "bytes": 422481
+ },
+ {
+  "url": "https://ecode360.com/33337214",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/33337220",
+  "municipalities": [
+   "Nockamixon Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34153517",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34153612",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34153706",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34153771",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34153949",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34154053",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34154127",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34154214",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "ok",
+  "file": "files/d68cab88cd1a.html",
+  "sha256": "248ca0052264620d19a363b8e6a1bcaef94bb4df5986bf35108849fc757da640",
+  "bytes": 82315
+ },
+ {
+  "url": "https://ecode360.com/34154300",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34154378",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34154406",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34154435",
+  "municipalities": [
+   "West Rockhill Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34428755",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34428829",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34428857",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34428895",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34428932",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34428969",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34429036",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34429123",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34429173",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34429217",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34429253",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/34429346",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "ok",
+  "file": "files/680b3b7f3c69.html",
+  "sha256": "b98ce3dd48462aa203deebc55ad281f7d3a4a1ddff5ecd674d65b90ef1abe2b5",
+  "bytes": 106275
+ },
+ {
+  "url": "https://ecode360.com/34429392",
+  "municipalities": [
+   "Northampton Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36207959",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36207981",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208036",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208054",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208101",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208130",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208160",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208263",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208279",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208295",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/36208311",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "ok",
+  "file": "files/b00361ba397f.html",
+  "sha256": "1c3c6b1fd04c60dfe23a4dee840074ec11b64e98b418523eac6343f9b405cd6a",
+  "bytes": 76582
+ },
+ {
+  "url": "https://ecode360.com/36208328",
+  "municipalities": [
+   "Warminster Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/41359668",
+  "municipalities": [
+   "Warrington Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44166373",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44166466",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44166531",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44166642",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44166722",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44166850",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44167022",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44167052",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44167191",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44167260",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/44498967",
+  "municipalities": [
+   "Richland Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/45592762",
+  "municipalities": [
+   "Richlandtown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/45592905",
+  "municipalities": [
+   "Richlandtown Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/6872394",
+  "municipalities": [
+   "Morrisville Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125081",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125081v",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125295",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125342",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125354",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125376",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125442",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125491",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125527",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125540",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125561",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125656",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125680",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125719",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "ok",
+  "file": "files/67065a0310ac.html",
+  "sha256": "d6704ad9ab900b4f262a235a20af94df7754676f48c727d22f830100bcc7b99b",
+  "bytes": 579801
+ },
+ {
+  "url": "https://ecode360.com/7125787",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125819",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125867",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125895",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7125916",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7126415",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7126541",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7126549",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7126591",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7126658",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "ok",
+  "file": "files/cd63e6765bd6.html",
+  "sha256": "6810c1484529efe63a387363e63539115779210cb5121c6529d96845e630d373",
+  "bytes": 579802
+ },
+ {
+  "url": "https://ecode360.com/7126690",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7126691",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7126814",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/7127010",
+  "municipalities": [
+   "Falls Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/9515234",
+  "municipalities": [
+   "Silverdale Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/9515894",
+  "municipalities": [
+   "Silverdale Borough"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/WA0807/laws/LF1411093.pdf",
+  "municipalities": [
+   "Warrington Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://ecode360.com/attachment/325021/HI2020-160b%20Table%20of%20Use%20Regulations.pdf",
+  "municipalities": [
+   "Hilltown Township"
+  ],
+  "status": "ok",
+  "file": "files/1185fcf48e61.pdf",
+  "sha256": "6fdb05247e2d7b2a4037b74b749cfd9f7a4cb6bd7f42afc577b6f86e5026c45d",
+  "bytes": 90177
+ },
+ {
+  "url": "https://ecode360.com/attachment/336562/MO2399-465a%20Table%20465-17%20Land%20Uses.pdf",
+  "municipalities": [
+   "Morrisville Borough"
+  ],
+  "status": "ok",
+  "file": "files/5c36a21d3ef4.pdf",
+  "sha256": "e0762872e4fcf80be8a624de2692f5476c4320ed6dd4e81bf8a7104009628e1b",
+  "bytes": 152797
+ },
+ {
+  "url": "https://ecode360.com/attachment/338517/BR1318-205a%20Table%20of%20Use%20Regulations.pdf",
+  "municipalities": [
+   "Bristol Township"
+  ],
+  "status": "ok",
+  "file": "files/0a9357cc4d86.pdf",
+  "sha256": "608b0b9cf7eadde848f9161a35430e7c82a4cf1a002e948e11358a06dc9b7d9f",
+  "bytes": 187863
+ },
+ {
+  "url": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf",
+  "municipalities": [
+   "Newtown Borough"
+  ],
+  "status": "ok",
+  "file": "files/c74f29df3ae1.pdf",
+  "sha256": "92d492ad31eb07d5a4ff537ab46c535d92a2128ed06ecda90d2646d44c523380",
+  "bytes": 4458044
+ },
+ {
+  "url": "https://haycocktownship.gov/wp-content/uploads/2025/11/Zoning-Ordinance-2025.pdf",
+  "municipalities": [
+   "Haycock Township"
+  ],
+  "status": "ok",
+  "file": "files/2dda5de647e0.pdf",
+  "sha256": "04b5bbd88ea81119f0888b58b4d560fcde11aae35b4da6f068d6221af5b35bd4",
+  "bytes": 8143740
+ },
+ {
+  "url": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf",
+  "municipalities": [
+   "Ivyland Borough"
+  ],
+  "status": "ok",
+  "file": "files/28c3f5c31e2c.pdf",
+  "sha256": "1816ec51e05a19d968ef236e9b867ba164d46af3c125998b41c650ee9db94170",
+  "bytes": 895347
+ },
+ {
+  "url": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf",
+  "municipalities": [
+   "Langhorne Borough"
+  ],
+  "status": "ok",
+  "file": "files/c98d1249a574.pdf",
+  "sha256": "89095c34b36696b3a843e33f548ca20f07de36b4e483a730ea4f5fef7ff08b35",
+  "bytes": 10484890
+ },
+ {
+  "url": "https://langhornemanor.org/document/zoning-code-1993/",
+  "municipalities": [
+   "Langhorne Manor Borough"
+  ],
+  "status": "ok",
+  "file": "files/68932fb96f4a.pdf",
+  "sha256": "126f83c2f4581af30f2278daf362b24fa55506cc8787761776f8603ff0a2b2e9",
+  "bytes": 3831574
+ },
+ {
+  "url": "https://langhornemanor.org/document/zoning-ordinance-1993/",
+  "municipalities": [
+   "Langhorne Manor Borough"
+  ],
+  "status": "ok",
+  "file": "files/e90de3556f23.pdf",
+  "sha256": "126f83c2f4581af30f2278daf362b24fa55506cc8787761776f8603ff0a2b2e9",
+  "bytes": 3831574
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTIVMHMAHOPADI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTIXBPBUPRDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVIIICODI_DIV1GECODI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVIIICODI_DIV21HICODI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVIIININDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVIOV_DIV1SCSPCIHOOV",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV10R-REDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV11.5R-RECODI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV11R-INDEREDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV12R-RIREDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV13APDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV14R-INRECODI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV15MXMIEWADEDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV1RUDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV21REDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV32REDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV4REDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV5REDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV6TODI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV7REDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV8DI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTVREDI_DIV9R-REDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTX-APPLCOPAUNDEDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIINDI_DIV1LIINDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIINDI_DIV2GEINDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIISTCOREDI_DIV1CSCOSTDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXIISTCOREDI_DIV2REREDI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://library.municode.com/pa/bensalem/codes/code_of_ordinances?nodeId=PTIIGELE_CH232ZO_ARTXPCPLCOPADI",
+  "municipalities": [
+   "Bensalem Township"
+  ],
+  "status": "blocked"
+ },
+ {
+  "url": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf",
+  "municipalities": [
+   "Milford Township"
+  ],
+  "status": "ok",
+  "file": "files/64fe9343e9c2.pdf",
+  "sha256": "8cd355db9b609ea56d752d4f5988c23fcb004514c8a1a4c243d11c6a09ab40aa",
+  "bytes": 2154041
+ },
+ {
+  "url": "https://riegelsville.org/?page_id=937",
+  "municipalities": [
+   "Riegelsville Borough"
+  ],
+  "status": "ok",
+  "file": "files/f4acb5ada297.html",
+  "sha256": "1e98f4c74e33d1173787c69a182655c9a402ae867d0e15b80d70f9960b12357f",
+  "bytes": 62705
+ },
+ {
+  "url": "https://riegelsville.org/wp-content/uploads/Zoning-Book-March-2012-Ord-222-PDF-1.pdf",
+  "municipalities": [
+   "Riegelsville Borough"
+  ],
+  "status": "ok",
+  "file": "files/8b88694421d8.pdf",
+  "sha256": "91356046d4aca1049e9e9cd7b24848a116c8ba0c54eaf317f2232e06c89503e8",
+  "bytes": 3012209
+ },
+ {
+  "url": "https://tinicumtownship.org/wp-content/uploads/2024/01/CODIFIED_ZONING_ORDINANCE_REVISED%208-7-23.pdf",
+  "municipalities": [
+   "Tinicum Township"
+  ],
+  "status": "ok",
+  "file": "files/4752d306bbf4.pdf",
+  "sha256": "23ab8f4ab09c0ac0d1773790acb7d1bc297120f5f85877fcd0fad1c2aae96f79",
+  "bytes": 9213080
+ },
+ {
+  "url": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf",
+  "municipalities": [
+   "Trumbauersville Borough"
+  ],
+  "status": "ok",
+  "file": "files/c7034d577a3b.pdf",
+  "sha256": "e875d19e738cf95dd514ed04992435ae0979a9a0774c532364991252d018faff",
+  "bytes": 8731136
+ },
+ {
+  "url": "https://www.buckinghampa.org/DocumentCenter/View/634/Zoning-Ordinance-Incorporating-Amendments-Enacted-To-September-22-2021-PDF",
+  "municipalities": [
+   "Buckingham Township"
+  ],
+  "status": "ok",
+  "file": "files/e98599c970a2.pdf",
+  "sha256": "3bec4164f20b05baa29d28d7af4d8e7b55c3654d770fbd19bf9347f3d732a0d6",
+  "bytes": 6468467
+ },
+ {
+  "url": "https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf",
+  "municipalities": [
+   "Buckingham Township"
+  ],
+  "status": "HTTP 404"
+ },
+ {
+  "url": "https://www.codepublishing.com/PA/BristolTownship/",
+  "municipalities": [
+   "Bristol Township"
+  ],
+  "status": "ok",
+  "file": "files/b6b03f2086b8.html",
+  "sha256": "580ff9055933669e26775e078212c4249d44e6adc36fea4d50d6a4e2a0d6deb0",
+  "bytes": 139964
+ },
+ {
+  "url": "https://www.codepublishing.com/PA/RichlandTownship/",
+  "municipalities": [
+   "Richland Township"
+  ],
+  "status": "ok",
+  "file": "files/72b1b9353db1.html",
+  "sha256": "5d49c2927c04cd11f9430299a7d00978046ce6f9bcd9eb949cc15535c3d62464",
+  "bytes": 88285
+ },
+ {
+  "url": "https://www.codepublishing.com/PA/YardleyBorough/",
+  "municipalities": [
+   "Yardley Borough"
+  ],
+  "status": "ok",
+  "file": "files/9b5f1bd92c5d.html",
+  "sha256": "c640af065a47d7830cd3f51ae92cb04df3079b9bf1869857ec6b7adefe479803",
+  "bytes": 92788
+ },
+ {
+  "url": "https://www.richlandtownborough.org/",
+  "municipalities": [
+   "Richlandtown Borough"
+  ],
+  "status": "ok",
+  "file": "files/d83eee5b1412.html",
+  "sha256": "172a26e7be389ba82854583f0837c28a196d62a4b70c559cff9201047dd94d48",
+  "bytes": 160426
+ }
+]
