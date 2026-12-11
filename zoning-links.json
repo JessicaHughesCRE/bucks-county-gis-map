@@ -1,6 +1,7 @@
 {
- "_help": "One entry per township or borough, named as the county names it. It says where each district's permitted uses are in the zoning ordinance, so the map's button opens right there. 'districts' gives, per district code, either 'url' (a web link straight to that district's section) or 'page' (the printed page number in the ordinance PDF), with an optional 'section'. 'pdf' is the ordinance PDF's web address or the name of a PDF file in this repository, and 'pdfPageOffset' is added to a printed page number to get the PDF page. 'useTable' adds a second button for a township-wide table of uses, by 'page' or 'url'. 'aliases' maps a district code on the county map to the ordinance's code when they differ, like {\"IND\": \"I\"}. 'wholeCodeLink': true means the county map's link for this municipality opens the whole code rather than each district. A municipality with no entry uses the county map's own link for each district. A district can add a 'note', shown under its button. A district can say {\"sameAs\": \"CR-2\"} when the ordinance says it allows the same uses as another district; its button then opens that district's section.",
+ "_help": "One entry per township or borough, named as the county names it. It says where each district's permitted uses are in the zoning ordinance, so the map's button opens right there. 'districts' gives, per district code, either 'url' (a web link straight to that district's section) or 'page' (the printed page number in the ordinance PDF), with an optional 'section'. 'pdf' is the ordinance PDF's web address or the name of a PDF file in this repository, and 'pdfPageOffset' is added to a printed page number to get the PDF page. 'useTable' adds a second button for a township-wide table of uses, by 'page' or 'url'. 'aliases' maps a district code on the county map to the ordinance's code when they differ, like {\"IND\": \"I\"}. 'wholeCodeLink': true means the county map's link for this municipality opens the whole code rather than each district. A municipality with no entry uses the county map's own link for each district. A district can add a 'note', shown under its button. A district can say {\"sameAs\": \"CR-2\"} when the ordinance says it allows the same uses as another district; its button then opens that district's section. 'verified' is the date someone last checked that this municipality's buttons open the right places (YYYY-MM-DD); the Zoning tab shows it as \"Last verified\". A municipality whose entry has only 'verified' uses the county map's link for each district.",
  "Bedminster Township": {
+  "verified": "2026-12-04",
   "source": "Zoning Ordinance, January 1, 2024 printing (through Ordinance 259)",
   "pdf": "bedminster-zoning-ordinance.pdf",
   "pdfPageOffset": 9,
@@ -42,7 +43,11 @@
    }
   }
  },
+ "Bensalem Township": {
+  "verified": "2026-12-04"
+ },
  "Bridgeton Township": {
+  "verified": "2026-12-08",
   "source": "Zoning Ordinance (2017 posting, scanned). One chart, Section 306, lists every district's uses (printed pages 3-5 to 3-13); there is no section per district. Pages are numbered by article, so the link uses the PDF page.",
   "pdf": "https://bridgetontwp.org/wp-content/uploads/2015/09/zoning_ordinance_bridgeton_022317.pdf",
   "wholeCodeLink": true,
@@ -51,7 +56,11 @@
    "label": "Open Section 306, Table of Permitted Uses by District, all districts"
   }
  },
+ "Bristol Borough": {
+  "verified": "2026-12-04"
+ },
  "Bristol Township": {
+  "verified": "2026-12-08",
   "source": "Chapter 205, Zoning, Attachment 1, Table of Use Regulations (eCode360, amended through 3-21-2024)",
   "wholeCodeLink": true,
   "useTable": {
@@ -60,6 +69,7 @@
   }
  },
  "Buckingham Township": {
+  "verified": "2026-12-08",
   "source": "Zoning Ordinance incorporating amendments enacted to September 22, 2021",
   "pdf": "https://www.buckinghampa.org/DocumentCenter/View/634/Zoning-Ordinance-Incorporating-Amendments-Enacted-To-September-22-2021-PDF",
   "pdfPageOffset": 12,
@@ -166,7 +176,14 @@
    }
   }
  },
+ "Chalfont Borough": {
+  "verified": "2026-12-04"
+ },
+ "Doylestown Borough": {
+  "verified": "2026-12-04"
+ },
  "Doylestown Township": {
+  "verified": "2026-12-04",
   "districts": {
    "R-4": {
     "url": "https://ecode360.com/10731077"
@@ -174,6 +191,7 @@
   }
  },
  "Dublin Borough": {
+  "verified": "2026-12-09",
   "source": "Dublin Borough has no other entry here: its other districts use the county map's links. C-1, Central Commercial (former § 27-403), was repealed 4/24/2017 by Ord. 312, but the county map still shows C-1 parcels.",
   "districts": {
    "C-1": {
@@ -183,6 +201,7 @@
   }
  },
  "Durham Township": {
+  "verified": "2026-12-08",
   "source": "Zoning Ordinance of 2015",
   "pdf": "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf",
   "pdfPageOffset": 1,
@@ -214,13 +233,40 @@
   }
  },
  "East Rockhill Township": {
+  "verified": "2026-12-04",
   "districts": {
    "C-O": {
     "url": "https://ecode360.com/31224497"
    }
   }
  },
+ "Falls Township": {
+  "verified": "2026-12-09",
+  "source": "Falls Township's other districts use the county map's links. The county map gives BP, RD-1, RD-2 and RD-3 one link, ecode360.com/7125081, the start of Chapter 209 (Zoning). RD-1 to RD-3 now open § 209-44, Riverfront uses (ecode360.com/7127010); the RD Riverfront District itself is § 209-32.4 (ecode360.com/7126828). Both links were found by the user. The ordinance lists no BP district.",
+  "districts": {
+   "RD-1": {
+    "url": "https://ecode360.com/7127010",
+    "section": "§ 209-44",
+    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
+   },
+   "RD-2": {
+    "url": "https://ecode360.com/7127010",
+    "section": "§ 209-44",
+    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
+   },
+   "RD-3": {
+    "url": "https://ecode360.com/7127010",
+    "section": "§ 209-44",
+    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
+   },
+   "BP": {
+    "url": "https://ecode360.com/7125081",
+    "note": "Falls Township's zoning ordinance does not list a BP district, so this link opens the start of the zoning chapter. Check the township's current zoning map or ask the zoning office how this parcel is zoned."
+   }
+  }
+ },
  "Haycock Township": {
+  "verified": "2026-12-08",
   "source": "Zoning Ordinance, March 2025. Article IV has a section per district; Appendix A, the Table of Permitted Land Uses, comes after printed page 223, so its link uses the PDF page.",
   "pdf": "https://haycocktownship.gov/wp-content/uploads/2025/11/Zoning-Ordinance-2025.pdf",
   "pdfPageOffset": 6,
@@ -263,6 +309,7 @@
   }
  },
  "Hilltown Township": {
+  "verified": "2026-12-08",
   "code": "https://ecode360.com/11179636",
   "wholeCodeLink": true,
   "useTable": {
@@ -276,6 +323,7 @@
   }
  },
  "Hulmeville Borough": {
+  "verified": "2026-12-08",
   "source": "2012 Zoning Ordinance, Part 5, Districts (a separate PDF that starts at printed page 93)",
   "pdf": "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf",
   "pdfPageOffset": -92,
@@ -307,6 +355,7 @@
   }
  },
  "Ivyland Borough": {
+  "verified": "2026-12-09",
   "source": "Chapter 27, Zoning (2020 posting). One table lists every district's uses; there is no section per district. The V-O district is not in this PDF.",
   "pdf": "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf",
   "pdfPageOffset": 0,
@@ -322,6 +371,7 @@
   }
  },
  "Langhorne Borough": {
+  "verified": "2026-12-08",
   "source": "Zoning Ordinance (scanned, posted 2023). One table lists every district's uses; there is no section per district. Pages are numbered by article (4-2), so the link uses the PDF page.",
   "pdf": "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf",
   "wholeCodeLink": true,
@@ -331,6 +381,7 @@
   }
  },
  "Langhorne Manor Borough": {
+  "verified": "2026-12-08",
   "source": "Zoning Ordinance of 1993 (scanned). One table, Section 404, lists every district's uses; there is no section per district. Ordinance 94-05-01 (1994) amended Section 403, Use Regulations.",
   "pdf": "https://langhornemanor.org/document/zoning-code-1993/",
   "pdfPageOffset": 7,
@@ -340,7 +391,17 @@
    "label": "Open Section 404, Table of Use Regulations, all districts"
   }
  },
+ "Lower Makefield Township": {
+  "verified": "2026-12-04"
+ },
+ "Lower Southampton Township": {
+  "verified": "2026-12-04"
+ },
+ "Middletown Township": {
+  "verified": "2026-12-04"
+ },
  "Milford Township": {
+  "verified": "2026-12-08",
   "source": "Zoning Ordinance (2018 posting). One table lists every district's uses; there is no section per district.",
   "pdf": "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf",
   "pdfPageOffset": 5,
@@ -351,6 +412,7 @@
   }
  },
  "Morrisville Borough": {
+  "verified": "2026-12-08",
   "code": "https://ecode360.com/6872394",
   "wholeCodeLink": true,
   "useTable": {
@@ -358,7 +420,17 @@
    "label": "Open Table 465-17, Table of Land Uses, all districts"
   }
  },
+ "New Britain Borough": {
+  "verified": "2026-12-04"
+ },
+ "New Britain Township": {
+  "verified": "2026-12-04"
+ },
+ "New Hope Borough": {
+  "verified": "2026-12-04"
+ },
  "Newtown Borough": {
+  "verified": "2026-12-09",
   "source": "Zoning Ordinance (scanned). Article 6 has a section per district. Amendments shifted the printed page numbers, so each link uses the PDF page. The ordinance has no PS district and no amendment renaming it; PS on the county map opens BPS, Borough Professional Service, with a note.",
   "pdf": "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf",
   "wholeCodeLink": true,
@@ -410,7 +482,17 @@
    }
   }
  },
+ "Newtown Township": {
+  "verified": "2026-12-04"
+ },
+ "Nockamixon Township": {
+  "verified": "2026-12-04"
+ },
+ "Northampton Township": {
+  "verified": "2026-12-04"
+ },
  "Penndel Borough": {
+  "verified": "2026-12-08",
   "code": "https://ecode360.com/14501330",
   "wholeCodeLink": true,
   "useTable": {
@@ -419,6 +501,7 @@
   }
  },
  "Perkasie Borough": {
+  "verified": "2026-12-08",
   "code": "https://ecode360.com/10782907",
   "wholeCodeLink": true,
   "useTable": {
@@ -426,7 +509,14 @@
    "label": "Open Article V, Zoning Districts (uses for each district in § 186-20)"
   }
  },
+ "Plumstead Township": {
+  "verified": "2026-12-04"
+ },
+ "Quakertown Borough": {
+  "verified": "2026-12-04"
+ },
  "Richland Township": {
+  "verified": "2026-12-08",
   "wholeCodeLink": true,
   "useTable": {
    "url": "https://ecode360.com/44498967",
@@ -434,6 +524,7 @@
   }
  },
  "Richlandtown Borough": {
+  "verified": "2026-12-08",
   "code": "https://ecode360.com/45592762",
   "wholeCodeLink": true,
   "useTable": {
@@ -442,6 +533,7 @@
   }
  },
  "Riegelsville Borough": {
+  "verified": "2026-12-08",
   "source": "Zoning Ordinance #222, March 2012",
   "pdf": "https://riegelsville.org/wp-content/uploads/Zoning-Book-March-2012-Ord-222-PDF-1.pdf",
   "pdfPageOffset": 11,
@@ -476,7 +568,11 @@
    }
   }
  },
+ "Sellersville Borough": {
+  "verified": "2026-12-04"
+ },
  "Silverdale Borough": {
+  "verified": "2026-12-08",
   "code": "https://ecode360.com/9515234",
   "wholeCodeLink": true,
   "useTable": {
@@ -484,7 +580,11 @@
    "label": "Open the Table of Use Regulations, all districts"
   }
  },
+ "Solebury Township": {
+  "verified": "2026-12-04"
+ },
  "Springfield Township": {
+  "verified": "2026-12-08",
   "code": "https://codelibrary.amlegal.com/codes/springfieldpa/latest/springfieldt_pa/0-0-0-4755#JD_Ch.154AppendixA",
   "wholeCodeLink": true,
   "useTable": {
@@ -493,6 +593,7 @@
   }
  },
  "Telford Borough": {
+  "verified": "2026-12-09",
   "source": "Chapter 27, Zoning, § 27-414 Table of Use Regulations (American Legal). Its columns are A, B, PMR, INST, C-1, C-2, LPO and LI; the county map's I is INST and C is C-1 or C-2. RR, Retail Residential, is not a column in the table.",
   "wholeCodeLink": true,
   "useTable": {
@@ -506,6 +607,7 @@
   }
  },
  "Tinicum Township": {
+  "verified": "2026-12-08",
   "source": "Codified Zoning Ordinance, revised August 7, 2023 (township website)",
   "pdf": "https://tinicumtownship.org/wp-content/uploads/2024/01/CODIFIED_ZONING_ORDINANCE_REVISED%208-7-23.pdf",
   "pdfPageOffset": 8,
@@ -553,6 +655,7 @@
   }
  },
  "Trumbauersville Borough": {
+  "verified": "2026-12-08",
   "source": "Quakertown Area Zoning Ordinance, 1975 as amended, 1996 revision (scanned). One table, Section 403, lists every district's uses; there is no section per district.",
   "pdf": "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf",
   "pdfPageOffset": 14,
@@ -563,6 +666,7 @@
   }
  },
  "Tullytown Borough": {
+  "verified": "2026-12-08",
   "code": "https://ecode360.com/11443754",
   "wholeCodeLink": true,
   "useTable": {
@@ -570,7 +674,11 @@
    "label": "Open the Use Regulations, all districts"
   }
  },
+ "Upper Makefield Township": {
+  "verified": "2026-12-04"
+ },
  "Upper Southampton Township": {
+  "verified": "2026-12-08",
   "code": "https://ecode360.com/12736423",
   "wholeCodeLink": true,
   "useTable": {
@@ -578,14 +686,28 @@
    "label": "Open the Table of Use Regulations, all districts"
   }
  },
+ "Warminster Township": {
+  "verified": "2026-12-04"
+ },
  "Warrington Township": {
+  "verified": "2026-12-08",
   "wholeCodeLink": true,
   "useTable": {
    "url": "https://ecode360.com/41359668",
    "label": "Open Table 300, Table of Permitted Land Uses by District, all districts"
   }
  },
+ "Warwick Township": {
+  "verified": "2026-12-04"
+ },
+ "West Rockhill Township": {
+  "verified": "2026-12-04"
+ },
+ "Wrightstown Township": {
+  "verified": "2026-12-04"
+ },
  "Yardley Borough": {
+  "verified": "2026-12-08",
   "source": "Chapter 27, Zoning, on eCode360. Each district's article has a Uses Permitted by Right section (R-R § 27-212, R-1 § 27-222, R-1A § 27-232, R-2 § 27-242, R-2A § 27-252, R-3 § 27-262, R-3A § 27-272, C-1, C-2, I-1). TND on the county map is R-3A, Traditional Neighborhood Development.",
   "code": "https://ecode360.com/30868231",
   "wholeCodeLink": true,
@@ -622,30 +744,6 @@
    },
    "I-1": {
     "url": "https://ecode360.com/44167260"
-   }
-  }
- },
- "Falls Township": {
-  "source": "Falls Township's other districts use the county map's links. The county map gives BP, RD-1, RD-2 and RD-3 one link, ecode360.com/7125081, the start of Chapter 209 (Zoning). RD-1 to RD-3 now open § 209-44, Riverfront uses (ecode360.com/7127010); the RD Riverfront District itself is § 209-32.4 (ecode360.com/7126828). Both links were found by the user. The ordinance lists no BP district.",
-  "districts": {
-   "RD-1": {
-    "url": "https://ecode360.com/7127010",
-    "section": "§ 209-44",
-    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
-   },
-   "RD-2": {
-    "url": "https://ecode360.com/7127010",
-    "section": "§ 209-44",
-    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
-   },
-   "RD-3": {
-    "url": "https://ecode360.com/7127010",
-    "section": "§ 209-44",
-    "note": "Part of Falls Township's RD Riverfront District. This opens § 209-44, Riverfront uses; the district's other rules are in § 209-32.4 (ecode360.com/7126828)."
-   },
-   "BP": {
-    "url": "https://ecode360.com/7125081",
-    "note": "Falls Township's zoning ordinance does not list a BP district, so this link opens the start of the zoning chapter. Check the township's current zoning map or ask the zoning office how this parcel is zoned."
    }
   }
  }
