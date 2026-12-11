@@ -4,6 +4,16 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 
 **Progress:** All 54 municipalities are done: the button opens the clicked district's uses, or a table of uses covering every district.
 
+## Charts of uses in the Zoning tab
+
+Below the buttons, the Zoning tab shows a chart of the clicked district's uses when the township's use table has been entered in `zoning-uses.json`. Entered so far:
+
+- [x] Bedminster Township (Table of Use Regulations, all 7 districts, 120 uses)
+- [x] Doylestown Township (R-4 only)
+- [x] East Rockhill Township (C-O only)
+
+To add a township: upload its ordinance PDF to this repository (or send the link), and Claude enters its table of uses. Ordinances with one table covering every district are the quickest.
+
 ## How to fill in a municipality
 
 - **eCode360, Municode, American Legal:** open the district's section (the part listing its permitted uses), copy the address from the browser bar, and paste it to Claude with the district code, like `R-1: https://ecode360.com/...`. A township-wide table of uses or use regulations section also works: one link covers every district.

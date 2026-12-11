@@ -57,6 +57,26 @@
   .tabpane p { margin: 4px 0; font-size: 0.85rem; }
   .leaflet-container a.linkbtn { display: inline-block; margin-top: 8px; padding: 6px 10px; background: #17324d; color: #fff; border-radius: 4px; text-decoration: none; font-size: 0.85rem; }
   .linknote { color: #6a7785; font-size: 0.75rem; margin: 4px 0 0; }
+  .verified { color: #4a5866; font-size: 0.75rem; margin: 8px 0 0; padding-top: 6px; border-top: 1px solid #e1e6eb; }
+  .verified .warn { color: #a3361f; font-weight: 600; }
+  .uses { margin-top: 10px; font-size: 0.82rem; }
+  .uses .usehead { margin: 0 0 4px; font-weight: 600; }
+  .uses .usefilter { width: 100%; box-sizing: border-box; margin: 2px 0 6px; padding: 4px 6px; border: 1px solid #b8c4d0; border-radius: 4px; font: inherit; font-size: 0.82rem; }
+  .uses .usebar { display: flex; height: 10px; border-radius: 3px; overflow: hidden; margin: 2px 0 6px; }
+  .uses .usebar span { display: block; height: 100%; }
+  .uses details { margin: 4px 0; border-left: 4px solid #b8c4d0; padding-left: 6px; }
+  .uses .st-Y { border-left-color: #2e8b57; background-color: #2e8b57; }
+  .uses .st-SE { border-left-color: #d08a00; background-color: #d08a00; }
+  .uses .st-C { border-left-color: #1d6fd8; background-color: #1d6fd8; }
+  .uses .st-D { border-left-color: #8a5cc2; background-color: #8a5cc2; }
+  .uses .st-N { border-left-color: #b03a2e; background-color: #b03a2e; }
+  .uses details[class] { background: none; }
+  .uses summary { cursor: pointer; font-weight: 600; }
+  .uses ul { margin: 2px 0 4px; padding-left: 16px; max-height: 220px; overflow-y: auto; }
+  .uses li { margin: 1px 0; }
+  .uses .code { color: #6a7785; font-size: 0.75rem; }
+  .uses .note { display: block; color: #6a4a00; font-size: 0.75rem; }
+  .uses .src { color: #6a7785; font-size: 0.72rem; margin-top: 4px; }
   .leaflet-container button.linkbtn { display: inline-block; margin-top: 8px; padding: 6px 10px; background: #17324d; color: #fff; border: 0; border-radius: 4px; font: inherit; font-size: 0.85rem; cursor: pointer; }
   .leaflet-container button.linkbtn:disabled { opacity: 0.6; cursor: default; }
   .hazard h4 { margin: 10px 0 2px; font-size: 0.88rem; }
@@ -358,12 +378,155 @@
           if (districts[target]) { districts[normDistrict(countyAbbr)] = districts[target]; }
         });
         zoningLinks[normName(name)] = {
-          code: entry.code || '', pdf: entry.pdf || '', pdfPageOffset: Number(entry.pdfPageOffset) || 0,
+          code: entry.code || '', pdf: entry.pdf || '', pdfPageOffset: Number(entry.pdfPageOffset) || 0, verified: entry.verified || '',
           useTable: entry.useTable || null, wholeCodeLink: !!entry.wholeCodeLink, districts: districts
         };
       });
     })
     .catch(function () { /* the button then falls back to the county's website link */ });
+
+  // link-status.json: the weekly automatic check of every ordinance link (tools/check-zoning-links.py on GitHub).
+  var linkStatus = { checked: '', municipalities: {} };
+  fetch(CFG.linkStatusFile || 'link-status.json')
+    .then(function (response) { return response.ok ? response.json() : {}; })
+    .then(function (data) {
+      linkStatus.checked = data.checked || '';
+      Object.keys(data.municipalities || {}).forEach(function (name) { linkStatus.municipalities[normName(name)] = data.municipalities[name]; });
+    })
+    .catch(function () { /* no automatic check yet: only the verified date shows */ });
+
+  function niceDate(text) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text || ''));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+  }
+  // "Last verified" under the buttons: when a person last checked them, and what this week's automatic check found.
+  function verifiedText(props) {
+    var key = normName(props[Z.municipality]);
+    var entry = zoningLinks[key];
+    var parts = [];
+    if (entry && niceDate(entry.verified)) { parts.push({ text: 'Last verified ' + niceDate(entry.verified) + '.' }); }
+    var auto = linkStatus.municipalities[key];
+    var when = niceDate(linkStatus.checked);
+    if (auto && when) {
+      if (auto.result === 'ok') { parts.push({ text: 'Links checked automatically ' + when + ': working.' }); }
+      else if (auto.result === 'changed') { parts.push({ warn: true, text: 'Automatic check ' + when + ': the township changed its ordinance file since the last check, so the page numbers may be off.' }); }
+      else if (auto.result === 'broken') { parts.push({ warn: true, text: 'Automatic check ' + when + ': a link did not open. It is being looked at.' }); }
+    }
+    return parts;
+  }
+  function verifiedHtml(props) {
+    var parts = verifiedText(props);
+    return parts.length ? '<p class="verified">' + parts.map(function (part) {
+      return part.warn ? '<span class="warn">' + esc(part.text) + '</span>' : esc(part.text);
+    }).join(' ') + '</p>' : '';
+  }
+
+  // ---------- Permitted and not-permitted uses chart ----------
+  // zoning-uses.json holds, per township, its table of uses: each use's status in each district.
+  var zoningUses = {};
+  fetch(CFG.zoningUsesFile || 'zoning-uses.json')
+    .then(function (response) { return response.ok ? response.json() : {}; })
+    .then(function (data) {
+      Object.keys(data).forEach(function (name) {
+        var entry = data[name];
+        if (name.charAt(0) === '_' || !entry || !Array.isArray(entry.uses)) { return; }
+        var columns = {};
+        (entry.columns || []).forEach(function (abbr, index) { columns[normDistrict(abbr)] = { index: index, abbr: abbr }; });
+        Object.keys(entry.aliases || {}).forEach(function (countyAbbr) {
+          var target = columns[normDistrict(entry.aliases[countyAbbr])];
+          if (target) { columns[normDistrict(countyAbbr)] = target; }
+        });
+        zoningUses[normName(name)] = {
+          source: entry.source || '', verified: entry.verified || '', unlisted: entry.unlisted || '', columns: columns,
+          districts: entry.districts || {}, uses: entry.uses, groups: entry.groups || {}, notes: entry.notes || {}
+        };
+      });
+    })
+    .catch(function () { /* no charts: the buttons still work */ });
+
+  var STATUS_GROUPS = [
+    { key: 'Y', title: 'Permitted by right', open: true },
+    { key: 'SE', title: 'By special exception (Zoning Hearing Board approval)', open: true },
+    { key: 'C', title: 'By conditional use (governing body approval)', open: true },
+    { key: 'D', title: 'Depends on conditions (see note)', open: true },
+    { key: 'N', title: 'Not permitted', open: false }
+  ];
+  function statusGroup(status) {
+    var text = String(status || '').toUpperCase().replace(/\s/g, '');
+    if (text === 'N' || text === '' || text === '-') { return 'N'; }
+    if (text.indexOf('/') >= 0) { return 'D'; }
+    var base = text.replace(/\*/g, '');
+    if (base === 'Y' || base === 'P') { return 'Y'; }
+    if (base === 'SE') { return 'SE'; }
+    if (base === 'C' || base === 'CU') { return 'C'; }
+    return 'D';
+  }
+  function useNote(entry, code, abbr, status) {
+    var notes = [];
+    if (entry.notes[code + '@' + abbr]) { notes.push(entry.notes[code + '@' + abbr]); }
+    if (entry.notes[code] && (/\*/.test(status) || statusGroup(status) === 'D')) { notes.push(entry.notes[code]); }
+    return notes.join(' ');
+  }
+  // The chart for the clicked district: a colored bar of how many uses fall in each group, then the lists, with a filter.
+  function usesHtml(props) {
+    var muni = String(props[Z.municipality] || '').trim() || 'this municipality';
+    var entry = zoningUses[normName(muni)];
+    if (!entry) {
+      return '<p class="linknote">A chart of uses has not been entered for ' + esc(titleCase(muni)) + ' yet. Use the button above to read them in the ordinance.</p>';
+    }
+    var column = entry.columns[normDistrict(props[Z.district])];
+    if (!column) {
+      return '<p class="linknote">The chart of uses for ' + esc(titleCase(muni)) + ' does not cover district ' + esc(props[Z.district] || '(unknown)') + ' yet. Use the button above to read its uses in the ordinance.</p>';
+    }
+    var abbr = column.abbr;
+    var name = (entry.districts[abbr] || {}).name || '';
+    var buckets = { Y: [], SE: [], C: [], D: [], N: [] };
+    entry.uses.forEach(function (use) {
+      var status = (use[3] || [])[column.index];
+      var note = useNote(entry, use[0], abbr, status);
+      buckets[statusGroup(status)].push(
+        '<li data-text="' + esc((use[0] + ' ' + use[1] + ' ' + (entry.groups[use[2]] || '')).toLowerCase()) + '">' + esc(use[1]) +
+        ' <span class="code">' + esc(use[0]) + '</span>' + (note ? '<span class="note">' + esc(note) + '</span>' : '') + '</li>');
+    });
+    var total = entry.uses.length;
+    var html = '<div class="uses"><p class="usehead">Uses in ' + esc(abbr) + (name ? ' – ' + esc(name) : '') + '</p><div class="usebar">';
+    STATUS_GROUPS.forEach(function (group) {
+      var n = buckets[group.key].length;
+      if (n) { html += '<span class="st-' + group.key + '" style="width:' + (100 * n / total).toFixed(2) + '%" title="' + esc(group.title + ': ' + n) + '"></span>'; }
+    });
+    html += '</div><input class="usefilter" type="search" placeholder="Filter uses (e.g. dwelling, retail)">';
+    STATUS_GROUPS.forEach(function (group) {
+      var items = buckets[group.key];
+      if (!items.length) { return; }
+      html += '<details class="st-' + group.key + '"' + (group.open ? ' open' : '') + '><summary>' + esc(group.title) +
+        ' (<span class="count">' + items.length + '</span>)</summary><ul>' + items.join('') + '</ul></details>';
+    });
+    if (entry.unlisted) { html += '<p class="src">' + esc(entry.unlisted) + '</p>'; }
+    html += '<p class="src">Source: ' + esc(entry.source || 'the township zoning ordinance') +
+      (niceDate(entry.verified) ? '. Chart entered ' + esc(niceDate(entry.verified)) : '') +
+      '. For reference only: confirm with the township before relying on it.</p>';
+    return html + '</div>';
+  }
+  function wireUseFilter(pane) {
+    var input = pane.querySelector('.usefilter');
+    if (!input) { return; }
+    L.DomEvent.disableClickPropagation(input);
+    L.DomEvent.disableScrollPropagation(pane);
+    input.addEventListener('input', function () {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      Array.prototype.forEach.call(pane.querySelectorAll('.uses details'), function (box) {
+        var shown = 0;
+        Array.prototype.forEach.call(box.querySelectorAll('li'), function (item) {
+          var match = words.every(function (word) { return item.getAttribute('data-text').indexOf(word) >= 0; });
+          item.hidden = !match;
+          if (match) { shown += 1; }
+        });
+        box.querySelector('.count').textContent = shown;
+        box.hidden = shown === 0;
+        if (words.length && shown) { box.open = true; }
+      });
+    });
+  }
 
   function isWebLink(text) { return /^https?:\/\//i.test(String(text || '')); }
   // Guesses whether a county link goes straight to one section (eCode360 section, Municode section, PDF page).
@@ -675,6 +838,7 @@
             (link.note ? '<br><small>' + esc(link.note) + '</small>' : '') + '</li>';
         }).join('') + '</ul>';
       }
+      verifiedText(zone.properties).forEach(function (part) { zoningHtml += '<p class="note">' + esc(part.text) + '</p>'; });
       add('div', zoningHtml);
     } else {
       add('p', 'No zoning found at this spot.');
@@ -801,7 +965,9 @@
       zoningHtml += '<div><a class="linkbtn" target="_blank" rel="noopener" href="' + esc(link.url) + '">' + esc(link.label) + '</a></div>';
       if (link.note) { zoningHtml += '<p class="linknote">' + esc(link.note) + '</p>'; }
     });
+    if (zone) { zoningHtml += verifiedHtml(zone.properties) + usesHtml(zone.properties); }
     zoningPane.innerHTML = zoningHtml;
+    wireUseFilter(zoningPane);
 
     function showTab(name) {
       var isOwner = name === 'owner';
