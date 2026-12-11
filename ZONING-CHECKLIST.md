@@ -10,9 +10,10 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 
 - [x] Bedminster Township (Table of Use Regulations, all 7 districts, 120 uses)
 - [x] Bridgeton Township (Section 306 Table of Permitted Uses by District, all districts, 147 uses)
+- [x] Bristol Borough (Part 3, each district's uses, all 14 districts, 117 uses)
 - [x] Bristol Township (Table of Use Regulations, all 15 districts, 89 uses)
 - [x] Buckingham Township (each district's Permitted Uses, all 25 districts, 96 uses)
-- [x] Doylestown Township (R-4 only)
+- [x] Doylestown Township (10 of 16 districts; C-3, C-4, I, I-2, LI and ME not yet)
 - [x] Durham Township (Section 404 Table of Use Regulations, all 5 districts, 108 uses)
 - [x] East Rockhill Township (C-O only)
 - [x] Haycock Township (Appendix A, Table of Permitted Land Uses, all 7 districts, 121 uses)
@@ -23,10 +24,17 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Langhorne Manor Borough (Section 404 Table of Use Regulations, all 4 districts, 20 uses)
 - [x] Milford Township (Section 403 Table of Use Regulations, all 15 districts, 112 uses)
 - [x] Morrisville Borough (Table 465-17, Table of Land Uses, all 17 districts, 97 uses)
+- [x] New Britain Borough (Article V, each district's uses, all 13 districts, 76 uses)
+- [x] New Hope Borough (Article V, each district's uses, all 11 districts, 76 uses)
 - [x] Newtown Borough (Article 6, each district's uses, all 10 districts, 67 uses)
+- [x] Newtown Township (Newtown Area Zoning Jointure, 6 of 14 districts; CC, LI, O-LI, OR, PC, PS-2, TC and TC2 not yet)
+- [x] Nockamixon Township (Article VI, each district's uses, all 9 districts, 96 uses)
+- [x] Quakertown Borough (Part 3, each district's uses, all 9 districts, 119 uses)
 - [x] Riegelsville Borough (Section 305 Table of Use Regulations, all districts, 85 uses)
 - [x] Tinicum Township (each district's Use Regulations, all 10 districts, 90 uses)
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all 3 districts, 112 uses)
+- [x] Upper Makefield Township (Newtown Area Zoning Jointure, 9 of 10 districts; VC-1 not yet)
+- [x] Wrightstown Township (Newtown Area Zoning Jointure, 9 of 15 districts; PS, QA, RI, RIA, VC-1 and VC-2 not yet)
 
 To add a township: upload its ordinance PDF to this repository (or send the link), and Claude enters its table of uses. Ordinances with one table covering every district are the quickest.
 
