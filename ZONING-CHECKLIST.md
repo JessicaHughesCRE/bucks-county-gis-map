@@ -12,12 +12,15 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Bridgeton Township (Section 306 Table of Permitted Uses by District, all districts, 147 uses)
 - [x] Bristol Township (Table of Use Regulations, all 15 districts, 89 uses)
 - [x] Doylestown Township (R-4 only)
+- [x] Durham Township (Section 404 Table of Use Regulations, all 5 districts, 108 uses)
 - [x] East Rockhill Township (C-O only)
+- [x] Haycock Township (Appendix A, Table of Permitted Land Uses, all 7 districts, 121 uses)
 - [x] Hilltown Township (Table of Use Regulations, all 11 districts, 104 uses)
 - [x] Langhorne Borough (Section 404 Table of Land Use Regulations, all 8 districts, 75 uses)
 - [x] Langhorne Manor Borough (Section 404 Table of Use Regulations, all 4 districts, 20 uses)
 - [x] Milford Township (Section 403 Table of Use Regulations, all 15 districts, 112 uses)
 - [x] Morrisville Borough (Table 465-17, Table of Land Uses, all 17 districts, 97 uses)
+- [x] Riegelsville Borough (Section 305 Table of Use Regulations, all districts, 85 uses)
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all 3 districts, 112 uses)
 
 To add a township: upload its ordinance PDF to this repository (or send the link), and Claude enters its table of uses. Ordinances with one table covering every district are the quickest.
