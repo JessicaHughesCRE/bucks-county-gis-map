@@ -44,6 +44,8 @@ Esri and the U.S. Census Bureau), so they work in any U.S. county with no extra 
    `{ "_help": "..." }` (keep the `_help` text from this one). With no entries, the Zoning tab's button uses
    the county's own link for each district, if its zoning layer has one, and otherwise shows none.
    You can add municipalities one at a time later; `_help` at the top of the file explains the format.
+   Do the same with `permitted-uses.json` (the uses each district allows): start with just its `_help`, and the
+   search finds districts by the kind of district only until you add municipalities.
 4. **Remove the Bucks County files** you don't need: `ZONING-CHECKLIST.md` and
    `bedminster-zoning-ordinance.pdf`.
 5. **Publish it** the same way as this one (for example GitHub Pages), then open the map and click a

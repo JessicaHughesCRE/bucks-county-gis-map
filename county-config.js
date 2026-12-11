@@ -114,5 +114,9 @@ window.COUNTY_CONFIG = {
   wildfireShowFrom: 'Relatively Moderate',
 
   // The file that says where each district's permitted uses are in each township's ordinance.
-  zoningLinksFile: 'zoning-links.json'
+  zoningLinksFile: 'zoning-links.json',
+
+  // The file that lists, per municipality, the uses each zoning district allows, read from the ordinances.
+  // The search uses it to find districts that allow a use. Municipalities not in it are searched by kind of district.
+  permittedUsesFile: 'permitted-uses.json'
 };

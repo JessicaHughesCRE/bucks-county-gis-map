@@ -30,6 +30,9 @@
   .searchbox .result { padding: 6px 4px; border-bottom: 1px solid #eef1f4; cursor: pointer; }
   .searchbox .result:hover { background: #f1f4f7; }
   .searchbox .result small { color: #44525f; }
+  .searchbox .result small.allow-P b { color: #1a7f37; }
+  .searchbox .result small.allow-S b, .searchbox .result small.allow-C b { color: #9a6700; }
+  .searchbox .result small.guess { font-style: italic; }
   .searchbox .shead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
   .searchbox .shead button { flex: none; width: 20px; padding: 0; font-size: 0.9rem; line-height: 1.1; }
   .searchbox.collapsed .sbody { display: none; }
@@ -1027,7 +1030,6 @@
   var drawing = false;
 
   var STOP_WORDS = ['use', 'uses', 'zone', 'zones', 'zoning', 'district', 'districts', 'in', 'the', 'of', 'and', 'for', 'a', 'an', 'permitted', 'allowed', 'allow', 'allowing', 'permit', 'permitting', 'where', 'can', 'i', 'to', 'build', 'my', 'near', 'with', 'land', 'property', 'area', 'zoned'];
-  // Everyday words and the zoning-name words they probably mean (best guesses).
   // Everyday words for a use, and the words in district names of the kind that usually allow it. Searching for a use
   // ("restaurant", "use: daycare") finds those districts; each township's ordinance decides exactly what is allowed.
   var SYNONYM_GROUPS = [
@@ -1122,6 +1124,101 @@
     });
     return matched === 0 ? 0 : total / queryWords.length;
   }
+  // ----- permitted uses read from the zoning ordinances (permitted-uses.json) -----
+  // Each municipality lists its uses and the districts that allow each one by right (P), by special exception (S) or
+  // by conditional use (C). Municipalities that are not in the file are searched by the kind of district only.
+  var permittedUses = null;
+  fetch(CFG.permittedUsesFile || 'permitted-uses.json')
+    .then(function (response) { return response.ok ? response.json() : {}; })
+    .then(function (data) {
+      permittedUses = {};
+      Object.keys(data).forEach(function (muni) {
+        var entry = data[muni];
+        if (muni.charAt(0) === '_' || !entry || !Array.isArray(entry.uses)) { return; }
+        entry.uses.forEach(function (use) { use.tokens = tokenize(use.use); });
+        permittedUses[muni] = entry;
+      });
+    })
+    .catch(function () { permittedUses = {}; });
+  // Everyday words and the words ordinances use for the same thing ("gas" is a "service station").
+  var USE_ALIASES = {
+    gas: ['gasoline', 'service station', 'filling station', 'fuel station', 'fueling station', 'motor vehicle service', 'automobile service', 'automotive service'],
+    daycare: ['nursery school', 'day nursery', 'preschool', 'pre school'],
+    restaurant: ['eating', 'cafe'],
+    food: ['restaurant', 'eating'], diner: ['restaurant', 'eating'], cafe: ['restaurant', 'eating'], coffee: ['restaurant', 'eating'],
+    apartment: ['multifamily', 'multiple dwelling', 'multiple family', 'garden apartment', 'mid rise', 'high rise', 'apartment'],
+    multifamily: ['apartment', 'multiple dwelling', 'multiple family'],
+    bar: ['tavern', 'brewpub', 'drinking', 'nightclub', 'night club'], pub: ['tavern', 'brewpub', 'drinking'], tavern: ['bar', 'drinking'],
+    hotel: ['motel', 'inn', 'lodging'], motel: ['hotel', 'inn', 'lodging'],
+    gym: ['athletic', 'exercise', 'fitness', 'health club', 'recreation facility'], fitness: ['athletic', 'exercise', 'health club'],
+    church: ['worship', 'religious', 'place of worship'], worship: ['church', 'religious'], temple: ['worship', 'religious'],
+    mosque: ['worship', 'religious'], synagogue: ['worship', 'religious'],
+    townhouse: ['townhouse', 'house attached', 'attached dwelling', 'attached', 'row'], townhome: ['townhouse', 'house attached', 'attached'],
+    duplex: ['two family', 'twin', 'semi detached', 'house semi'], twin: ['two family', 'semi detached', 'duplex'],
+    house: ['house detached', 'detached dwelling', 'single family'],
+    warehouse: ['warehous', 'wholesale', 'distribution center'], storage: ['warehous', 'selfstorage', 'mini warehouse', 'storage'],
+    selfstorage: ['mini warehouse', 'miniwarehouse', 'mini storage', 'storage'],
+    store: ['retail', 'shop', 'store'], shop: ['retail', 'store', 'shop'], retail: ['store', 'shop', 'sale'], shopping: ['retail', 'shopping center'],
+    doctor: ['medical', 'clinic', 'dental'], dentist: ['dental', 'medical'], medical: ['clinic', 'hospital', 'medical'], clinic: ['medical'],
+    office: ['office'], vet: ['veterinar', 'animal hospital', 'kennel'], kennel: ['kennel', 'animal'], dog: ['kennel', 'animal'],
+    brewery: ['brewer', 'brewpub', 'brewing', 'microbrew', 'distiller'], winery: ['winer', 'vineyard'], distillery: ['distiller'],
+    nursing: ['nursing', 'convalescent', 'personal care', 'continuing care', 'life care', 'assisted'],
+    assisted: ['assisted living', 'personal care', 'continuing care', 'nursing'], senior: ['elderly', 'retirement', 'age qualified', 'age restricted', 'continuing care', 'nursing'],
+    adu: ['accessory dwelling', 'accessory apartment', 'conversion', 'inlaw', 'elder cottage'], inlaw: ['accessory dwelling', 'accessory apartment', 'elder cottage', 'adu'],
+    car: ['motor vehicle', 'automobile', 'automotive', 'vehicle'], auto: ['motor vehicle', 'automobile', 'automotive', 'vehicle'],
+    dealership: ['vehicle sale', 'automobile sale', 'motor vehicle sale', 'dealer'],
+    farm: ['agricultur', 'farm', 'crop'], horse: ['equestrian', 'riding', 'stable', 'horse'], stable: ['equestrian', 'riding', 'stable'],
+    cannabis: ['marijuana', 'cannabis'], marijuana: ['cannabis', 'marijuana'], solar: ['solar', 'energy'], cell: ['communication', 'telecommunication', 'antenna', 'tower'],
+    tower: ['communication', 'telecommunication', 'antenna', 'tower'], school: ['school', 'educational'], college: ['college', 'university', 'educational'],
+    funeral: ['funeral', 'mortuar', 'undertak'], hospital: ['hospital'], bank: ['bank', 'financial'], bed: ['bed and breakfast', 'bed breakfast'],
+    salon: ['personal service', 'barber', 'beauty'], barber: ['personal service', 'barber', 'beauty'], laundromat: ['laundr', 'personal service'],
+    mobile: ['mobile home', 'manufactured'], factory: ['manufactur', 'industr', 'processing'], manufacturing: ['manufactur', 'fabricat', 'processing'],
+    contractor: ['contractor', 'construction'], landscaping: ['landscap', 'nursery', 'contractor'], trucking: ['truck', 'freight', 'terminal'],
+    datacenter: ['data processing', 'data center'], camp: ['camp', 'campground'], golf: ['golf'], park: ['park', 'recreation'],
+    pool: ['swimming'], swimming: ['swimming', 'pool'], theater: ['theater', 'theatre', 'cinema', 'movie', 'entertainment'], movie: ['theater', 'theatre', 'cinema'],
+    hospice: ['hospice', 'nursing'], cemetery: ['cemeter', 'burial'], library: ['library', 'cultural', 'museum'], museum: ['museum', 'cultural']
+  };
+  // True when the ordinance words of a use contain the phrase: each word whole, or its start when four letters or more.
+  function phraseIn(phrase, tokens) {
+    for (var i = 0; i + phrase.length <= tokens.length; i++) {
+      var ok = true;
+      for (var k = 0; k < phrase.length && ok; k++) {
+        var want = phrase[k], have = tokens[i + k];
+        ok = want === have || (want.length >= 4 && have.indexOf(want) === 0);
+      }
+      if (ok) { return true; }
+    }
+    return false;
+  }
+  var aliasCache = {};
+  function phrasesFor(word) {
+    if (!aliasCache[word]) {
+      aliasCache[word] = [[word]].concat((USE_ALIASES[word] || []).map(tokenize).filter(function (phrase) { return phrase.length; }));
+    }
+    return aliasCache[word];
+  }
+  // The uses in one municipality's list whose names match every searched word.
+  function matchingUses(entry, queryWords) {
+    return entry.uses.filter(function (use) {
+      return queryWords.every(function (word) {
+        return phrasesFor(word).some(function (phrase) { return phraseIn(phrase, use.tokens); });
+      });
+    });
+  }
+  // How a district allows the matching uses: 'P' (by right) beats 'S' and 'C'. Returns null when none of them is allowed.
+  function allowedIn(abbr, uses) {
+    var key = normDistrict(abbr), found = { P: [], S: [], C: [] };
+    uses.forEach(function (use) {
+      ['P', 'S', 'C'].some(function (level) {
+        if ((use[level] || []).some(function (code) { return normDistrict(code) === key; })) { found[level].push(use.use); return true; }
+        return false;
+      });
+    });
+    if (found.P.length) { return { level: 'P', uses: found.P }; }
+    if (found.S.length || found.C.length) { return { level: found.S.length ? 'S' : 'C', uses: found.S.concat(found.C), s: found.S, c: found.C }; }
+    return null;
+  }
+
   function sqlText(value) { return "'" + String(value).replace(/'/g, "''") + "'"; }
 
   function loadDistricts(zoningId, done) {
@@ -1210,7 +1307,7 @@
     var message = box.querySelector('.msg');
     var resultsBox = box.querySelector('.results');
 
-    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, a use, such as restaurant or daycare, an address starting with the house number, such as 55 E Court St, owner and a name, such as owner Smith, a ZIP code or a school district. Add a ZIP code or school district to a word, address or owner to search only there. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
+    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, a use, such as restaurant, daycare or brewery (checked against the zoning ordinance in 17 municipalities), an address starting with the house number, such as 55 E Court St, owner and a name, such as owner Smith, a ZIP code or a school district. Add a ZIP code or school district to a word, address or owner to search only there. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
     function setMessage(text) { message.textContent = text; }
     function hasSelection() { return Object.keys(selected).length > 0; }
     function activeArea() { return (drawnArea && !areaExcluded) ? drawnArea : null; }
@@ -1899,6 +1996,24 @@
       return inside;
     }
 
+    // The line under a result that says how its ordinance allows the searched use, with a link to the use table.
+    function allowLine(entry) {
+      if (!entry.allow) { return ''; }
+      if (entry.allow === 'guess') { return '<br><small class="guess">Not checked: a district of the kind that usually allows this</small>'; }
+      function names(list) {
+        return esc(list.slice(0, 3).join('; ')) + (list.length > 3 ? ' and ' + (list.length - 3) + ' more' : '');
+      }
+      var a = entry.allow, parts = [];
+      if (a.level === 'P') { parts.push('<b>Allowed by right:</b> ' + names(a.uses)); }
+      else {
+        if (a.s.length) { parts.push('<b>By special exception:</b> ' + names(a.s)); }
+        if (a.c.length) { parts.push('<b>By conditional use:</b> ' + names(a.c)); }
+      }
+      var source = permittedUses[entry.muni];
+      var link = source && source.link ? ' <a href="' + esc(source.link) + '" target="_blank" rel="noopener" title="' + esc(source.source) + '">use table</a>' : '';
+      return '<br><small class="allow allow-' + a.level + '">' + parts.join('<br>') + link + '</small>';
+    }
+
     function runSearch() {
       clearResults();
       // A ZIP code in the search limits it to that ZIP: look up its outline first, then search.
@@ -1923,18 +2038,41 @@
         return;
       }
 
+      // A search for a use ("restaurant", "brewery") is checked against the uses each ordinance lists, where the
+      // municipality is in permitted-uses.json. Words for a kind of district ("commercial") or a district code ("R-1")
+      // search district names as before.
+      var usesByMuni = null;
+      var codeWords = {};
+      Object.keys(districts).forEach(function (key) { codeWords[normDistrict(districts[key].abbr).toLowerCase()] = true; });
+      if (permittedUses && queryWords.some(function (word) { return DISTRICT_WORDS.indexOf(word) < 0 && !codeWords[word]; })) {
+        var anyUse = false;
+        usesByMuni = {};
+        Object.keys(permittedUses).forEach(function (muni) {
+          usesByMuni[muni] = matchingUses(permittedUses[muni], queryWords);
+          if (usesByMuni[muni].length) { anyUse = true; }
+        });
+        if (!anyUse) { usesByMuni = null; }
+      }
+
       var matches = Object.keys(districts).map(function (key) { return districts[key]; }).filter(function (item) {
         return !hasSelection() || selected[item.muni];
       }).map(function (item) {
-        return { item: item, score: queryWords.length ? scoreDistrict(item, queryWords) : 1 };
+        var muni = String(item.muni).trim();
+        if (usesByMuni && permittedUses[muni]) {
+          var allow = allowedIn(item.abbr, usesByMuni[muni]);
+          return { item: item, allow: allow, score: allow ? (allow.level === 'P' ? 3 : 2) : 0 };
+        }
+        return { item: item, guess: !!usesByMuni, score: queryWords.length ? scoreDistrict(item, queryWords) : 1 };
       }).filter(function (entry) { return entry.score >= 0.3; });
 
       if (!matches.length) { setMessage('No zoning districts matched. Try a simpler word, such as residential or commercial.'); return; }
 
       var scoreByKey = {};
+      var allowByKey = {};
       var byTown = {};
       matches.forEach(function (entry) {
         scoreByKey[entry.item.muni + '||' + entry.item.abbr] = entry.score;
+        allowByKey[entry.item.muni + '||' + entry.item.abbr] = entry.allow || (entry.guess ? 'guess' : null);
         (byTown[entry.item.muni] = byTown[entry.item.muni] || []).push(entry.item.abbr);
       });
       var where = Object.keys(byTown).map(function (muni) {
@@ -1958,7 +2096,7 @@
             var entry = found[key];
             if (!entry) {
               entry = found[key] = { muni: String(p[Z.municipality] || '').trim(), abbr: String(p[Z.district] || '').trim(), name: String(p[Z.districtName] || '').trim(),
-                gen: String(p[Z.generalType] || '').trim(), acres: 0, layers: [], score: scoreByKey[key] || 0 };
+                gen: String(p[Z.generalType] || '').trim(), acres: 0, layers: [], score: scoreByKey[key] || 0, allow: allowByKey[key] || null };
               entries.push(entry);
             }
             entry.acres += Number(p[Z.acres]) || 0;
@@ -2005,7 +2143,16 @@
         var townCount = Object.keys(towns).length;
         var note = entries.length + (entries.length === 1 ? ' zoning district in ' : ' zoning districts in ') + townCount + (townCount === 1 ? ' municipality' : ' municipalities') + (area ? ' ' + areaName : '') + '. Hover over a result to highlight it, or click it to zoom to it.';
         var useWords = useWordsIn(queryWords);
-        if (useWords.length) {
+        if (usesByMuni) {
+          var checked = entries.filter(function (entry) { return entry.allow && entry.allow !== 'guess'; }).length;
+          var guessed = entries.length - checked;
+          note = (checked ? checked + (checked === 1 ? ' district allows' : ' districts allow') + ' a matching use, by its municipality\'s zoning ordinance' :
+            'None of the 17 municipalities whose ordinances are checked here allows a matching use' + (area ? ' ' + areaName : '')) + (checked && area ? ' ' + areaName : '') + '.';
+          if (guessed) {
+            note += ' ' + guessed + (guessed === 1 ? ' more district is' : ' more districts are') + ' only of the kind that usually allows it, in municipalities whose ordinances are not checked here.';
+          }
+          note += ' Uses are matched by name, so read the use table before relying on a result, and confirm with the municipality. Hover over a result to highlight it, or click it to zoom to it.';
+        } else if (useWords.length) {
           note += ' These are districts of the kind that usually allow ' + useWords.join(', ') + '. Each township\'s zoning ordinance decides exactly which uses each district allows, so click a district on the map and open its permitted uses to check.';
         }
         if (response && response.exceededTransferLimit) { note += ' The county limits how many shapes load at once, so select fewer townships or draw a smaller area to see everything.'; }
@@ -2017,10 +2164,10 @@
           row.innerHTML = '<strong>' + esc(entry.abbr) + '</strong> ' + esc(entry.name) + '<br><small>' + esc(entry.muni) +
             (entry.gen ? ' - ' + esc(entry.gen) : '') + ' - ' +
             (zipMode && entry.zipShare < 0.97 ? 'about ' + Math.max(1, Math.round(entry.acres * entry.zipShare)) + ' of ' + Math.round(entry.acres) + ' acres in this ' + (zipCode.indexOf('sd:') === 0 ? 'district' : 'ZIP')
-                                              : Math.round(entry.acres) + ' acres') + '</small>';
+                                              : Math.round(entry.acres) + ' acres') + '</small>' + allowLine(entry);
           row.addEventListener('mouseenter', function () { emphasize(entry, true); });
           row.addEventListener('mouseleave', function () { emphasize(entry, false); });
-          row.addEventListener('click', function () { focusEntry(entry); });
+          row.addEventListener('click', function (event) { if (event.target.tagName !== 'A') { focusEntry(entry); } });
           resultsBox.appendChild(row);
         });
 
