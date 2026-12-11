@@ -16,6 +16,7 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Doylestown Township (10 of 16 districts; C-3, C-4, I, I-2, LI and ME not yet)
 - [x] Durham Township (Section 404 Table of Use Regulations, all 5 districts, 108 uses)
 - [x] East Rockhill Township (C-O only)
+- [x] Falls Township (Article IV, each district's uses, 27 districts including Riverfront sectors RD-1 to RD-3, 201 uses; BP and the HD overlay not charted)
 - [x] Haycock Township (Appendix A, Table of Permitted Land Uses, all 7 districts, 121 uses)
 - [x] Hilltown Township (Table of Use Regulations, all 11 districts, 104 uses)
 - [x] Hulmeville Borough (Part 5, each district's uses, all 6 districts, 82 uses)
