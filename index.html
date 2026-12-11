@@ -30,6 +30,8 @@
   .searchbox .result { padding: 6px 4px; border-bottom: 1px solid #eef1f4; cursor: pointer; }
   .searchbox .result:hover { background: #f1f4f7; }
   .searchbox .result small { color: #44525f; }
+  .searchbox .result .usehit { display: block; color: #1f6b43; font-size: 0.78rem; }
+  .searchbox .result .usehit.guess { color: #6a7785; }
   .searchbox .shead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
   .searchbox .shead button { flex: none; width: 20px; padding: 0; font-size: 0.9rem; line-height: 1.1; }
   .searchbox.collapsed .sbody { display: none; }
@@ -517,7 +519,11 @@
       Array.prototype.forEach.call(pane.querySelectorAll('.uses details'), function (box) {
         var shown = 0;
         Array.prototype.forEach.call(box.querySelectorAll('li'), function (item) {
-          var match = words.every(function (word) { return item.getAttribute('data-text').indexOf(word) >= 0; });
+          var text = item.getAttribute('data-text');
+          var match = words.every(function (word) {
+            var stemmed = word.length > 3 ? word.replace(/s$/, '') : word;
+            return text.indexOf(stemmed) >= 0 || (CHART_SYNONYMS[stemmed] || []).some(function (alt) { return text.indexOf(alt) >= 0; });
+          });
           item.hidden = !match;
           if (match) { shown += 1; }
         });
@@ -1288,6 +1294,56 @@
     });
     return matched === 0 ? 0 : total / queryWords.length;
   }
+  // ----- searching the uses charts (zoning-uses.json) -----
+  // Words the charts may use for the same thing ("outdoor storage" is "Outside Storage or Display").
+  var CHART_SYNONYMS = { outdoor: ['outside', 'outdoors'], outside: ['outdoor'], house: ['dwelling', 'detached'], home: ['dwelling'],
+    apartment: ['multifamily', 'dwelling'], store: ['retail', 'shop'], shop: ['retail', 'store'], restaurant: ['eating'],
+    car: ['vehicle', 'automobile', 'auto'], auto: ['vehicle', 'automobile'], doctor: ['medical'], church: ['worship'], gym: ['fitness', 'health'] };
+  var STATUS_WORDS = { Y: 'permitted by right', SE: 'by special exception', C: 'by conditional use', D: 'depends on conditions', N: 'not permitted' };
+  var STATUS_RANK = { Y: 4, C: 3, SE: 2, D: 1, N: 0 };
+  // The uses in each charted municipality that match every word of the search, like "outdoor storage".
+  function chartUseMatches(words) {
+    var hits = {};
+    if (!words.length) { return hits; }
+    Object.keys(zoningUses).forEach(function (muniKey) {
+      var entry = zoningUses[muniKey];
+      entry.uses.forEach(function (use) {
+        if (!use.tokens) { use.tokens = tokenize(use[1]); }
+        var total = 0;
+        var all = words.every(function (word) {
+          var best = bestMatch(word, use.tokens);
+          (CHART_SYNONYMS[word] || []).forEach(function (alt) { best = Math.max(best, 0.9 * bestMatch(alt, use.tokens)); });
+          total += best;
+          return best > 0;
+        });
+        if (all && total / words.length >= 0.55) { (hits[muniKey] = hits[muniKey] || []).push(use); }
+      });
+    });
+    return hits;
+  }
+  // Municipality names typed in the search ("outdoor storage bedminster"): which municipalities, and the other words.
+  function splitMunicipalityWords(words, allDistricts) {
+    var names = {};
+    Object.keys(allDistricts).forEach(function (key) {
+      var muni = allDistricts[key].muni;
+      tokenize(muni).forEach(function (token) {
+        if (token.length >= 4 && ['township', 'borough', 'city', 'upper', 'lower', 'north', 'south', 'east', 'west', 'new'].indexOf(token) < 0) {
+          (names[token] = names[token] || {})[muni] = true;
+        }
+      });
+    });
+    var munis = null, rest = [];
+    words.forEach(function (word) {
+      if (names[word]) {
+        munis = munis || {};
+        Object.keys(names[word]).forEach(function (muni) { munis[muni] = true; });
+      } else {
+        rest.push(word);
+      }
+    });
+    return { munis: munis, rest: rest };
+  }
+
   function sqlText(value) { return "'" + String(value).replace(/'/g, "''") + "'"; }
 
   function loadDistricts(zoningId, done) {
@@ -2089,10 +2145,31 @@
         return;
       }
 
+      // A use in a township's uses chart ("outdoor storage") finds the districts whose chart allows it. Districts with
+      // no chart are found by best guess from their names, as before, and the results say which is which.
+      var muniWords = splitMunicipalityWords(queryWords, districts);
+      var useHits = chartUseMatches(muniWords.rest);
+      var chartMode = Object.keys(useHits).length > 0;
+      var useInfo = {};
       var matches = Object.keys(districts).map(function (key) { return districts[key]; }).filter(function (item) {
-        return !hasSelection() || selected[item.muni];
+        return (!hasSelection() || selected[item.muni]) && (!chartMode || !muniWords.munis || muniWords.munis[item.muni]);
       }).map(function (item) {
-        return { item: item, score: queryWords.length ? scoreDistrict(item, queryWords) : 1 };
+        if (!chartMode) { return { item: item, score: queryWords.length ? scoreDistrict(item, queryWords) : 1 }; }
+        var chart = zoningUses[normName(item.muni)];
+        var column = chart && chart.columns[normDistrict(item.abbr)];
+        var hits = useHits[normName(item.muni)];
+        if (column) {
+          // A charted district: the chart decides. A use the chart does not list is not permitted there.
+          var allowed = (hits || []).map(function (use) { return { use: use, status: statusGroup((use[3] || [])[column.index]) }; })
+            .filter(function (hit) { return hit.status !== 'N'; })
+            .sort(function (a, b) { return STATUS_RANK[b.status] - STATUS_RANK[a.status]; });
+          if (!allowed.length) { return { item: item, score: 0 }; }
+          useInfo[item.muni + '||' + item.abbr] = { lines: allowed.slice(0, 3).map(function (hit) { return hit.use[1] + ': ' + STATUS_WORDS[hit.status]; }) };
+          return { item: item, score: 1.5 + STATUS_RANK[allowed[0].status] / 10 };
+        }
+        var guess = muniWords.rest.length ? scoreDistrict(item, muniWords.rest) : 0;
+        if (guess >= 0.3) { useInfo[item.muni + '||' + item.abbr] = { guess: true }; }
+        return { item: item, score: guess };
       }).filter(function (entry) { return entry.score >= 0.3; });
 
       if (!matches.length) { setMessage('No zoning districts matched. Try a simpler word, such as residential or commercial.'); return; }
@@ -2127,6 +2204,7 @@
                 gen: String(p[Z.generalType] || '').trim(), acres: 0, layers: [], score: scoreByKey[key] || 0 };
               entries.push(entry);
             }
+            entry.useInfo = useInfo[key] || null;
             entry.acres += Number(p[Z.acres]) || 0;
             entry.layers.push(layer);
           }
@@ -2171,7 +2249,13 @@
         var townCount = Object.keys(towns).length;
         var note = entries.length + (entries.length === 1 ? ' zoning district in ' : ' zoning districts in ') + townCount + (townCount === 1 ? ' municipality' : ' municipalities') + (area ? ' ' + areaName : '') + '. Hover over a result to highlight it, or click it to zoom to it.';
         var useWords = useWordsIn(queryWords);
-        if (useWords.length) {
+        if (chartMode) {
+          var charted = entries.filter(function (entry) { return entry.useInfo && entry.useInfo.lines; }).length;
+          var guessed = entries.length - charted;
+          note += ' ' + charted + (charted === 1 ? ' allows it' : ' allow it') + ' according to the township\'s chart of uses' +
+            (guessed ? '; the other ' + guessed + (guessed === 1 ? ' is a best guess' : ' are best guesses') + ' from district names, in townships whose chart has not been entered yet' : '') +
+            '. Confirm with the township before relying on it.';
+        } else if (useWords.length) {
           note += ' These are districts of the kind that usually allow ' + useWords.join(', ') + '. Each township\'s zoning ordinance decides exactly which uses each district allows, so click a district on the map and open its permitted uses to check.';
         }
         if (response && response.exceededTransferLimit) { note += ' The county limits how many shapes load at once, so select fewer townships or draw a smaller area to see everything.'; }
@@ -2183,7 +2267,9 @@
           row.innerHTML = '<strong>' + esc(entry.abbr) + '</strong> ' + esc(entry.name) + '<br><small>' + esc(entry.muni) +
             (entry.gen ? ' - ' + esc(entry.gen) : '') + ' - ' +
             (zipMode && entry.zipShare < 0.97 ? 'about ' + Math.max(1, Math.round(entry.acres * entry.zipShare)) + ' of ' + Math.round(entry.acres) + ' acres in this ' + (zipCode.indexOf('sd:') === 0 ? 'district' : 'ZIP')
-                                              : Math.round(entry.acres) + ' acres') + '</small>';
+                                              : Math.round(entry.acres) + ' acres') + '</small>' +
+            (entry.useInfo && entry.useInfo.lines ? entry.useInfo.lines.map(function (line) { return '<span class="usehit">' + esc(line) + '</span>'; }).join('')
+              : entry.useInfo && entry.useInfo.guess ? '<span class="usehit guess">Best guess from the district name (no chart yet)</span>' : '');
           row.addEventListener('mouseenter', function () { emphasize(entry, true); });
           row.addEventListener('mouseleave', function () { emphasize(entry, false); });
           row.addEventListener('click', function () { focusEntry(entry); });
