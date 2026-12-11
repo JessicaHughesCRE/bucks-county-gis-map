@@ -287,8 +287,24 @@
   var MONEY_FIELDS = CFG.moneyFields || [];
   var DATE_FIELDS = CFG.dateFields || [];
 
+  // Land use code in plain words: the code's own meaning from the config, or else its group's meaning.
+  var LAND_USE = CFG.landUse || {};
+  function landUseWords(code) {
+    code = String(code == null ? '' : code).trim();
+    if (!code) { return null; }
+    if (LAND_USE.codes && LAND_USE.codes[code]) { return { text: LAND_USE.codes[code] }; }
+    var best = null;
+    (LAND_USE.groups || []).forEach(function (group) {
+      if (code.indexOf(group[0]) === 0 && (!best || group[0].length > best[0].length)) { best = group; }
+    });
+    return best ? { text: best[1] } : null;
+  }
   function formatValue(key, value) {
     if (value === null || value === undefined || String(value).trim() === '') { return ''; }
+    if (LAND_USE.field && key === LAND_USE.field) {
+      var words = landUseWords(value);
+      return words ? words.text + ' (code ' + String(value).trim() + ')' : 'Code ' + String(value).trim();
+    }
     if (MONEY_FIELDS.indexOf(key) >= 0 && typeof value === 'number') { return '$' + value.toLocaleString('en-US'); }
     if (DATE_FIELDS.indexOf(key) >= 0 && typeof value === 'number') { return new Date(value).toLocaleDateString('en-US'); }
     if (key === Z.acres && typeof value === 'number') { return value.toFixed(2); }
@@ -729,7 +745,10 @@
   }
   function ownerNoteHtml(props) {
     var hasMoney = MONEY_FIELDS.some(function (key) { return props[key] != null && props[key] !== ''; });
-    return CFG.ownerInfoNote && hasMoney ? '<p class="linknote">' + esc(CFG.ownerInfoNote) + '</p>' : '';
+    var html = CFG.ownerInfoNote && hasMoney ? '<p class="linknote">' + esc(CFG.ownerInfoNote) + '</p>' : '';
+    var words = LAND_USE.field ? landUseWords(props[LAND_USE.field]) : null;
+    if (LAND_USE.note && words) { html += '<p class="linknote">' + esc(LAND_USE.note) + '</p>'; }
+    return html;
   }
 
   function buildPopup(parcelFc, zoningFc, extras) {
@@ -1007,25 +1026,57 @@
   // ---------- Search bar and draw tool ----------
   var drawing = false;
 
-  var STOP_WORDS = ['use', 'uses', 'zone', 'zones', 'zoning', 'district', 'districts', 'in', 'the', 'of', 'and', 'for', 'a', 'an', 'permitted', 'allowed', 'near', 'with', 'land', 'property', 'area', 'zoned'];
+  var STOP_WORDS = ['use', 'uses', 'zone', 'zones', 'zoning', 'district', 'districts', 'in', 'the', 'of', 'and', 'for', 'a', 'an', 'permitted', 'allowed', 'allow', 'allowing', 'permit', 'permitting', 'where', 'can', 'i', 'to', 'build', 'my', 'near', 'with', 'land', 'property', 'area', 'zoned'];
   // Everyday words and the zoning-name words they probably mean (best guesses).
+  // Everyday words for a use, and the words in district names of the kind that usually allow it. Searching for a use
+  // ("restaurant", "use: daycare") finds those districts; each township's ordinance decides exactly what is allowed.
   var SYNONYM_GROUPS = [
-    [['warehouse', 'distribution', 'logistic', 'storage', 'manufacturing', 'factory', 'flex', 'industry'], ['industrial', 'manufacturing', 'business', 'commerce']],
-    [['retail', 'shop', 'shopping', 'store', 'restaurant', 'hotel', 'gas'], ['commercial', 'business', 'retail', 'shopping']],
-    [['office', 'medical', 'professional'], ['office', 'professional', 'business', 'commercial']],
-    [['house', 'home', 'housing', 'apartment', 'townhouse', 'townhome', 'condo', 'dwelling'], ['residential', 'residence', 'dwelling', 'multifamily', 'apartment']],
-    [['farm', 'farming', 'agriculture', 'agricultural', 'rural', 'barn', 'horse'], ['agricultural', 'farm', 'rural', 'preservation']],
+    [['warehouse', 'distribution', 'logistic', 'storage', 'manufacturing', 'factory', 'flex', 'industry', 'contractor', 'lumber',
+      'brewery', 'distillery', 'quarry', 'mining', 'junkyard', 'salvage', 'recycling', 'trucking', 'truck', 'terminal', 'fabrication',
+      'machine', 'assembly', 'laboratory', 'lab', 'datacenter', 'selfstorage'], ['industrial', 'manufacturing', 'business', 'commerce']],
+    [['retail', 'shop', 'shopping', 'store', 'restaurant', 'hotel', 'motel', 'gas', 'station', 'bar', 'tavern', 'pub', 'cafe', 'coffee',
+      'bakery', 'bank', 'salon', 'barber', 'spa', 'gym', 'fitness', 'theater', 'theatre', 'car', 'auto', 'dealership', 'wash', 'repair',
+      'daycare', 'grocery', 'supermarket', 'pharmacy', 'convenience', 'liquor', 'dispensary', 'cannabis', 'marijuana', 'veterinary',
+      'vet', 'kennel', 'funeral', 'nightclub', 'entertainment', 'catering', 'laundromat', 'drycleaner'], ['commercial', 'business', 'retail', 'shopping']],
+    [['office', 'medical', 'professional', 'doctor', 'dentist', 'clinic', 'lawyer', 'accountant', 'insurance', 'studio', 'therapy'],
+      ['office', 'professional', 'business', 'commercial']],
+    [['house', 'home', 'housing', 'apartment', 'townhouse', 'townhome', 'condo', 'condominium', 'dwelling', 'duplex', 'twin',
+      'multifamily', 'mobile', 'inlaw', 'adu'], ['residential', 'residence', 'dwelling', 'multifamily', 'apartment']],
+    [['farm', 'farming', 'agriculture', 'agricultural', 'rural', 'barn', 'horse', 'vineyard', 'winery', 'orchard', 'nursery',
+      'greenhouse', 'stable', 'livestock', 'chicken', 'goat', 'cattle'], ['agricultural', 'farm', 'rural', 'preservation']],
     [['mixed', 'downtown', 'village', 'town'], ['mixed', 'village', 'town', 'center', 'core']],
-    [['park', 'recreation', 'open', 'conservation', 'preserve', 'wood'], ['conservation', 'open', 'space', 'recreation', 'park', 'resource', 'protection']],
-    [['school', 'church', 'hospital', 'institutional', 'government', 'civic', 'public'], ['institutional', 'public', 'civic', 'government']]
+    [['park', 'recreation', 'open', 'conservation', 'preserve', 'wood', 'golf', 'camp', 'campground', 'trail'],
+      ['conservation', 'open', 'space', 'recreation', 'park', 'resource', 'protection']],
+    [['school', 'church', 'hospital', 'institutional', 'government', 'civic', 'public', 'library', 'museum', 'cemetery', 'nursing',
+      'assisted', 'retirement', 'worship', 'temple', 'mosque', 'synagogue', 'college', 'university'], ['institutional', 'public', 'civic', 'government']]
   ];
+  // Two-word uses typed as one ("day care" is "daycare").
+  var USE_PHRASES = [[/\bday\s+care\b/g, 'daycare'], [/\bchild\s*care\b/g, 'daycare'], [/\bgas\s+station\b/g, 'gas'],
+    [/\bcar\s+wash\b/g, 'wash'], [/\bauto\s+repair\b/g, 'repair'], [/\bself[\s-]*storage\b/g, 'selfstorage'],
+    [/\bdata\s+center\b/g, 'datacenter'], [/\bdry\s+clean(er|ers|ing)?\b/g, 'drycleaner'], [/\bnursing\s+home\b/g, 'nursing'],
+    [/\bassisted\s+living\b/g, 'assisted'], [/\bin[\s-]*law\s+(suite|apartment|unit)\b/g, 'inlaw'],
+    [/\baccessory\s+dwelling(\s+unit)?\b/g, 'adu'], [/\bmobile\s+home\b/g, 'mobile'], [/\bfuneral\s+home\b/g, 'funeral'],
+    [/\bplace\s+of\s+worship\b/g, 'worship'], [/\bsingle[\s-]+family\b/g, 'house'], [/\bmulti[\s-]+family\b/g, 'multifamily']];
+  // The words that name a use rather than a kind of district, so results can say they are districts of the kind
+  // that usually allow it.
+  var DISTRICT_WORDS = ['residential', 'commercial', 'industrial', 'industry', 'office', 'professional', 'agricultural', 'agriculture',
+    'rural', 'mixed', 'village', 'town', 'downtown', 'institutional', 'conservation', 'park', 'recreation', 'open', 'preserve',
+    'public', 'civic', 'government', 'farm', 'farming', 'business', 'manufacturing', 'retail', 'housing', 'wood'];
   var SYNONYMS = {};
   SYNONYM_GROUPS.forEach(function (group) {
     group[0].forEach(function (word) { SYNONYMS[word] = group[1]; });
   });
 
   function stem(word) { return (word.length > 3 && /s$/.test(word) && !/ss$/.test(word)) ? word.slice(0, -1) : word; }
-  function tokenize(text) { return (String(text || '').toLowerCase().match(/[a-z0-9]+/g) || []).map(stem); }
+  function tokenize(text) {
+    var lower = String(text || '').toLowerCase();
+    USE_PHRASES.forEach(function (pair) { lower = lower.replace(pair[0], pair[1]); });
+    return (lower.match(/[a-z0-9]+/g) || []).map(stem);
+  }
+  // The use words in a search ("restaurant" in "restaurant 18940"), if any.
+  function useWordsIn(words) {
+    return words.filter(function (word) { return !!SYNONYMS[word] && DISTRICT_WORDS.indexOf(word) < 0; });
+  }
   function editDistance(a, b) {
     var row = [], i, j, previous, current;
     for (j = 0; j <= b.length; j++) { row[j] = j; }
@@ -1129,9 +1180,9 @@
     control.onAdd = function () {
       var box = L.DomUtil.create('div', 'searchbox');
       box.innerHTML =
-        '<div class="shead"><strong>Search zoning or address</strong><button type="button" class="min" title="Minimize" aria-label="Minimize the search box">&minus;</button></div>' +
+        '<div class="shead"><strong>Search zoning, uses, addresses or owners</strong><button type="button" class="min" title="Minimize" aria-label="Minimize the search box">&minus;</button></div>' +
         '<div class="sbody">' +
-        '<input type="text" class="q" placeholder="Zoning (e.g. industrial) or an address (e.g. 123 Main St)" autocomplete="off">' +
+        '<input type="text" class="q" placeholder="Zoning, a use, an address or owner Smith" autocomplete="off">' +
         '<div class="row"><button type="button" class="draw" disabled>Draw lines</button><button type="button" class="pen" disabled>Pencil</button></div>' +
         '<div class="chips"></div>' +
         '<div class="row"><button type="button" class="go primary" disabled>Search</button><button type="button" class="clear">Clear</button></div>' +
@@ -1159,7 +1210,7 @@
     var message = box.querySelector('.msg');
     var resultsBox = box.querySelector('.results');
 
-    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, an address starting with the house number, such as 55 E Court St, a ZIP code or a school district. Add a ZIP code or school district to a word or address to search only there. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
+    var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, a use, such as restaurant or daycare, an address starting with the house number, such as 55 E Court St, owner and a name, such as owner Smith, a ZIP code or a school district. Add a ZIP code or school district to a word, address or owner to search only there. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
     function setMessage(text) { message.textContent = text; }
     function hasSelection() { return Object.keys(selected).length > 0; }
     function activeArea() { return (drawnArea && !areaExcluded) ? drawnArea : null; }
@@ -1583,8 +1634,6 @@
           if (error || !collection) { setMessage('The address lookup could not finish. Please try again in a moment.'); return; }
           clearResults();
           var wanted = parts.words;
-          var area = activeArea();
-          var areaBounds = area ? area.getBounds() : null;
           var hits = (collection.features || []).map(function (feature) {
             var address = String(feature.properties[P.address] || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ');
             var tokens = address.split(/\s+/);
@@ -1594,15 +1643,7 @@
               else if (forms.some(function (word) { return address.indexOf(word) >= 0; })) { score += 0.5; }
             });
             return { feature: feature, score: score };
-          }).filter(function (hit) {
-            var muni = hit.feature.properties[P.municipality];
-            if (hasSelection() && !Object.keys(selected).some(function (name) { return normName(name) === normName(muni); })) { return false; }
-            if (areaBounds) {
-              var center = L.geoJSON(hit.feature).getBounds().getCenter();
-              if (!areaBounds.contains(center)) { return false; }
-            }
-            return insideZip(hit.feature);
-          });
+          }).filter(function (hit) { return parcelInSearchArea(hit.feature); });
           if (!hits.length) {
             setMessage('No parcel found with that address' + (hasSelection() ? ' in the selected townships' : '') + (zipCode ? ' in ' + placeLabel : '') +
               '. Check the house number and street name, or try just the number and street, like 55 Court.');
@@ -1611,48 +1652,124 @@
           hits.sort(function (a, b) { return (b.score - a.score) || String(a.feature.properties[P.address]).localeCompare(String(b.feature.properties[P.address])); });
           var best = hits[0].score;
           hits = hits.filter(function (hit) { return hit.score >= best - 0.5; });
-          var layers = [];
-          resultsLayer = L.geoJSON({ type: 'FeatureCollection', features: hits.map(function (hit) { return hit.feature; }) },
-            { pane: 'results', style: highlightStyle }).addTo(map);
-          resultsLayer.eachLayer(function (layer) { layers.push(layer); });
-          function openParcel(layer) {
-            var bounds = layer.getBounds();
-            var point = bounds.getCenter();
-            // Open the popup on a point inside the parcel (the center of an odd-shaped lot can fall outside it).
-            if (!pointInsideLayer(layer, point)) { point = firstVertex(layer) || point; }
-            var zoom = Math.max(PARCEL_MIN_ZOOM, Math.min(18, map.getBoundsZoom(bounds.pad(0.3))));
-            var opened = false;
-            function openPopup() {
-              if (opened) { return; }
-              opened = true;
-              map.off('moveend', openPopup);
-              map.fire('click', { latlng: point });
-            }
-            map.once('moveend', openPopup);
-            map.setView(bounds.getCenter(), zoom);
-            setTimeout(openPopup, 800); // in case the map was already there and did not move
-          }
-          hits.slice(0, 50).forEach(function (hit, index) {
-            var p = hit.feature.properties;
-            var row = document.createElement('div');
-            row.className = 'result';
-            row.innerHTML = '<strong>' + esc(p[P.address] || '(no address)') + '</strong><br><small>' + esc(titleCase(p[P.municipality] || '')) +
-              (p[P.parcelNumber] ? ' - Parcel ' + esc(p[P.parcelNumber]) : '') + '</small>';
-            row.addEventListener('mouseenter', function () { layers[index].setStyle(emphasizeStyle()); });
-            row.addEventListener('mouseleave', function () { layers[index].setStyle(highlightStyle()); });
-            row.addEventListener('click', function () { openParcel(layers[index]); });
-            resultsBox.appendChild(row);
-          });
-          if (hits.length === 1) {
-            setMessage('Found it. Click the result to reopen its owner and zoning details.');
-            openParcel(layers[0]);
-          } else {
-            setMessage(hits.length + ' parcels match. Click one to zoom to it and see its owner and zoning details.' +
-              (hasSelection() ? '' : ' Zoom out and click townships on the map to narrow the list.'));
-            var all = resultsLayer.getBounds();
-            if (all.isValid()) { map.fitBounds(all, { maxZoom: 17, padding: [30, 30] }); }
-          }
+          showParcelHits(hits, { found: 'Found it.', many: hits.length + ' parcels match.' });
         });
+    }
+    // Whether a parcel is inside what the search is limited to: the selected townships, a drawn area, a ZIP code or
+    // a school district.
+    function parcelInSearchArea(feature) {
+      var muni = feature.properties[P.municipality];
+      if (hasSelection() && !Object.keys(selected).some(function (name) { return normName(name) === normName(muni); })) { return false; }
+      var area = activeArea();
+      if (area) {
+        var center = L.geoJSON(feature).getBounds().getCenter();
+        if (!area.getBounds().contains(center)) { return false; }
+      }
+      return insideZip(feature);
+    }
+    function openParcel(layer) {
+      var bounds = layer.getBounds();
+      var point = bounds.getCenter();
+      // Open the popup on a point inside the parcel (the center of an odd-shaped lot can fall outside it).
+      if (!pointInsideLayer(layer, point)) { point = firstVertex(layer) || point; }
+      var zoom = Math.max(PARCEL_MIN_ZOOM, Math.min(18, map.getBoundsZoom(bounds.pad(0.3))));
+      var opened = false;
+      function openPopup() {
+        if (opened) { return; }
+        opened = true;
+        map.off('moveend', openPopup);
+        map.fire('click', { latlng: point });
+      }
+      map.once('moveend', openPopup);
+      map.setView(bounds.getCenter(), zoom);
+      setTimeout(openPopup, 800); // in case the map was already there and did not move
+    }
+    // Lists parcels found by address or owner, outlines them on the map, and opens the parcel when there is only one.
+    function showParcelHits(hits, text) {
+      var layers = [];
+      resultsLayer = L.geoJSON({ type: 'FeatureCollection', features: hits.map(function (hit) { return hit.feature; }) },
+        { pane: 'results', style: highlightStyle }).addTo(map);
+      resultsLayer.eachLayer(function (layer) { layers.push(layer); });
+      hits.slice(0, 50).forEach(function (hit, index) {
+        var p = hit.feature.properties;
+        var row = document.createElement('div');
+        row.className = 'result';
+        // The county ends a first owner line with "&" when the names go on in the second.
+        var owner = text.showOwner && p[P.owner] ? '<br><small>' + esc(String(p[P.owner]).replace(/\s*&\s*$/, '')) +
+          (P.owner2 && String(p[P.owner2] || '').trim() ? ' &amp; ' + esc(String(p[P.owner2]).trim()) : '') + '</small>' : '';
+        row.innerHTML = '<strong>' + esc(p[P.address] || '(no address)') + '</strong>' + owner + '<br><small>' + esc(titleCase(p[P.municipality] || '')) +
+          (p[P.parcelNumber] ? ' - Parcel ' + esc(p[P.parcelNumber]) : '') + '</small>';
+        row.addEventListener('mouseenter', function () { layers[index].setStyle(emphasizeStyle()); });
+        row.addEventListener('mouseleave', function () { layers[index].setStyle(highlightStyle()); });
+        row.addEventListener('click', function () { openParcel(layers[index]); });
+        resultsBox.appendChild(row);
+      });
+      if (hits.length === 1) {
+        setMessage(text.found + ' Click the result to reopen its owner and zoning details.');
+        openParcel(layers[0]);
+      } else {
+        setMessage(text.many + (hits.length > 50 ? ' The first 50 are listed.' : '') + ' Click one to zoom to it and see its owner and zoning details.' +
+          (hasSelection() || zipCode || activeArea() ? '' : ' Zoom out and click townships on the map to narrow the list.'));
+        var all = resultsLayer.getBounds();
+        if (all.isValid()) { map.fitBounds(all, { maxZoom: 17, padding: [30, 30] }); }
+      }
+    }
+
+    // ----- finding parcels by owner name -----
+    // "owner Smith", "owner: Smith John" or "owned by Acme" looks up owner names instead of zoning.
+    function splitOwner(text) {
+      var match = /^\s*(?:owners?\s*:?|owned\s+by\s*:?)\s*(.*)$/i.exec(String(text || ''));
+      return match ? match[1].trim() : null;
+    }
+    function runOwnerSearch(name) {
+      var parcelId = layerIds.parcel;
+      if (parcelId == null) { setMessage('The parcel layer has not loaded yet. Try again in a moment.'); return; }
+      var words = String(name).toUpperCase().replace(/[^A-Z0-9&' ]/g, ' ').split(/\s+/).filter(function (word) { return word.length > 1 || /\d/.test(word); });
+      if (!words.length) { setMessage('Type a name after owner, such as owner Smith or owner Smith John.'); return; }
+      var ownerFields = [P.owner, P.owner2].filter(Boolean);
+      // Every typed word must be in one of the owner names.
+      var where = words.map(function (word) {
+        return '(' + ownerFields.map(function (field) { return 'UPPER(' + field + ') LIKE ' + sqlText('%' + word + '%'); }).join(' OR ') + ')';
+      }).join(' AND ');
+      if (hasSelection()) {
+        where += ' AND ' + P.municipality + ' IN (' + Object.keys(selected).map(sqlText).join(',') + ')';
+      }
+      setMessage('Looking up owners named ' + name + '...');
+      var LIMIT = 1000;
+      var query = L.esri.query({ url: BASE + '/' + parcelId }).where(where)
+        .fields(fieldList([P.address, P.municipality, P.parcelNumber, P.owner, P.owner2])).limit(LIMIT);
+      var area = activeArea() || zipLayer;
+      if (area) { query = query.intersects(area); }
+      query.run(function (error, collection) {
+        if (error || !collection) { setMessage('The owner lookup could not finish. Please try again in a moment.'); return; }
+        clearResults();
+        var raw = collection.features || [];
+        var hits = raw.filter(function (feature) { return parcelInSearchArea(feature); }).map(function (feature) {
+          // Whole words count more than parts of words ("LEE" is a whole word in "LEE, ANN", part of "KEELEY").
+          var names = ownerFields.map(function (field) { return String(feature.properties[field] || '').toUpperCase(); }).join(' ');
+          var tokens = names.replace(/[^A-Z0-9&' ]/g, ' ').split(/\s+/);
+          var score = 0;
+          words.forEach(function (word, i) {
+            if (tokens.indexOf(word) >= 0) { score += 1; }
+            // The first word typed is usually the last name, which the county lists first.
+            if (i === 0 && tokens[0] === word) { score += 0.5; }
+            // Names typed in the county's order ("Smith John" for SMITH, JOHN) come before other mixes of the words.
+            if (tokens[i] === word) { score += 0.25; }
+          });
+          return { feature: feature, score: score };
+        });
+        if (!hits.length) {
+          setMessage('No parcel owner matches ' + name + (hasSelection() ? ' in the selected townships' : '') + (zipCode ? ' in ' + placeLabel : '') +
+            (activeArea() ? ' inside your area' : '') + '. Try just the last name, or a shorter part of a business name.');
+          return;
+        }
+        hits.sort(function (a, b) {
+          return (b.score - a.score) || String(a.feature.properties[P.owner]).localeCompare(String(b.feature.properties[P.owner])) ||
+            String(a.feature.properties[P.address]).localeCompare(String(b.feature.properties[P.address]));
+        });
+        var more = raw.length >= LIMIT ? ' (at least; only the first ' + LIMIT + ' were looked up, so click townships on the map or add a ZIP code to narrow it)' : '';
+        showParcelHits(hits, { showOwner: true, found: 'Found 1 parcel owned by ' + name + '.', many: hits.length + ' parcels owned by ' + name + more + '.' });
+      });
     }
     // ----- ZIP codes -----
     // A 5-digit number typed in the search (not an address's house number) is a ZIP code. Its outline comes from the
@@ -1788,13 +1905,15 @@
       var parts = splitZip(input.value);
       if (parts.zip && parts.zip !== zipCode) { loadZip(parts.zip, function (ok) { if (ok) { runSearch(); } }); return; }
       if (!parts.zip && layerIds.school != null && !schoolNames) { loadSchoolNames(runSearch); return; }
-      if (!parts.zip && !looksLikeAddress(parts.rest)) {
+      if (!parts.zip && !looksLikeAddress(parts.rest) && splitOwner(parts.rest) === null) {
         var school = splitSchool(parts.rest);
         if (school.school) {
           if ('sd:' + school.school !== zipCode) { loadSchool(school.school, function (ok) { if (ok) { runSearch(); } }); return; }
           parts.rest = school.rest;
         }
       }
+      var ownerName = splitOwner(parts.rest);
+      if (ownerName !== null) { runOwnerSearch(ownerName); return; }
       if (looksLikeAddress(parts.rest)) { runAddressSearch(parts.rest); return; }
       var area = activeArea() || zipLayer;
       var areaName = activeArea() ? 'inside your area' : (zipLayer ? 'in ' + placeLabel : '');
@@ -1885,6 +2004,10 @@
         entries.forEach(function (entry) { towns[entry.muni] = true; });
         var townCount = Object.keys(towns).length;
         var note = entries.length + (entries.length === 1 ? ' zoning district in ' : ' zoning districts in ') + townCount + (townCount === 1 ? ' municipality' : ' municipalities') + (area ? ' ' + areaName : '') + '. Hover over a result to highlight it, or click it to zoom to it.';
+        var useWords = useWordsIn(queryWords);
+        if (useWords.length) {
+          note += ' These are districts of the kind that usually allow ' + useWords.join(', ') + '. Each township\'s zoning ordinance decides exactly which uses each district allows, so click a district on the map and open its permitted uses to check.';
+        }
         if (response && response.exceededTransferLimit) { note += ' The county limits how many shapes load at once, so select fewer townships or draw a smaller area to see everything.'; }
         setMessage(note);
 
