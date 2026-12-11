@@ -258,7 +258,27 @@
     if (zoom >= 16) return 0.35;
     return 0.5;
   }
+  // What the map is focused on. While a parcel is selected or search results are showing, or townships are
+  // selected, zoning colors show only there; everywhere else keeps its district lines but loses its color.
+  var focus = { parcel: false, results: false };
+  var zoningLayerRef = null;
+  function refreshZoningColors() { if (zoningLayerRef) { zoningLayerRef.setStyle(zoningStyle); } }
+  function setFocus(name, on) {
+    if (focus[name] === !!on) { return; }
+    focus[name] = !!on;
+    refreshZoningColors();
+  }
+  function zoningDimmed(feature) {
+    if (focus.parcel || focus.results) { return true; }
+    if (Object.keys(selectedKeys).length) {
+      return !selectedKeys[normName(feature.properties && feature.properties[Z.municipality])];
+    }
+    return false;
+  }
   function zoningStyle(feature) {
+    if (zoningDimmed(feature)) {
+      return { stroke: true, color: '#000000', weight: 0.75, opacity: 0.35, fill: false, interactive: false };
+    }
     var color = zoningColor(feature.properties && feature.properties[Z.district]);
     return { stroke: true, color: '#000000', weight: 1.25, fill: true, fillColor: color,
              fillOpacity: zoningOpacity(map.getZoom()), interactive: false };
@@ -1013,6 +1033,7 @@
   var parcelHighlight = null;
   function clearParcelHighlight() {
     if (parcelHighlight) { map.removeLayer(parcelHighlight); parcelHighlight = null; }
+    setFocus('parcel', false);
   }
   map.on('popupclose', clearParcelHighlight);
   map.on('click', function (e) {
@@ -1035,6 +1056,7 @@
         parcelHighlight = L.geoJSON(chosen, { pane: 'results', style: function () {
           return { color: '#1d6fd8', weight: 3, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.3, interactive: false };
         } }).addTo(map);
+        setFocus('parcel', true);
       }
     }
     ['parcel', 'zoning'].forEach(function (name) {
@@ -1175,7 +1197,8 @@
           url: BASE + '/' + zoning.id, pane: 'dataPane', style: zoningStyle,
           minZoom: ZONING_MIN_ZOOM, simplifyFactor: 0.5, precision: 5
         }).addTo(map);
-        map.on('zoomend', function () { zoningLayer.setStyle(zoningStyle); });
+        zoningLayerRef = zoningLayer;
+        map.on('zoomend', refreshZoningColors);
         overlays['Zoning colors'] = zoningLayer;
         initSearch(zoning.id);
       }
@@ -1500,6 +1523,7 @@
       selectedKeys = {};
       Object.keys(selected).forEach(function (name) { selectedKeys[normName(name)] = true; });
       if (townshipLayer) { townshipLayer.setStyle(townshipStyle); }
+      refreshZoningColors();
     }
     function toggleTown(name) {
       if (selected[name]) { delete selected[name]; } else { selected[name] = true; }
@@ -1796,6 +1820,7 @@
     function clearResults() {
       if (resultsLayer) { map.removeLayer(resultsLayer); resultsLayer = null; }
       resultsBox.innerHTML = '';
+      setFocus('results', false);
     }
     function highlightStyle() {
       return { color: '#c2410c', weight: 2.5, fill: true, fillColor: '#ea580c', fillOpacity: 0.55, interactive: false };
@@ -1909,6 +1934,7 @@
     // Lists parcels found by address or owner, outlines them on the map, and opens the parcel when there is only one.
     function showParcelHits(hits, text) {
       var layers = [];
+      setFocus('results', true);
       resultsLayer = L.geoJSON({ type: 'FeatureCollection', features: hits.map(function (hit) { return hit.feature; }) },
         { pane: 'results', style: highlightStyle }).addTo(map);
       resultsLayer.eachLayer(function (layer) { layers.push(layer); });
@@ -2192,6 +2218,7 @@
         clearResults();
         var found = {};
         var entries = [];
+        setFocus('results', true);
         resultsLayer = L.geoJSON(collection, {
           pane: 'results',
           style: highlightStyle,
@@ -2236,6 +2263,7 @@
           });
         }
         if (!entries.length) {
+          setFocus('results', false);
           setMessage(area ? 'No matching zoning found ' + areaName + '.' : 'No matching zoning shapes found.');
           return;
         }
