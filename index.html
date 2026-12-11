@@ -459,7 +459,7 @@
     if (text.indexOf('/') >= 0) { return 'D'; }
     var base = text.replace(/\*/g, '');
     if (base === 'Y' || base === 'P') { return 'Y'; }
-    if (base === 'SE') { return 'SE'; }
+    if (base === 'SE' || base === 'S') { return 'SE'; }
     if (base === 'C' || base === 'CU') { return 'C'; }
     return 'D';
   }
@@ -1223,7 +1223,7 @@
       'assisted', 'retirement', 'worship', 'temple', 'mosque', 'synagogue', 'college', 'university'], ['institutional', 'public', 'civic', 'government']]
   ];
   // Two-word uses typed as one ("day care" is "daycare").
-  var USE_PHRASES = [[/\bday\s+care\b/g, 'daycare'], [/\bchild\s*care\b/g, 'daycare'], [/\bgas\s+station\b/g, 'gas'],
+  var USE_PHRASES = [[/\bday[\s-]*care\b/g, 'daycare'], [/\bchild[\s-]*care\b/g, 'daycare'], [/\bday\s+nurser(y|ies)\b/g, 'daycare'], [/\bgas\s+station\b/g, 'gas'],
     [/\bcar\s+wash\b/g, 'wash'], [/\bauto\s+repair\b/g, 'repair'], [/\bself[\s-]*storage\b/g, 'selfstorage'],
     [/\bdata\s+center\b/g, 'datacenter'], [/\bdry\s+clean(er|ers|ing)?\b/g, 'drycleaner'], [/\bnursing\s+home\b/g, 'nursing'],
     [/\bassisted\s+living\b/g, 'assisted'], [/\bin[\s-]*law\s+(suite|apartment|unit)\b/g, 'inlaw'],
@@ -1298,7 +1298,7 @@
   // Words the charts may use for the same thing ("outdoor storage" is "Outside Storage or Display").
   var CHART_SYNONYMS = { outdoor: ['outside', 'outdoors'], outside: ['outdoor'], house: ['dwelling', 'detached'], home: ['dwelling'],
     apartment: ['multifamily', 'dwelling'], store: ['retail', 'shop'], shop: ['retail', 'store'], restaurant: ['eating'],
-    car: ['vehicle', 'automobile', 'auto'], auto: ['vehicle', 'automobile'], doctor: ['medical'], church: ['worship'], gym: ['fitness', 'health'] };
+    car: ['vehicle', 'automobile', 'auto'], daycare: ['childcare'], auto: ['vehicle', 'automobile'], doctor: ['medical'], church: ['worship'], gym: ['fitness', 'health'] };
   var STATUS_WORDS = { Y: 'permitted by right', SE: 'by special exception', C: 'by conditional use', D: 'depends on conditions', N: 'not permitted' };
   var STATUS_RANK = { Y: 4, C: 3, SE: 2, D: 1, N: 0 };
   // The uses in each charted municipality that match every word of the search, like "outdoor storage".
