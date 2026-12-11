@@ -34,6 +34,9 @@ Esri and the U.S. Census Bureau), so they work in any U.S. county with no extra 
      (the service address, then `/` and the layer number, then `?f=pjson`) and look at its "fields" list.
      Leave a setting as `''` if the county has no such field.
    - `ownerInfo`, `moneyFields` and `dateFields`: what the Owner info tab and the printable summary show.
+   - `landUse`: what the county's land use codes mean in plain words. Ask the county assessment office for
+     its code list and put each code's meaning in `codes`, then set `note` to `''`. Remove the Bucks County
+     `codes` and `groups`, which only fit Bucks County's codes.
    - `censusTownshipLayer`: leave as `'County Subdivisions'` in states with townships (Pennsylvania,
      New Jersey, New York, New England, the Midwest). Elsewhere use `'Incorporated Places'`.
    - `wildfireShowFrom`: the lowest FEMA wildfire rating that shows a wildfire warning on a parcel.

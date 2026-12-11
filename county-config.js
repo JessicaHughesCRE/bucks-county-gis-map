@@ -38,7 +38,8 @@ window.COUNTY_CONFIG = {
     address: 'ADDRESS',
     municipality: 'MUNICIPALI',
     parcelNumber: 'PARCEL_NUM',
-    owner: 'OWNER1'
+    owner: 'OWNER1',              // searched by "owner Smith" in the search box
+    owner2: 'OWNER2'              // a second owner name, also searched (leave '' if none)
   },
   // What the Owner info tab shows: [label, field name], in order. Empty values are skipped.
   ownerInfo: [
@@ -52,6 +53,38 @@ window.COUNTY_CONFIG = {
   ownerInfoNote: 'Assessed values are the county\'s values for figuring property taxes, based on 1972 prices. They are not market value.',
   moneyFields: ['LAND_VALUE', 'BUILDING_V', 'TOTAL_VALU'],  // shown as dollars
   dateFields: ['MODIFY_DAT'],                                // shown as dates
+
+  // Land use in plain words. The parcel layer has only a number code (like 1001).
+  // 'codes' gives the meaning of single codes; it wins over 'groups'.
+  // 'groups' gives a broad meaning to every code that starts with the same digits.
+  // Bucks County does not publish its code list, so both were worked out from the county's own parcels: what most
+  // parcels with a code have in common (who owns them, whether they have a building). Codes in no group, or in a
+  // group whose parcels were too mixed to name, show only the number. If you get the county assessment office's
+  // own list, put its meanings in 'codes' and set 'note' to ''.
+  landUse: {
+    field: 'LAND_USE_C',
+    codes: {
+      '4204': 'Apartment complex', '4205': 'Apartment complex',
+      '4259': 'Gas station',
+      '4261': 'Golf course or country club'
+    },
+    groups: [
+      ['10', 'Home (house, townhouse or condo)'],            // 206,000 parcels, almost all owned by people, with a building
+      ['20', 'Empty land (no building)'], ['21', 'Empty land (no building)'],   // 94-100% have no building
+      ['22', 'Empty land (no building)'], ['23', 'Empty land (no building)'], ['24', 'Empty land (no building)'],
+      ['30', 'Industrial (factory, warehouse or similar)'], ['33', 'Industrial (factory, warehouse or similar)'],
+      ['34', 'Industrial (factory, warehouse or similar)'], ['35', 'Industrial (factory, warehouse or similar)'],
+      ['40', 'Business (store, office, restaurant or similar)'], ['41', 'Business (store, office, restaurant or similar)'],
+      ['42', 'Business (store, office, restaurant or similar)'], ['43', 'Business (store, office, restaurant or similar)'],
+      ['44', 'Business (store, office, restaurant or similar)'], ['45', 'Business (store, office, restaurant or similar)'],
+      ['60', 'Retirement community'],
+      ['88', 'Utility (water, sewer, electric or similar)'], ['89', 'Utility (water, sewer, electric or similar)'],
+      ['98', 'Public land (owned by a township, borough, the county or the state)'],
+      ['99', 'Public land (owned by a township, borough, the county or the state)']
+    ],
+    // Shown under the owner details when a code's words are shown (leave '' for none).
+    note: 'Land use words are worked out from what the county\'s parcels with each code have in common, since the county does not publish its code list. For the exact meaning of a code, ask the Bucks County Board of Assessment.'
+  },
 
   // The layer and field that name each parcel's school district (leave match '' if the county has none).
   // School districts can also be searched by name in the search box.
