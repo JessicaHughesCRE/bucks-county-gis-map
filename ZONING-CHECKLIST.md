@@ -9,8 +9,11 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 Below the buttons, the Zoning tab shows a chart of the clicked district's uses when the township's use table has been entered in `zoning-uses.json`. Entered so far:
 
 - [x] Bedminster Township (Table of Use Regulations, all 7 districts, 120 uses)
+- [x] Bristol Township (Table of Use Regulations, all 15 districts, 89 uses)
 - [x] Doylestown Township (R-4 only)
 - [x] East Rockhill Township (C-O only)
+- [x] Hilltown Township (Table of Use Regulations, all 11 districts, 104 uses)
+- [x] Morrisville Borough (Table 465-17, Table of Land Uses, all 17 districts, 97 uses)
 
 To add a township: upload its ordinance PDF to this repository (or send the link), and Claude enters its table of uses. Ordinances with one table covering every district are the quickest.
 
