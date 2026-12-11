@@ -1,0 +1,25 @@
+# Downloads the zoning ordinances the map links to and saves them on the ordinance-sources branch (not on the
+# website), so the permitted-uses charts can be built from them. Run it from the Actions tab: Fetch ordinance
+# sources, Run workflow. It replaces the branch's contents each time with fresh copies.
+name: Fetch ordinance sources
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download every ordinance
+        run: python3 tools/fetch-ordinance-sources.py /tmp/sources
+      - name: Save them on the ordinance-sources branch
+        run: |
+          cd /tmp/sources
+          git init -q -b ordinance-sources
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Ordinance sources fetched $(date -u +%Y-%m-%d)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ordinance-sources
