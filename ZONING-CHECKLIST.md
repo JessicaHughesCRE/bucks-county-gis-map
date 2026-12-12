@@ -41,6 +41,7 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all 3 districts, 112 uses)
 - [x] Upper Makefield Township (Newtown Area Zoning Jointure, 9 of 10 districts; VC-1 not yet)
 - [x] Upper Southampton Township (§ 185-16 Table of Use Regulations, all 10 districts, 81 uses)
+- [x] Warminster Township (each district's Permitted uses, all 12 districts, 101 uses; Retirement Community Overlay noted)
 - [x] Warrington Township (Table 300, Table of Permitted Land Uses by District, 117 uses; R-1C and RA-2 not in the table)
 - [x] Wrightstown Township (Newtown Area Zoning Jointure, 9 of 15 districts; PS, QA, RI, RIA, VC-1 and VC-2 not yet)
 

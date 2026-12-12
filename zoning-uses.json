@@ -5639,6 +5639,180 @@
    ["63A", "Commercial trailer storage", "", ["N", "N", "N", "N", "N", "N", "P", "P", "P", "P"]]
   ]
  },
+ "Warminster Township": {
+  "source": "Warminster Township Code, Chapter 27 Zoning, each district's Permitted uses (eCode360 printouts, December 2026)",
+  "verified": "2026-12-11",
+  "unlisted": "This ordinance lists uses district by district; a use not listed for a district is not permitted there. The Retirement Community Overlay allows a retirement community (independent dwellings and apartments, assisted living and memory care) on top of the underlying district's uses. Use numbers refer to Part 17 of the ordinance.",
+  "columns": [
+   "R-1",
+   "R-2",
+   "R-3",
+   "R-4",
+   "CCRC",
+   "CCRC-2",
+   "AQC",
+   "C-1",
+   "C-2",
+   "I",
+   "IO",
+   "G"
+  ],
+  "districts": {
+   "R-1": {
+    "name": "Residence"
+   },
+   "R-2": {
+    "name": "Residence"
+   },
+   "R-3": {
+    "name": "Residence"
+   },
+   "R-4": {
+    "name": "Residential"
+   },
+   "CCRC": {
+    "name": "Continuing Care Retirement Community"
+   },
+   "CCRC-2": {
+    "name": "Continuing Care Retirement Community"
+   },
+   "AQC": {
+    "name": "Age Qualified Community"
+   },
+   "C-1": {
+    "name": "Commercial"
+   },
+   "C-2": {
+    "name": "Commercial"
+   },
+   "I": {
+    "name": "Industrial"
+   },
+   "IO": {
+    "name": "Industrial/Office"
+   },
+   "G": {
+    "name": "Government/Public District"
+   }
+  },
+  "groups": {},
+  "notes": {
+   "Use 7@AQC": "Up to four connected units, side by side or back to back.",
+   "Use 73@IO": "In this district the ordinance words it: Contractor offices or shops.",
+   "Use 90@CCRC": "In this district the ordinance words it: Residential wind energy system.",
+   "Use 90@CCRC-2": "In this district the ordinance words it: Residential wind energy system.",
+   "Use 90@AQC": "In this district the ordinance words it: Residential wind energy system.",
+   "Use 90@I": "In this district the ordinance words it: Nonresidential wind energy system.",
+   "Use 93@R-1": "In this district the ordinance words it: Solar energy systems.",
+   "Use 93@R-2": "In this district the ordinance words it: Solar energy systems.",
+   "Use 93@R-3": "In this district the ordinance words it: Solar energy systems.",
+   "Use 93@R-4": "In this district the ordinance words it: Solar energy systems.",
+   "Use 93@IO": "In this district the ordinance words it: Solar energy systems."
+  },
+  "uses": [
+   ["Use 1", "Agriculture", "", ["Y", "Y", "Y", "Y", "N", "Y", "N", "N", "N", "N", "N", "Y"]],
+   ["Use 2", "Lawn and garden center", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N"]],
+   ["Use 3", "Single-family detached dwelling", "", ["Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 4", "Single-family detached buffer", "", ["N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 5", "Two-family dwelling", "", ["N", "N", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 6", "Single-family attached dwelling (townhouse)", "", ["N", "N", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 7", "Multifamily dwelling", "", ["N", "N", "Y", "Y", "N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["Use 8", "Mobile home park", "", ["N", "N", "C", "C", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 9", "Mixed-use development", "", ["N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 10", "Transit-oriented development (TOD)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["Use 11", "Place of worship", "", ["SE", "SE", "SE", "SE", "N", "N", "N", "Y", "Y", "N", "N", "N"]],
+   ["Use 12", "Public or private school", "", ["C", "C", "C", "C", "N", "N", "N", "Y", "Y", "Y", "Y", "Y"]],
+   ["Use 13", "Library or museum", "", ["N", "N", "N", "SE", "N", "N", "N", "Y", "Y", "N", "Y", "Y"]],
+   ["Use 14", "Public recreational facility", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["Use 15", "Golf course", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["Use 16", "Private club or lodge", "", ["SE", "SE", "SE", "SE", "N", "N", "N", "Y", "Y", "N", "N", "N"]],
+   ["Use 17", "Community center", "", ["N", "N", "N", "SE", "N", "N", "N", "Y", "Y", "N", "Y", "Y"]],
+   ["Use 18", "Day-care center", "", ["N", "N", "N", "N", "N", "N", "N", "C", "C", "N", "C", "N"]],
+   ["Use 19", "Adult day care", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "Y"]],
+   ["Use 20", "Hospital campus", "", ["N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["Use 21", "Nursing home, personal care facility, assisted living facility, or convalescent home", "", ["C", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["Use 22", "Youth services", "", ["C", "C", "C", "C", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 23", "Cemetery", "", ["N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 24", "Outpatient surgical center", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["Use 25", "Sober living facility", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N"]],
+   ["Use 26", "Medical or dental office/clinic", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 27", "Alternative therapy provider", "", ["N", "N", "N", "N", "N", "N", "N", "SE", "SE", "N", "N", "N"]],
+   ["Use 28", "Massage therapy center", "", ["N", "N", "N", "N", "N", "N", "N", "SE", "SE", "N", "N", "N"]],
+   ["Use 29", "Business or professional office", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 30", "Methadone treatment facility", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N"]],
+   ["Use 31", "Retail shop", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N"]],
+   ["Use 32", "Holiday or seasonal sales", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N"]],
+   ["Use 33", "Consumer fireworks sales-permanent", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N"]],
+   ["Use 34", "Consumer fireworks sales-temporary", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N"]],
+   ["Use 35", "Service business", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N"]],
+   ["Use 36", "Bank, savings and loan association", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N"]],
+   ["Use 37", "Restaurant", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N"]],
+   ["Use 38", "Tavern use", "", ["N", "N", "N", "N", "N", "N", "N", "SE", "SE", "N", "N", "N"]],
+   ["Use 39", "Hookah bar/lounge use", "", ["N", "N", "N", "N", "N", "N", "N", "SE", "SE", "N", "N", "N"]],
+   ["Use 40", "Repair shop", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 41", "Mortuary or funeral home", "", ["C", "C", "C", "C", "N", "N", "N", "Y", "Y", "N", "N", "N"]],
+   ["Use 42", "Hotel", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N"]],
+   ["Use 43", "Indoor commercial entertainment", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 44", "Fitness center", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 45", "Day spa", "", ["N", "N", "N", "N", "N", "N", "N", "SE", "SE", "Y", "Y", "N"]],
+   ["Use 46", "Outdoor private recreation", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 47", "Adult business", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["Use 48", "Veterinary office", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N"]],
+   ["Use 49", "Motor vehicle fueling station", "", ["N", "N", "N", "N", "N", "N", "N", "C", "Y", "N", "N", "N"]],
+   ["Use 50", "Car wash", "", ["N", "N", "N", "N", "N", "N", "N", "SE", "C", "N", "N", "N"]],
+   ["Use 51", "Motor vehicle sales", "", ["N", "N", "N", "N", "N", "N", "N", "C", "C", "SE", "N", "N"]],
+   ["Use 52", "Motor vehicle repair garage", "", ["N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "N"]],
+   ["Use 53", "Trade or professional school", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N"]],
+   ["Use 54", "Kennel", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "Y"]],
+   ["Use 55", "Large retail store", "", ["N", "N", "N", "N", "N", "N", "N", "C", "C", "N", "Y", "N"]],
+   ["Use 57", "Banquet/catering facility", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "Y", "Y", "N"]],
+   ["Use 58", "Shopping center", "", ["N", "N", "N", "N", "N", "N", "N", "C", "C", "N", "N", "N"]],
+   ["Use 59", "Tattoo and body piercing services", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 60", "Equipment rental or motor vehicle leasing", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 61", "Medical marijuana dispensary", "", ["N", "N", "N", "N", "N", "N", "N", "C", "C", "N", "N", "N"]],
+   ["Use 62", "Emergency services", "", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["Use 63", "Municipal uses", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["Use 64", "Railway/transportation station", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "Y", "Y", "N"]],
+   ["Use 65", "Public or private parking garage", "", ["N", "N", "N", "N", "C", "C", "C", "C", "Y", "C", "C", "N"]],
+   ["Use 66", "Wireless communications facility", "", ["N", "N", "N", "N", "N", "N", "N", "C", "N", "C", "C", "C"]],
+   ["Use 67", "Utility operating facility", "", ["Y", "Y", "N", "N", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["Use 68", "Light manufacturing", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["Use 69", "Research and development facility", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["Use 70", "Wholesale business and storage", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["Use 71", "Crematorium", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["Use 72", "Printing, publishing, binding", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["Use 73", "Contractor offices and shops", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["Use 74", "Warehouse storage", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["Use 75", "Truck terminal", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["Use 76", "Quarry", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["Use 77", "Solid waste facility", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["Use 78", "Standard self-storage facility", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["Use 79", "Indoor self-storage facility", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["Use 80", "Fuel storage and distribution", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["Use 81", "Medical marijuana grower/processor", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "C", "N"]],
+   ["Use 82", "No-impact home-based business", "", ["Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 83", "Accessory office", "", ["N", "C", "C", "C", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 84", "Residential accessory building or structure", "", ["Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 85", "Family day care", "", ["SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 86", "Nonresidential accessory building or structure", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y"]],
+   ["Use 87", "Motor vehicle fuel pumps", "", ["N", "N", "N", "N", "N", "N", "N", "C", "C", "N", "N", "N"]],
+   ["Use 88", "Heliport", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "C", "N"]],
+   ["Use 89", "Nonresidential wind energy system", "", ["N", "N", "N", "N", "N", "N", "N", "C", "C", "N", "C", "Y"]],
+   ["Use 90", "Wind energy system", "", ["N", "N", "N", "N", "C", "C", "C", "N", "N", "C", "N", "N"]],
+   ["Use 91", "Accessory in-law dwelling", "", ["Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Use 92", "Accessory drive-through facility", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N"]],
+   ["Use 93", "Solar energy system", "", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N"]],
+   ["Use 94", "Accessory beekeeping", "", ["Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Sub-use 1", "Assisted living units", "", ["N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N", "N", "N"]],
+   ["Sub-use 2", "Community accessory uses (outdoor recreation, clubhouse, guard house, management offices)", "", ["N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["Sub-use 3", "Continuing care retirement community (CCRC)", "", ["N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Sub-use 4", "Independent apartment units", "", ["N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N"]],
+   ["Sub-use 5", "Senior apartment units", "", ["N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N"]],
+   ["Sub-use 6", "Senior independent cottage units", "", ["N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N"]],
+   ["Sub-use 7", "Skilled nursing facility units", "", ["N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N"]],
+   ["Sub-use 8", "Skilled nursing units", "", ["N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N"]]
+  ]
+ },
  "Warrington Township": {
   "source": "Warrington Township Code, Chapter 370 Zoning, § 370-304 Table 300, Table of Permitted Land Uses by District (eCode360 printout, December 2026)",
   "verified": "2026-12-11",
