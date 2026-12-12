@@ -9,6 +9,7 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 Below the buttons, the Zoning tab shows a chart of the clicked district's uses when the township's use table has been entered in `zoning-uses.json`. Entered so far:
 
 - [x] Bedminster Township (Table of Use Regulations, all 7 districts, 120 uses)
+- [x] Bensalem Township (each district's use regulations, 27 districts, 157 uses; SCH overlay not charted)
 - [x] Bridgeton Township (Section 306 Table of Permitted Uses by District, all districts, 147 uses)
 - [x] Bristol Borough (Part 3, each district's uses, all 14 districts, 117 uses)
 - [x] Bristol Township (Table of Use Regulations, all 15 districts, 89 uses)
