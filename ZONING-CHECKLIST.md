@@ -31,10 +31,14 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Newtown Township (Newtown Area Zoning Jointure, 6 of 14 districts; CC, LI, O-LI, OR, PC, PS-2, TC and TC2 not yet)
 - [x] Nockamixon Township (Article VI, each district's uses, all 9 districts, 96 uses)
 - [x] Quakertown Borough (Part 3, each district's uses, all 9 districts, 119 uses)
+- [x] Richland Township (§ 27-404 Table of Use Regulations, 125 uses; PRD-RA and PRD-SRL not charted)
 - [x] Riegelsville Borough (Section 305 Table of Use Regulations, all districts, 85 uses)
+- [x] Silverdale Borough (§ 340-20 Table of Use Regulations, all districts, 87 uses)
 - [x] Tinicum Township (each district's Use Regulations, all 10 districts, 90 uses)
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all 3 districts, 112 uses)
 - [x] Upper Makefield Township (Newtown Area Zoning Jointure, 9 of 10 districts; VC-1 not yet)
+- [x] Upper Southampton Township (§ 185-16 Table of Use Regulations, all 10 districts, 81 uses)
+- [x] Warrington Township (Table 300, Table of Permitted Land Uses by District, 117 uses; R-1C and RA-2 not in the table)
 - [x] Wrightstown Township (Newtown Area Zoning Jointure, 9 of 15 districts; PS, QA, RI, RIA, VC-1 and VC-2 not yet)
 
 To add a township: upload its ordinance PDF to this repository (or send the link), and Claude enters its table of uses. Ordinances with one table covering every district are the quickest.
