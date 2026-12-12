@@ -33,6 +33,7 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Newtown Borough (Article 6, each district's uses, all 10 districts, 67 uses)
 - [x] Newtown Township (Newtown Area Zoning Jointure, 6 of 14 districts; CC, LI, O-LI, OR, PC, PS-2, TC and TC2 not yet)
 - [x] Nockamixon Township (Article VI, each district's uses, all 9 districts, 96 uses)
+- [x] Northampton Township (each district's use regulations, all 13 districts, 80 uses)
 - [x] Quakertown Borough (Part 3, each district's uses, all 9 districts, 119 uses)
 - [x] Richland Township (§ 27-404 Table of Use Regulations, 125 uses; PRD-RA and PRD-SRL not charted)
 - [x] Riegelsville Borough (Section 305 Table of Use Regulations, all districts, 85 uses)

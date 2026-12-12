@@ -4463,6 +4463,168 @@
    ["H-15", "Wellhead Compressor", "H", ["N", "N", "N", "N", "N", "N", "C", "N", "C"]]
   ]
  },
+ "Northampton Township": {
+  "source": "Northampton Township Code, Chapter 27 Zoning, Parts 3 to 6 (district printouts the user sent) and Part 8 (eCode360), each district's use regulations",
+  "verified": "2026-12-11",
+  "unlisted": "This ordinance lists uses district by district; a use not listed for a district is not permitted there. Use names are shortened, and many uses have conditions in the ordinance. In the Village Overlay, conditional and special exception uses of the underlying district become conditional uses.",
+  "columns": [
+   "AR",
+   "EP",
+   "CR",
+   "R-1",
+   "R-2",
+   "R-3",
+   "R-5",
+   "C-2",
+   "C-3",
+   "PO",
+   "I-1",
+   "IP",
+   "REC"
+  ],
+  "districts": {
+   "AR": {
+    "name": "Agricultural Residential"
+   },
+   "EP": {
+    "name": "Environmental Protection"
+   },
+   "CR": {
+    "name": "Country Residential"
+   },
+   "R-1": {
+    "name": "Single Family"
+   },
+   "R-2": {
+    "name": "Single Family"
+   },
+   "R-3": {
+    "name": "Multi-Family"
+   },
+   "R-5": {
+    "name": "Mobile Home"
+   },
+   "C-2": {
+    "name": "General Commercial/Office"
+   },
+   "C-3": {
+    "name": "Planned Commercial"
+   },
+   "PO": {
+    "name": "Professional Office"
+   },
+   "I-1": {
+    "name": "Planned Industrial/Office"
+   },
+   "IP": {
+    "name": "Institutional Public"
+   },
+   "REC": {
+    "name": "Recreation"
+   }
+  },
+  "groups": {},
+  "notes": {
+   "2@C-2": "C-2 allows the R-3 uses by right.",
+   "4@R-2": "Agriculture, or a farm or farm unit as defined in the ordinance, with conditions.",
+   "4@C-2": "C-2 allows the R-3 uses by right.",
+   "9@C-3": "In C-3, these uses are permitted as part of a planned shopping center.",
+   "12@C-3": "In C-3, these uses are permitted as part of a planned shopping center.",
+   "27@C-3": "In C-3, these uses are permitted as part of a planned shopping center.",
+   "31@R-3": "Only in a single-family detached dwelling on its own lot.",
+   "42@C-2": "C-2 allows the R-3 uses by right.",
+   "43@C-2": "C-2 allows the R-3 uses by right.",
+   "50@C-2": "C-2 allows the R-3 uses by right.",
+   "56@C-3": "In C-3, these uses are permitted as part of a planned shopping center.",
+   "65@C-3": "In C-3, these uses are permitted as part of a planned shopping center.",
+   "66@C-3": "In C-3, these uses are permitted as part of a planned shopping center.",
+   "70@C-2": "C-2 allows the R-3 uses by right.",
+   "70@REC": "R-1 uses are conditional in REC, limited to one single-family dwelling per lot.",
+   "76@REC": "Only on properties of at least 175 contiguous acres."
+  },
+  "uses": [
+   ["1", "Accessory retail sales (up to 10 percent of floor area, inside)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["2", "Accessory uses", "", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "Y", "Y", "N"]],
+   ["3", "Adult uses", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N"]],
+   ["4", "Agriculture (crops, livestock, horses, poultry)", "", ["Y", "Y", "Y", "Y", "Y", "Y", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["5", "Airfields, airports and related facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["6", "Any use of the same general character as the permitted uses", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
+   ["7", "Automotive and farm equipment sales with showroom and repair", "", ["N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N", "N", "N"]],
+   ["8", "Bank or financial establishment", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["9", "Branch library, community meeting rooms, postal facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["10", "Branch postal services", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["11", "Business and professional offices", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N"]],
+   ["12", "Business, professional and personal service offices (doctors, lawyers, real estate, banking and similar)", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N"]],
+   ["13", "Cemetery (new)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["14", "Cluster-designed subdivision", "", ["C", "N", "C", "C", "C", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["15", "Commercial dry-cleaning and laundry plant", "", ["N", "N", "N", "N", "N", "N", "N", "SE", "SE", "N", "N", "N", "N"]],
+   ["16", "Construction trade shops (builders, plumbers, electricians and similar)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["17", "Country club (golf course, pool, clubhouse; 60-acre minimum)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["18", "Day-care and child care facility", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["19", "Dedicated public open space", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y"]],
+   ["20", "Dry-cleaning plant", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["21", "Farm or agricultural retail sales (accessory to a farm)", "", ["C", "N", "N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["22", "Federal or state medical facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["23", "Federal or state military facilities and vehicle storage", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["24", "Federal postal facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["25", "Forestry", "", ["Y", "C", "C", "C", "C", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["26", "Gasoline service station", "", ["N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N", "N", "N"]],
+   ["27", "General merchandise stores (department stores, supermarkets, clothing)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["28", "Guesthouse (bed-and-breakfast)", "", ["SE", "N", "SE", "SE", "SE", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["29", "Heavy manufacturing (asphalt, chemicals, iron, steel, petroleum and similar)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["30", "Heliport", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N"]],
+   ["31", "Home occupation", "", ["SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "N", "N"]],
+   ["32", "Horse boarding or riding academy", "", ["Y", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["33", "Hotel or motel", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N"]],
+   ["34", "Incineration or reduction of garbage", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["35", "Kennel", "", ["Y", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["36", "Leather processing", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["37", "Light manufacturing", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["38", "Manufacturing, processing or storage of chemicals", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["39", "Medical and professional offices", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["40", "Medical marijuana dispensary or grower/processor", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N"]],
+   ["41", "Medical research, pharmaceutical, scientific and laboratory facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["42", "Mixed dwelling development (single-family, twin, duplex, townhouse, multiplex, apartment)", "", ["N", "N", "N", "N", "N", "Y", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["43", "Mobile home for residential use", "", ["N", "N", "N", "N", "N", "Y", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["44", "Mobile home park", "", ["N", "N", "N", "N", "N", "C", "Y", "N", "N", "N", "N", "N", "N"]],
+   ["45", "Mortuary or funeral establishment", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["46", "Motel, motor hotel or rooming house", "", ["N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N", "N", "N"]],
+   ["47", "Motor and automotive repair and assembly", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["48", "Municipal authority offices", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["49", "Municipal uses", "", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "N", "SE", "SE", "Y", "N", "Y"]],
+   ["50", "No-impact home-based business", "", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "Y", "N", "N", "N"]],
+   ["51", "Nonprofit hospitals, clinics, health care and convalescent facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["52", "Other public, quasi-public or institutional uses", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["53", "Other similar uses", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["54", "Packaging and final assembly", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["55", "Personal service shops (dry-cleaning pickup and other listed shops)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["56", "Personal service uses (hair styling, tailor, repair shops, dry-cleaning pickup, trade schools, indoor recreation)", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N"]],
+   ["57", "Printing and publishing plants", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["58", "Private club or lodge (nonprofit, members only)", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["59", "Public open space of county, state, federal or nonprofit agencies", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y"]],
+   ["60", "Public utility facilities (PUC-regulated)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["61", "Public water supply facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["62", "Public, parochial and nonprofit schools and large facilities (stadium, meeting hall)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["63", "Quarry or stone processing", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["64", "Restaurant or eating place", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["65", "Restaurant or tavern", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N"]],
+   ["66", "Retail stores (baked goods, food, drugs, apparel, hardware, books and similar)", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N"]],
+   ["67", "School district administrative facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["68", "Senior citizen housing", "", ["N", "N", "N", "N", "N", "C", "C", "N", "N", "C", "N", "N", "N"]],
+   ["69", "Shopping center (five-acre minimum)", "", ["N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N", "N", "N"]],
+   ["70", "Single-family detached dwelling", "", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "C"]],
+   ["71", "Storage of crude oil or flammable liquids", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["72", "Storage of fireworks or explosives", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N"]],
+   ["73", "Storage of road treatment materials", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["74", "Telecommunications facility", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "C", "C"]],
+   ["75", "Telephone or utility substation", "", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["76", "Townhouses", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["77", "Township offices, libraries, civic centers, police and fire facilities", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["78", "Transient dwelling", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["79", "Wholesale storage, distribution and warehousing (products enclosed)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["80", "Wood or wood pulp processing", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "N", "N"]]
+  ]
+ },
  "Quakertown Borough": {
   "source": "Quakertown Borough Code, Chapter 27 Zoning, Part 3, each district's uses (§§ 306-314, eCode360)",
   "verified": "2026-12-11",
