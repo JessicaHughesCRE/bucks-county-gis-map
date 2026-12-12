@@ -24,6 +24,8 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Ivyland Borough (§ 27-506 Table of Uses and Regulations, 8 districts, 44 uses; R-4 and V-O not charted)
 - [x] Langhorne Borough (Section 404 Table of Land Use Regulations, all 8 districts, 75 uses)
 - [x] Langhorne Manor Borough (Section 404 Table of Use Regulations, all 4 districts, 20 uses)
+- [x] Lower Makefield Township (all 11 districts, 76 uses; C-1, C-2 and H-C from current district articles, the rest from the 2008 Uses by District table)
+- [x] Middletown Township (each district's use regulations, all 18 districts, 105 uses)
 - [x] Milford Township (Section 403 Table of Use Regulations, all 15 districts, 112 uses)
 - [x] Morrisville Borough (Table 465-17, Table of Land Uses, all 17 districts, 97 uses)
 - [x] New Britain Borough (Article V, each district's uses, all 13 districts, 76 uses)
