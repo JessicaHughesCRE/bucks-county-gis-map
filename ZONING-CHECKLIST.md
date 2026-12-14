@@ -9,7 +9,7 @@ When you click a parcel, the Zoning tab has a button that opens that township's 
 Below the buttons, the Zoning tab shows a chart of the clicked district's uses when the township's use table has been entered in `zoning-uses.json`. Entered so far:
 
 - [x] Bedminster Township (Table of Use Regulations, all 7 districts, 120 uses)
-- [x] Bensalem Township (each district's use regulations, 27 districts, 157 uses; SCH overlay not charted)
+- [x] Bensalem Township (each district's use regulations, 27 districts plus the SCH special citizen housing overlay, 158 uses)
 - [x] Bridgeton Township (Section 306 Table of Permitted Uses by District, all districts, 147 uses)
 - [x] Bristol Borough (Part 3, each district's uses, all 14 districts, 117 uses)
 - [x] Bristol Township (Table of Use Regulations, all 15 districts, 89 uses)
@@ -20,11 +20,11 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Dublin Borough (Table of Use Regulations, 7 districts, 80 uses; the county map's C-1 is not in the table)
 - [x] Durham Township (Section 404 Table of Use Regulations, all 5 districts, 108 uses)
 - [x] East Rockhill Township (Table of Use Regulations, all 12 districts, 111 uses)
-- [x] Falls Township (Article IV, each district's uses, 27 districts including Riverfront sectors RD-1 to RD-3, 201 uses; BP and the HD overlay not charted)
+- [x] Falls Township (Article IV, each district's uses, 28 districts including HD (same uses as NCR) and Riverfront sectors RD-1 to RD-3, 201 uses; BP not charted)
 - [x] Haycock Township (Appendix A, Table of Permitted Land Uses, all 7 districts, 121 uses)
 - [x] Hilltown Township (Table of Use Regulations, all 11 districts, 104 uses)
 - [x] Hulmeville Borough (Part 5, each district's uses, all 6 districts, 82 uses)
-- [x] Ivyland Borough (§ 27-506 Table of Uses and Regulations, 8 districts, 44 uses; R-4 and V-O not charted)
+- [x] Ivyland Borough (§ 27-506 Table of Uses and Regulations, 9 districts including R-4, 44 uses; V-O not charted)
 - [x] Langhorne Borough (Section 404 Table of Land Use Regulations, all 8 districts, 75 uses)
 - [x] Langhorne Manor Borough (Section 404 Table of Use Regulations, all 4 districts, 20 uses)
 - [x] Lower Makefield Township (all 11 districts, 76 uses; C-1, C-2 and H-C from current district articles, the rest from the 2008 Uses by District table)
