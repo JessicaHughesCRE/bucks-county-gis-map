@@ -270,9 +270,9 @@
   }
   function zoningDimmed(feature) {
     if (focus.parcel || focus.results) { return true; }
-    if (Object.keys(selectedKeys).length) {
-      return !selectedKeys[normName(feature.properties && feature.properties[Z.municipality])];
-    }
+    var muniKey = normName(feature.properties && feature.properties[Z.municipality]);
+    if (Object.keys(typedKeys).length) { return !typedKeys[muniKey]; }
+    if (Object.keys(selectedKeys).length) { return !selectedKeys[muniKey]; }
     return false;
   }
   function zoningStyle(feature) {
@@ -288,7 +288,8 @@
   }
   function townshipStyle(feature) {
     var props = (feature && feature.properties) || {};
-    if (selectedKeys[normName(props.NAME || props.BASENAME)]) {
+    var key = normName(props.NAME || props.BASENAME);
+    if (selectedKeys[key] || typedKeys[key]) {
       return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.18, interactive: false };
     }
     return { color: '#000000', weight: 3, fill: false, interactive: false };
@@ -1413,6 +1414,7 @@
   }
 
   var selectedKeys = {};      // normalized names of selected townships, used to color their outlines
+  var typedKeys = {};      // townships named in the search box alone: drawn in blue, like a manual selection
   var townshipLayer = null;   // the township outline layer, so selections can restyle it
 
   function titleCase(text) {
@@ -1844,10 +1846,19 @@
     });
 
     // ----- running a search -----
+    function setTypedTowns(munis) {
+      var keys = {};
+      Object.keys(munis || {}).forEach(function (name) { keys[normName(name)] = true; });
+      if (Object.keys(keys).join('|') === Object.keys(typedKeys).join('|')) { return; }
+      typedKeys = keys;
+      if (townshipLayer) { townshipLayer.setStyle(townshipStyle); }
+      refreshZoningColors();
+    }
     function clearResults() {
       if (resultsLayer) { map.removeLayer(resultsLayer); resultsLayer = null; }
       resultsBox.innerHTML = '';
       setFocus('results', false);
+      setTypedTowns(null);
     }
     function highlightStyle() {
       return { color: '#c2410c', weight: 2.5, fill: true, fillColor: '#ea580c', fillOpacity: 0.55, interactive: false };
@@ -1855,9 +1866,12 @@
     function emphasizeStyle() {
       return { color: '#7c2d12', weight: 4, fill: true, fillColor: '#c2410c', fillOpacity: 0.85, interactive: false };
     }
+    function hiddenStyle() {
+      return { stroke: false, fill: false, interactive: false };
+    }
     function emphasize(entry, on) {
       entry.layers.forEach(function (layer) {
-        layer.setStyle(on ? emphasizeStyle() : highlightStyle());
+        layer.setStyle(on ? emphasizeStyle() : (entry.townOnly ? hiddenStyle() : highlightStyle()));
         if (on && layer.bringToFront) { layer.bringToFront(); }
       });
     }
@@ -2203,6 +2217,9 @@
       var muniWords = splitMunicipalityWords(queryWords, districts);
       var useHits = chartUseMatches(muniWords.rest);
       var chartMode = Object.keys(useHits).length > 0;
+      // Only a township's name ("west rockhill"): show the township in blue, like clicking it on the map, and list its
+      // districts without coloring them orange (hovering a district in the list still shows it in orange).
+      var townOnly = !!muniWords.munis && !muniWords.rest.length && !chartMode && !area;
       var useInfo = {};
       var matches = Object.keys(districts).map(function (key) { return districts[key]; }).filter(function (item) {
         return (!hasSelection() || selected[item.muni]) && (!muniWords.munis || muniWords.munis[item.muni]);
@@ -2246,10 +2263,10 @@
         clearResults();
         var found = {};
         var entries = [];
-        setFocus('results', true);
+        if (townOnly) { setTypedTowns(muniWords.munis); } else { setFocus('results', true); }
         resultsLayer = L.geoJSON(collection, {
           pane: 'results',
-          style: highlightStyle,
+          style: townOnly ? hiddenStyle : highlightStyle,
           onEachFeature: function (feature, layer) {
             var p = feature.properties || {};
             var key = p[Z.municipality] + '||' + p[Z.district];
@@ -2259,6 +2276,7 @@
                 gen: String(p[Z.generalType] || '').trim(), acres: 0, layers: [], score: scoreByKey[key] || 0 };
               entries.push(entry);
             }
+            entry.townOnly = townOnly;
             entry.useInfo = useInfo[key] || null;
             entry.acres += Number(p[Z.acres]) || 0;
             entry.layers.push(layer);
@@ -2292,6 +2310,7 @@
         }
         if (!entries.length) {
           setFocus('results', false);
+          setTypedTowns(null);
           setMessage(area ? 'No matching zoning found ' + areaName + '.' : 'No matching zoning shapes found.');
           return;
         }
