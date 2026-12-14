@@ -36,7 +36,7 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] New Britain Township (Table of Use Regulations, all 14 districts, 142 uses)
 - [x] New Hope Borough (Article V, each district's uses, all 11 districts, 76 uses)
 - [x] Newtown Borough (Article 6, each district's uses, all 10 districts, 67 uses)
-- [x] Newtown Township (Newtown Area Zoning Jointure, all 14 districts, 96 uses)
+- [x] Newtown Township (Newtown Area Zoning Jointure, all 14 districts, 101 uses)
 - [x] Nockamixon Township (Article VI, each district's uses, all 9 districts, 96 uses)
 - [x] Northampton Township (each district's use regulations, all 13 districts, 80 uses)
 - [x] Penndel Borough (§ 405-18 use table, all 9 districts, 81 uses; TOD overlay uses in a note)
@@ -54,14 +54,14 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Tinicum Township (each district's Use Regulations, all 10 districts, 90 uses)
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all 3 districts, 112 uses)
 - [x] Tullytown Borough (Table 185-19 Use Regulations, all 8 districts, 76 uses)
-- [x] Upper Makefield Township (Newtown Area Zoning Jointure, all 10 districts, 67 uses)
+- [x] Upper Makefield Township (Newtown Area Zoning Jointure, all 10 districts, 74 uses)
 - [x] Upper Southampton Township (§ 185-16 Table of Use Regulations, all 10 districts, 81 uses)
 - [x] Warminster Township (each district's Permitted uses, all 12 districts, 101 uses; Retirement Community Overlay noted)
 - [x] Warrington Township (Table 300, Table of Permitted Land Uses by District, 117 uses; R-1C and RA-2 not in the table)
 - [x] Warwick Township (§ 195-15 Table of Use Regulations, 15 districts, 119 uses; the county map's H and MHP are not in the table)
 - [x] West Rockhill Township (Table 16-1 Schedule of Uses by District, all 12 districts, 117 uses)
 - [x] Yardley Borough (each district's use regulations, all 10 districts, 55 uses)
-- [x] Wrightstown Township (Newtown Area Zoning Jointure, 14 of 15 districts, 88 uses; VC-2 not yet)
+- [x] Wrightstown Township (Newtown Area Zoning Jointure, all 15 districts, 100 uses)
 
 To add a township: upload its ordinance PDF to this repository (or send the link), and Claude enters its table of uses. Ordinances with one table covering every district are the quickest.
 
