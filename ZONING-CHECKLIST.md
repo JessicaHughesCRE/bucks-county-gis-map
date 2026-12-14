@@ -48,7 +48,7 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Riegelsville Borough (Section 305 Table of Use Regulations, all districts, 85 uses)
 - [x] Sellersville Borough (Use Regulations Table, all 7 districts, 73 uses)
 - [x] Silverdale Borough (§ 340-20 Table of Use Regulations, all districts, 87 uses)
-- [x] Solebury Township (RA district only, 28 uses; other 14 districts still needed)
+- [x] Solebury Township (Table of Use Regulations, all 16 districts, 101 uses)
 - [x] Springfield Township (Article 6 district use lists, all 9 districts, 109 uses)
 - [x] Tinicum Township (each district's Use Regulations, all 10 districts, 90 uses)
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all 3 districts, 112 uses)
