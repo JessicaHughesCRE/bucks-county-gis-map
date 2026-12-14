@@ -1999,7 +1999,7 @@
  "Dublin Borough": {
   "source": "Dublin Borough Code, Chapter 27 Zoning, Attachment 2, Table of Use Regulations (amended March 2026)",
   "verified": "2026-12-11",
-  "unlisted": "Uses not listed in the table are not permitted. The county map also shows a C-1 district in Dublin, which this table does not have.",
+  "unlisted": "Uses not listed in the table are not permitted. The county map still shows a C-1 district in Dublin, which was repealed in 2017.",
   "columns": [
    "R-1",
    "R-2",
@@ -2122,7 +2122,10 @@
    ["F11", "Drive-Through", "F", ["N", "N", "C", "C", "N", "N", "C"]],
    ["F12", "Permitted Keeping of Chickens", "F", ["P", "P", "P", "P", "P", "P", "P"]],
    ["F13", "Outdoor Dining", "F", ["N", "N", "C", "C", "N", "C", "C"]]
-  ]
+  ],
+  "unchartedDistricts": {
+   "C-1": "Dublin repealed its C-1 Central Commercial district in 2017 (Ord. 312), but the county map still shows it. Check the borough's current zoning map for how this parcel is zoned now."
+  }
  },
  "Durham Township": {
   "source": "Durham Township Zoning Ordinance of 2015, Section 404 Table of Use Regulations",
@@ -2461,7 +2464,7 @@
  "Falls Township": {
   "source": "Falls Township Code, Chapter 209 Zoning, Article IV District Regulations, each district's uses (eCode360)",
   "verified": "2026-12-11",
-  "unlisted": "This ordinance lists uses district by district; a use not listed for a district is not permitted there. Uses are shortened from the ordinance's long descriptions, and several districts also allow \"any use of the same general character.\" The Riverfront District's sectors are shown as RD-1, RD-2 and RD-3. The HD Historical District is an overlay and is not charted. The HD Historical District allows the same uses as NCR (§ 209-19); building exteriors there, and historic buildings elsewhere, need a certificate of appropriateness from the Board of Supervisors.",
+  "unlisted": "This ordinance lists uses district by district; a use not listed for a district is not permitted there. Uses are shortened from the ordinance's long descriptions, and several districts also allow \"any use of the same general character.\" The Riverfront District's sectors are shown as RD-1, RD-2 and RD-3. The HD Historical District allows the same uses as NCR (§ 209-19); building exteriors there, and historic buildings elsewhere, need a certificate of appropriateness from the Board of Supervisors.",
   "aliases": {
    "HRTH": "HR-TH",
    "HIA": "HI-A"
@@ -2942,7 +2945,10 @@
    ["199", "Wholesale business and/or storage fully contained in a roofed structure", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "Y", "N", "N", "N", "N", "N", "Y", "N"]],
    ["200", "Wholesaling, warehousing and distributing (no highly flammable or explosive materials)", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
    ["201", "Yards, buildings and structures used for the conveyance, distribution, processing, manufacture and storage of raw, semifinished or finished materials, fuels, including the bulk storage of fuels, fuel products or fuel by-products", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N"]]
-  ]
+  ],
+  "unchartedDistricts": {
+   "BP": "Falls Township's zoning ordinance has no BP (Business and Professional) district. Check the township's current zoning map or ask the zoning office how this parcel is zoned."
+  }
  },
  "Haycock Township": {
   "source": "Haycock Township Zoning Ordinance (March 2025), Appendix A, Table of Permitted Land Uses",
@@ -3523,7 +3529,10 @@
    ["C5", "Nonresidential Accessory Structure or Accessory Use", "C", ["N", "N", "N", "N", "Y", "Y", "Y", "Y", "N"]],
    ["C6", "Outside Storage or Display", "C", ["N", "N", "N", "N", "Y", "SE", "Y", "Y", "N"]],
    ["D1", "Other Lawful Uses", "D", ["N", "N", "N", "N", "N", "N", "CU", "CU", "N"]]
-  ]
+  ],
+  "unchartedDistricts": {
+   "V-O": "V-O (Village Office) is not in Ivyland's table or its list of districts (§ 27-402, last amended 2005), so it was likely added later. Ask the borough where V-O's uses are listed."
+  }
  },
  "Langhorne Borough": {
   "source": "Langhorne Borough Zoning Ordinance, Section 404 Table of Land Use Regulations (ordinance PDF on the borough website, 2023 posting)",
@@ -3850,7 +3859,10 @@
    ["173", "Teaching of cooking or crafts", "A", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "P"]],
    ["174", "Residence in combination with a commercial use (up to two units)", "A", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "P"]],
    ["175", "Other uses of the same general nature as the permitted uses (historic village character)", "A", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "CU"]]
-  ]
+  ],
+  "unchartedDistricts": {
+   "C-1 or C-2": "The county map marks this parcel as either C-1 or C-2 without saying which. Lower Makefield's chart has both districts; check the township's zoning map for which one applies here."
+  }
  },
  "Lower Southampton Township": {
   "source": "Lower Southampton Township Code, Chapter 27 Zoning, Parts 4 to 13 (district printouts the user sent), each district's permitted uses",
@@ -6088,7 +6100,10 @@
    ["H6", "Roadside stand", "H", ["SE", "SE", "SE", "SE", "N", "N", "SE", "SE", "SE"]],
    ["H7", "Keeping of pets", "H", ["P", "P", "P", "P", "P", "N", "N", "N", "N"]],
    ["H8", "Outdoor seating associated with food and/or beverage service establishments", "H", ["N", "N", "N", "N", "N", "P", "P", "P", "P"]]
-  ]
+  ],
+  "unchartedDistricts": {
+   "I-3": "Perkasie's table has an I-3 (Airport Industrial) column, but it is blank except for outdoor seating (permitted), so its uses could not be charted. Ask the borough."
+  }
  },
  "Plumstead Township": {
   "source": "Plumstead Township Code, Chapter 27 Zoning, Attachment 1, Appendix A Use Regulations (amended through June 2026)",
@@ -6659,7 +6674,11 @@
    ["H18", "Outdoor Eating Areas", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "P", "P", "N"]],
    ["H19", "Home occupation: Solar Energy System", "H", ["P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P"]],
    ["H20", "Accessory Wind Energy System", "H", ["C", "C", "C", "C", "C", "C", "C", "C", "C", "C", "C"]]
-  ]
+  ],
+  "unchartedDistricts": {
+   "PRD-RA": "A planned residential development (PRD) area; Richland's Table of Use Regulations has no PRD column. Ask the township for this development's uses.",
+   "PRD-SRL": "A planned residential development (PRD) area; Richland's Table of Use Regulations has no PRD column. Ask the township for this development's uses."
+  }
  },
  "Richlandtown Borough": {
   "source": "Richlandtown Borough Code, Chapter 27 Zoning, Part 4 Use Regulations, § 27-404 (eCode360 printout)",
@@ -7525,7 +7544,7 @@
  "Telford Borough": {
   "source": "Telford Borough Code, Chapter 27 Zoning, § 27-414 Table of Use Regulations (amended through 2016)",
   "verified": "2026-12-11",
-  "unlisted": "Uses not listed in the table are not permitted. The county map uses older district codes for some Telford parcels: I is charted as the INST (Institutional) column, while C and RR have no match in this table.",
+  "unlisted": "Uses not listed in the table are not permitted. The county map uses older district codes for some Telford parcels: I is charted as the INST (Institutional) column; C (C-1 or C-2) and RR have no single match in this table.",
   "aliases": {
    "I": "INST"
   },
@@ -7654,7 +7673,11 @@
    ["LI11", "Mini-warehouse", "LI", ["N", "N", "N", "N", "N", "N", "N", "C"]],
    ["LI12", "Recycling facility for paper, metal or glass products", "LI", ["N", "N", "N", "N", "N", "N", "N", "SE"]],
    ["AG1", "General farming or other agricultural use", "AG", ["N", "N", "N", "N", "N", "N", "N", "N"]]
-  ]
+  ],
+  "unchartedDistricts": {
+   "C": "C (Commercial) is an older code on the county map. Telford's current table has two commercial districts, C-1 and C-2; check the borough's zoning map for which one applies here.",
+   "RR": "RR (Retail Residential) is not a column in Telford's Table of Use Regulations (§ 27-414, last amended 2016), so it may be newer. Ask the borough where RR's uses are listed."
+  }
  },
  "Tinicum Township": {
   "source": "Tinicum Township Codified Zoning Ordinance (revised August 7, 2023), each district's Use Regulations",
@@ -9026,7 +9049,11 @@
    ["I11", "Wind energy conversion system", "I", ["C", "C", "C", "C", "C", "C", "C", "C", "C", "N", "N", "N", "N", "N", "C"]],
    ["I12", "Small-scale solar energy system", "I", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "Y"]],
    ["I13", "Outdoor furnace", "I", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "SE"]]
-  ]
+  ],
+  "unchartedDistricts": {
+   "H": "H (Historical) is not a column in Warwick's Table of Use Regulations (§ 195-15). Ask the township which district's uses apply here.",
+   "MHP": "MHP (Mobile Home Park) is not a column in Warwick's Table of Use Regulations (§ 195-15). Ask the township which district's uses apply here."
+  }
  },
  "West Rockhill Township": {
   "source": "West Rockhill Township Code, Chapter 450 Zoning, Attachment 1, Table 16-1 Schedule of Uses by District (amended April 2026)",
