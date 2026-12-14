@@ -49,8 +49,16 @@ def collect(data):
                 add(pdf, muni, 'district ' + k, v['page'] + off)
     return checks
 
-def add_county_links(checks, config_path):
-    """Adds the county map's link for every district, read from the county's map service."""
+def covered_municipalities(links):
+    """Municipalities whose districts all have their own link here, so the map never falls back to the county's link."""
+    entries = links.get('municipalities', links)
+    return {name for name, entry in entries.items()
+            if isinstance(entry, dict) and (entry.get('districts') or entry.get('wholeCodeLink'))}
+
+
+def add_county_links(checks, config_path, skip=()):
+    """Adds the county map's link for every district, read from the county's map service.
+    Skips municipalities the map covers with its own links (their county links are never shown)."""
     config = open(config_path).read()
     service = re.search(r"mapService:\s*'([^']+)'", config).group(1)
     layer_match = re.search(r"zoningLayer:\s*\{\s*match:\s*'([^']+)'", config).group(1)
@@ -70,7 +78,7 @@ def add_county_links(checks, config_path):
     for feature in data['features']:
         muni = (feature['attributes'].get(muni_field) or '').strip()
         url = (feature['attributes'].get(link_field) or '').strip()
-        if muni and re.match(r'https?://', url):
+        if muni and muni not in skip and re.match(r'https?://', url):
             checks.setdefault(url.split('#')[0], []).append((muni, 'county link', None))
     return ''
 
@@ -102,7 +110,7 @@ def main():
     root = os.path.dirname(os.path.abspath(json_path))
     links = json.load(open(json_path))
     checks = collect(links)
-    county_problem = add_county_links(checks, os.path.join(root, 'county-config.js')) if county else ''
+    county_problem = add_county_links(checks, os.path.join(root, 'county-config.js'), covered_municipalities(links)) if county else ''
     old = {}
     if status_path and os.path.exists(status_path):
         old = json.load(open(status_path)).get('pdfFingerprints', {})

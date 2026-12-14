@@ -1085,14 +1085,17 @@
    "G": "Accessory Uses"
   },
   "notes": {
-   "A3": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
-   "A4": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
-   "D4": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
    "D21": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
    "B7@EH": "The ordinance's table leaves this cell blank. Check with the township.",
    "D26@EH": "The ordinance's table leaves this cell blank. Check with the township.",
    "D28@EH": "The ordinance's table leaves this cell blank. Check with the township.",
-   "G11@PM": "The ordinance's table leaves this cell blank. Check with the township."
+   "G11@PM": "The ordinance's table leaves this cell blank. Check with the township.",
+   "A3@R-4": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
+   "A4@R-3": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
+   "A4@EH": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
+   "D4@C": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
+   "D4@CS": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance.",
+   "D4@TC": "Special provisions apply (marked * in the table). See Article IV of the zoning ordinance."
   },
   "uses": [
    ["A1", "Single-Family Detached", "A", ["P", "P", "P", "P", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
@@ -1498,13 +1501,29 @@
    "D2@R-2": "Conditional use (the table marks it C/B: conditional, and along Butler Avenue).",
    "E22@R-1": "Conditional use only along Butler Avenue.",
    "E22@R-2": "Conditional use only along Butler Avenue.",
-   "E25": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
    "H4@CC": "Allowed based on approval of the principal use.",
    "H4@BC": "Allowed based on approval of the principal use.",
    "H5@CC": "Allowed based on approval of the principal use.",
    "H5@BC": "Allowed based on approval of the principal use.",
    "H5@LI": "Allowed based on approval of the principal use.",
-   "H16": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use."
+   "E25@R-1": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "E25@R-2": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "E25@R-3": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "E25@R-4": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "E25@CC": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "E25@BC": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "E25@LI": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "E25@VOC": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "E25@OS/P": "Allowed only in the Butler Avenue Gateway Commercial Overlay District, by conditional use.",
+   "H16@R-1": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use.",
+   "H16@R-2": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use.",
+   "H16@R-3": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use.",
+   "H16@R-4": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use.",
+   "H16@CC": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use.",
+   "H16@BC": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use.",
+   "H16@LI": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use.",
+   "H16@VOC": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use.",
+   "H16@OS/P": "Allowed only in the Butler Avenue Gateway Commercial Overlay District or on properties bordering it, by conditional use."
   },
   "uses": [
    ["A1", "General farming", "A", ["N", "N", "N", "N", "C", "N", "C", "N", "P"]],
@@ -5369,7 +5388,7 @@
    ["B-10", "Garden Apartment", "B", ["N", "Y", "Y", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N"]],
    ["B-12", "Single-Family Detached Cluster", "B", ["C", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
    ["B-13", "Mobile Home Park", "B", ["N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
-   ["B-14", "Performance Subdivision,, with a mixture of the following dwelling unit types only: Single-family Detached, ; Village House, ; Atrium House, ; and Twin House", "B", ["N", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B-14", "Performance Subdivision", "B", ["N", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
    ["B-16", "Residential Conversion", "B", ["N", "C", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
    ["B-17", "Elderly Housing", "B", ["N", "N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
    ["B-19", "Transitional Residential Development", "B", ["N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
@@ -5975,8 +5994,6 @@
    "H": "Accessory Uses"
   },
   "notes": {
-   "E9": "The table also lists this as not permitted in the TC district.",
-   "H8@I-3": "The table also marks this permitted in I-3.",
    "E3@C-1": "Drive-through service only in C-1, by conditional use."
   },
   "uses": [
@@ -6885,7 +6902,13 @@
    "F": "Accessory"
   },
   "notes": {
-   "57": "Subject to the location limits in § 160-49C(1)(a)."
+   "57@LR": "Subject to the location limits in § 160-49C(1)(a).",
+   "57@MR": "Subject to the location limits in § 160-49C(1)(a).",
+   "57@MR-1": "Subject to the location limits in § 160-49C(1)(a).",
+   "57@PR": "Subject to the location limits in § 160-49C(1)(a).",
+   "57@NC": "Subject to the location limits in § 160-49C(1)(a).",
+   "57@BC": "Subject to the location limits in § 160-49C(1)(a).",
+   "57@I": "Subject to the location limits in § 160-49C(1)(a)."
   },
   "uses": [
    ["1", "One-family dwelling", "A", ["P", "P", "P", "P", "P", "P", "N"]],
@@ -7170,12 +7193,27 @@
   "groups": {},
   "notes": {
    "6@LI": "Permitted as a principal use; as an accessory use it is conditional.",
-   "12": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
-   "13": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
    "88@TNC": "Accessory to commercial uses only.",
-   "91": "A VC-1 village use category; see the VC-1 district rules for what qualifies.",
-   "92": "A VC-1 village use category; see the VC-1 district rules for what qualifies.",
-   "93": "A VC-1 village use category; see the VC-1 district rules for what qualifies."
+   "12@VC": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "12@VC-C": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "12@VC-1": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "12@RC": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "12@TNC": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@RA": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@RB": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@VR": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@VR-C": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@VC": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@VC-C": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@VC-1": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@TNC": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "13@OR": "Allowed as an accessory use only to certain uses, as the zoning ordinance specifies.",
+   "91@VC-C": "A VC-1 village use category; see the VC-1 district rules for what qualifies.",
+   "91@VC-1": "A VC-1 village use category; see the VC-1 district rules for what qualifies.",
+   "92@VC-C": "A VC-1 village use category; see the VC-1 district rules for what qualifies.",
+   "92@VC-1": "A VC-1 village use category; see the VC-1 district rules for what qualifies.",
+   "92@TNC": "A VC-1 village use category; see the VC-1 district rules for what qualifies.",
+   "93@VC-1": "A VC-1 village use category; see the VC-1 district rules for what qualifies."
   },
   "uses": [
    ["1", "Active Recreation", "", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y"]],
@@ -7526,10 +7564,10 @@
    "AG": "Agricultural"
   },
   "notes": {
-   "AC5": "Accessory to a retirement community (use IR6).",
-   "AC6": "Accessory to a retirement community (use IR6).",
-   "AC7": "Accessory to a retirement community (use IR6).",
-   "AC8": "Accessory to a retirement community (use IR6)."
+   "AC5@INST": "Accessory to a retirement community (use IR6).",
+   "AC6@INST": "Accessory to a retirement community (use IR6).",
+   "AC7@INST": "Accessory to a retirement community (use IR6).",
+   "AC8@INST": "Accessory to a retirement community (use IR6)."
   },
   "uses": [
    ["R1", "Single-family detached", "R", ["Y", "Y", "Y", "N", "N", "N", "Y", "N"]],
@@ -7716,11 +7754,12 @@
    ["E12", "Lumber Yard", "E", ["N", "N", "N", "N", "N", "N", "Y", "N", "C", "N"]],
    ["E13", "Veterinary", "E", ["Y", "Y", "N", "N", "N", "C", "Y", "N", "N", "N"]],
    ["E14", "Service Station", "E", ["N", "N", "N", "N", "C", "C", "N", "N", "N", "N"]],
+   ["E14A", "Fueling Station with Convenience Store", "E", ["N", "N", "N", "N", "N", "C", "N", "C", "N", "N"]],
    ["E15", "Automobile Sales", "E", ["N", "N", "N", "N", "N", "N", "Y", "N", "C", "N"]],
    ["E16", "Automobile Repair", "E", ["N", "N", "N", "N", "N", "N", "Y", "N", "C", "N"]],
    ["E17", "Truck Sales", "E", ["N", "N", "N", "N", "N", "N", "Y", "N", "C", "N"]],
    ["E18", "Automobile Accessories", "E", ["N", "N", "N", "N", "N", "N", "Y", "N", "C", "N"]],
-   ["E19", "Fueling Station with Convenience Store, Use E14A 25.   Parking Lot or Garage", "E", ["N", "N", "N", "N", "N", "C", "Y", "N", "C", "N"]],
+   ["E19", "Parking Lot or Garage", "E", ["N", "N", "N", "N", "N", "C", "Y", "N", "C", "N"]],
    ["E20", "Shopping Center", "E", ["N", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
    ["E21", "Outdoor Motion Picture Establishment", "E", ["N", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
    ["E22", "Village Oriented Shops and Stores", "E", ["N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
@@ -8147,7 +8186,7 @@
    ["B-10", "Garden Apartment", "B", ["N", "N", "N", "Y", "Y", "N", "N", "N", "N", "N"]],
    ["B-12", "Single-Family Detached Cluster", "B", ["Y", "C", "Y", "Y", "Y", "N", "N", "N", "N", "N"]],
    ["B-13", "Mobile Home Park", "B", ["N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
-   ["B-14", "Performance Subdivision,, with a mixture of the following dwelling unit types only: Single-family Detached, ; Village House, ; Atrium House, ; and Twin House", "B", ["N", "N", "Y", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["B-14", "Performance Subdivision", "B", ["N", "N", "Y", "Y", "Y", "N", "N", "N", "N", "N"]],
    ["B-16", "Residential Conversion", "B", ["N", "N", "C", "N", "N", "SE", "SE", "N", "N", "N"]],
    ["B-17", "Elderly Housing", "B", ["N", "N", "N", "N", "C", "N", "N", "N", "N", "N"]],
    ["B-19", "Transitional Residential Development", "B", ["N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
@@ -8628,7 +8667,27 @@
    "H": "General Accessory"
   },
   "notes": {
-   "H12": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces."
+   "H12@RA": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@R1": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@R2": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@R2-I": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@R3": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@MR": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@CR": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@EV": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@IU": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@CE": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@OS/P": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@WV": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@BZ": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@CBD": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@IST": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@PI-1": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@PI-1A": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@PI-2": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@OI": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@Q": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces.",
+   "H12@J": "Electric vehicle charging stations are permitted as an accessory to any use, except for any residential use with private parking spaces."
   },
   "uses": [
    ["A1", "Agriculture", "A", ["P", "P", "P", "P", "P", "P", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "P", "N"]],
@@ -8922,7 +8981,7 @@
    ["G28", "Miniwarehouse", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "SE"]],
    ["G29", "Dwelling in combination", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "SE", "SE", "SE", "N", "N"]],
    ["G30", "Nonresidential conversion", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "SE", "SE", "Y", "Y"]],
-   ["G31", "Drug store with drive- through service", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["G31", "Drug store with drive-through service", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N", "N"]],
    ["G32", "Garden center", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "N"]],
    ["G33", "Consumer fireworks", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
    ["H1", "Manufacturing", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
@@ -9269,7 +9328,7 @@
    ["B-10", "Garden Apartment", "B", ["N", "N", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
    ["B-12", "Single-Family Detached Cluster", "B", ["C", "Y", "Y", "Y", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
    ["B-13", "Mobile Home Park", "B", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
-   ["B-14", "Performance Subdivision,, with a mixture of the following dwelling unit types only: Single-family Detached, ; Village House, ; Atrium House, ; and Twin House", "B", ["N", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B-14", "Performance Subdivision", "B", ["N", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
    ["B-16", "Residential Conversion", "B", ["N", "C", "N", "N", "SE", "N", "N", "SE", "SE", "N", "N", "C", "C", "N", "N"]],
    ["B-17", "Elderly Housing", "B", ["N", "N", "N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
    ["B-19", "Transitional Residential Development", "B", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
