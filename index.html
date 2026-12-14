@@ -1344,27 +1344,54 @@
     });
     return hits;
   }
-  // Municipality names typed in the search ("outdoor storage bedminster"): which municipalities, and the other words.
+  // Municipality names typed in the search ("outdoor storage bedminster", "west rockhill", "newtown township"): which
+  // municipalities, and the other words. A whole name wins: "west rockhill" is West Rockhill only, not East Rockhill, and
+  // "township" or "borough" picks between Newtown Township and Newtown Borough. A single distinctive word ("rockhill")
+  // still finds every municipality that has it.
+  var MUNI_TYPE_WORDS = { township: 'township', twp: 'township', borough: 'borough', boro: 'borough', city: 'city' };
+  var MUNI_COMMON_WORDS = ['upper', 'lower', 'north', 'south', 'east', 'west', 'new'];
   function splitMunicipalityWords(words, allDistricts) {
-    var names = {};
-    Object.keys(allDistricts).forEach(function (key) {
-      var muni = allDistricts[key].muni;
-      tokenize(muni).forEach(function (token) {
-        if (token.length >= 4 && ['township', 'borough', 'city', 'upper', 'lower', 'north', 'south', 'east', 'west', 'new'].indexOf(token) < 0) {
-          (names[token] = names[token] || {})[muni] = true;
-        }
+    var all = {};
+    Object.keys(allDistricts).forEach(function (key) { all[allDistricts[key].muni] = true; });
+    var names = Object.keys(all).map(function (muni) {
+      var tokens = tokenize(muni);
+      return { muni: muni, core: tokens.filter(function (t) { return !MUNI_TYPE_WORDS[t]; }),
+        type: tokens.map(function (t) { return MUNI_TYPE_WORDS[t]; }).filter(Boolean)[0] || '' };
+    }).filter(function (name) { return name.core.length; });
+    var has = function (word) { return words.indexOf(word) >= 0; };
+    // Whole names: every word of the name (besides "township" or "borough") is in the search.
+    var full = names.filter(function (name) { return name.core.every(has); });
+    // A longer name that contains a shorter one wins ("langhorne manor" is not also Langhorne).
+    full = full.filter(function (name) {
+      return !full.some(function (other) {
+        return other.core.length > name.core.length && name.core.every(function (t) { return other.core.indexOf(t) >= 0; });
       });
     });
-    var munis = null, rest = [];
-    words.forEach(function (word) {
-      if (names[word]) {
-        munis = munis || {};
-        Object.keys(names[word]).forEach(function (muni) { munis[muni] = true; });
-      } else {
-        rest.push(word);
-      }
-    });
-    return { munis: munis, rest: rest };
+    var typed = words.map(function (w) { return MUNI_TYPE_WORDS[w]; }).filter(Boolean);
+    if (full.length && typed.length) {
+      var ofType = full.filter(function (name) { return typed.indexOf(name.type) >= 0; });
+      if (ofType.length) { full = ofType; }
+    }
+    var used = {};
+    var munis = null;
+    if (full.length) {
+      munis = {};
+      full.forEach(function (name) { munis[name.muni] = true; name.core.forEach(function (t) { used[t] = true; }); });
+      words.forEach(function (w) { if (MUNI_TYPE_WORDS[w]) { used[w] = true; } });
+    } else {
+      // No whole name: a distinctive word of a name ("rockhill", "makefield") finds every municipality that has it.
+      names.forEach(function (name) {
+        name.core.forEach(function (t) {
+          if (t.length >= 4 && MUNI_COMMON_WORDS.indexOf(t) < 0 && has(t)) {
+            munis = munis || {};
+            munis[name.muni] = true;
+            used[t] = true;
+          }
+        });
+      });
+      if (munis) { words.forEach(function (w) { if (MUNI_TYPE_WORDS[w] || MUNI_COMMON_WORDS.indexOf(w) >= 0) { used[w] = true; } }); }
+    }
+    return { munis: munis, rest: words.filter(function (w) { return !used[w]; }) };
   }
 
   function sqlText(value) { return "'" + String(value).replace(/'/g, "''") + "'"; }
@@ -2178,9 +2205,10 @@
       var chartMode = Object.keys(useHits).length > 0;
       var useInfo = {};
       var matches = Object.keys(districts).map(function (key) { return districts[key]; }).filter(function (item) {
-        return (!hasSelection() || selected[item.muni]) && (!chartMode || !muniWords.munis || muniWords.munis[item.muni]);
+        return (!hasSelection() || selected[item.muni]) && (!muniWords.munis || muniWords.munis[item.muni]);
       }).map(function (item) {
-        if (!chartMode) { return { item: item, score: queryWords.length ? scoreDistrict(item, queryWords) : 1 }; }
+        // A township named in the search limits the results to it; with no other words, all its districts are shown.
+        if (!chartMode) { return { item: item, score: muniWords.rest.length ? scoreDistrict(item, muniWords.rest) : 1 }; }
         var chart = zoningUses[normName(item.muni)];
         var column = chart && chart.columns[normDistrict(item.abbr)];
         var hits = useHits[normName(item.muni)];
