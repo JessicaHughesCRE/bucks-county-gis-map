@@ -53,10 +53,13 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Telford Borough (Table of Use Regulations, 8 districts, 74 uses; the county map's C and RR have no match)
 - [x] Tinicum Township (each district's Use Regulations, all 10 districts, 90 uses)
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all 3 districts, 112 uses)
+- [x] Tullytown Borough (Table 185-19 Use Regulations, all 8 districts, 76 uses)
 - [x] Upper Makefield Township (Newtown Area Zoning Jointure, 9 of 10 districts; VC-1 not yet)
 - [x] Upper Southampton Township (§ 185-16 Table of Use Regulations, all 10 districts, 81 uses)
 - [x] Warminster Township (each district's Permitted uses, all 12 districts, 101 uses; Retirement Community Overlay noted)
 - [x] Warrington Township (Table 300, Table of Permitted Land Uses by District, 117 uses; R-1C and RA-2 not in the table)
+- [x] Warwick Township (§ 195-15 Table of Use Regulations, 15 districts, 119 uses; the county map's H and MHP are not in the table)
+- [x] West Rockhill Township (Table 16-1 Schedule of Uses by District, all 12 districts, 117 uses)
 - [x] Wrightstown Township (Newtown Area Zoning Jointure, 9 of 15 districts; PS, QA, RI, RIA, VC-1 and VC-2 not yet)
 
 To add a township: upload its ordinance PDF to this repository (or send the link), and Claude enters its table of uses. Ordinances with one table covering every district are the quickest.

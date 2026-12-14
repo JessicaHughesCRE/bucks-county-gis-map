@@ -7672,6 +7672,145 @@
    ["H16", "Signs", "H", ["P", "P", "P"]]
   ]
  },
+ "Tullytown Borough": {
+  "source": "Tullytown Borough Code, Chapter 185 Zoning, Table 185-19 Use Regulations Table (amended May 2021)",
+  "verified": "2026-12-11",
+  "unlisted": "Uses not listed in the table are not permitted. Use D(8) is not in the table.",
+  "columns": [
+   "R-1",
+   "R-2",
+   "BC",
+   "SC",
+   "HC",
+   "LI",
+   "SWD",
+   "SWS"
+  ],
+  "districts": {
+   "R-1": {
+    "name": "Residential"
+   },
+   "R-2": {
+    "name": "Residential"
+   },
+   "BC": {
+    "name": "Borough Center"
+   },
+   "SC": {
+    "name": "Shopping Center"
+   },
+   "HC": {
+    "name": "Highway Commercial"
+   },
+   "LI": {
+    "name": "Light Industrial"
+   },
+   "SWD": {
+    "name": "Solid Waste Disposal"
+   },
+   "SWS": {
+    "name": "Solid Waste Staging"
+   }
+  },
+  "groups": {
+   "A": "Residential",
+   "B": "Institutional, recreational and educational",
+   "C": "Business and office",
+   "D": "Commercial",
+   "E": "Automotive service",
+   "F": "Transportation",
+   "G": "Utilities",
+   "H": "Industrial",
+   "I": "Accessory",
+   "J": "Solid waste",
+   "K": "Forestry"
+  },
+  "notes": {
+   "D(1)@SC": "Except for the sale of fireworks.",
+   "D(1)@HC": "Except for the sale of fireworks.",
+   "D(1)@LI": "Not permitted, except that the sale or storage of fireworks is a special exception.",
+   "G(2)@BC": "Municipal property only (by right).",
+   "I(10)": "Signs are governed by Article VII."
+  },
+  "uses": [
+   ["A(1)", "Single-family detached dwelling", "A", ["Y", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["A(2)", "Single-family semidetached dwelling", "A", ["N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["A(3)", "Single-family attached dwelling", "A", ["N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["A(4)", "Two-family duplex dwelling", "A", ["N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["A(5)", "Performance subdivision", "A", ["N", "Y", "N", "N", "N", "N", "N", "N"]],
+   ["A(6)", "Conversion to apartments", "A", ["N", "N", "SE", "N", "N", "N", "N", "N"]],
+   ["A(7)", "Rooming house", "A", ["N", "N", "SE", "N", "N", "N", "N", "N"]],
+   ["A(8)", "Dwelling in combination", "A", ["N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["A(9)", "Mobile home park", "A", ["N", "C", "N", "N", "N", "N", "N", "N"]],
+   ["A(10)", "Elderly housing", "A", ["C", "C", "SE", "SE", "N", "N", "N", "N"]],
+   ["B(1)", "Religious use", "B", ["Y", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["B(2)", "School", "B", ["Y", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["B(3)", "School, trade or commercial", "B", ["N", "N", "Y", "Y", "N", "N", "N", "N"]],
+   ["B(4)", "Cultural facility", "B", ["Y", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["B(5)", "Community center", "B", ["SE", "SE", "SE", "Y", "N", "N", "N", "N"]],
+   ["B(6)", "Day nursery", "B", ["SE", "SE", "SE", "SE", "N", "N", "N", "N"]],
+   ["B(7)", "Recreational facility, government", "B", ["Y", "Y", "Y", "Y", "N", "Y", "Y", "Y"]],
+   ["B(8)", "Recreational facility, nongovernment", "B", ["SE", "SE", "SE", "Y", "N", "Y", "Y", "Y"]],
+   ["B(9)", "Club or lodge, private", "B", ["N", "N", "SE", "SE", "N", "N", "N", "N"]],
+   ["B(10)", "Convalescent home", "B", ["N", "N", "SE", "SE", "N", "N", "N", "N"]],
+   ["B(11)", "Medical center", "B", ["N", "N", "SE", "SE", "N", "SE", "N", "N"]],
+   ["B(12)", "Senior's social center", "B", ["C", "C", "SE", "SE", "N", "N", "N", "N"]],
+   ["C(1)", "Professional service", "C", ["N", "N", "C", "Y", "Y", "Y", "N", "Y"]],
+   ["C(2)", "Business service, nongovernment", "C", ["N", "N", "C", "Y", "Y", "Y", "N", "Y"]],
+   ["C(3)", "Business service, government", "C", ["N", "N", "Y", "Y", "Y", "Y", "N", "Y"]],
+   ["C(4)", "Animal kennel", "C", ["N", "N", "N", "SE", "SE", "SE", "N", "N"]],
+   ["D(1)", "Retail shop", "D", ["N", "N", "C", "Y", "Y", "N", "N", "N"]],
+   ["D(2)", "Bulk commercial", "D", ["N", "N", "N", "C", "Y", "Y", "N", "N"]],
+   ["D(3)", "Personal service", "D", ["N", "N", "C", "Y", "Y", "N", "N", "N"]],
+   ["D(4)", "Repair service", "D", ["N", "N", "C", "Y", "Y", "N", "N", "N"]],
+   ["D(5)", "Restaurant (sit down)", "D", ["N", "N", "C", "Y", "Y", "Y", "N", "N"]],
+   ["D(6)", "Restaurant (drive-through)", "D", ["N", "N", "N", "Y", "Y", "Y", "N", "N"]],
+   ["D(7)", "Restaurant (fast service)", "D", ["N", "N", "C", "Y", "Y", "Y", "N", "N"]],
+   ["D(9)", "Mortuary or funeral home", "D", ["N", "N", "C", "Y", "C", "Y", "N", "N"]],
+   ["D(10)", "Public entertainment (indoor)", "D", ["N", "N", "SE", "SE", "SE", "N", "N", "N"]],
+   ["D(11)", "Public entertainment (outdoor)", "D", ["N", "N", "N", "SE", "SE", "SE", "SE", "SE"]],
+   ["D(12)", "Motel, hotel, tourist home", "D", ["N", "N", "N", "Y", "N", "Y", "N", "N"]],
+   ["D(13)", "Shopping center complex", "D", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["D(14)", "Adult business uses", "D", ["N", "N", "N", "N", "N", "SE", "N", "N"]],
+   ["D(15)", "Medical marijuana dispensary and medical marijuana grower/processor", "D", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["E(1)", "Parking area or garage", "E", ["N", "N", "C", "C", "C", "C", "C", "C"]],
+   ["E(2)", "Gasoline service station", "E", ["N", "N", "N", "C", "C", "C", "N", "N"]],
+   ["E(3)", "Repair garage", "E", ["N", "N", "N", "C", "C", "C", "N", "Y"]],
+   ["E(4)", "Sale of auto parts", "E", ["N", "N", "N", "C", "C", "C", "N", "N"]],
+   ["F(1)", "Bus or taxicab terminal", "F", ["N", "N", "N", "Y", "Y", "Y", "N", "N"]],
+   ["F(2)", "School bus yard", "F", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["F(3)", "Truck terminal", "F", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["F(4)", "Railroad station/service", "F", ["N", "N", "N", "N", "Y", "Y", "N", "N"]],
+   ["G(1)", "Communication facility", "G", ["N", "N", "C", "N", "C", "Y", "Y", "Y"]],
+   ["G(2)", "Cellular telecommunications facility", "G", ["N", "N", "Y", "N", "N", "Y", "Y", "SE"]],
+   ["G(3)", "Supply utility", "G", ["C", "C", "C", "C", "C", "C", "C", "Y"]],
+   ["G(4)", "Petroleum product and gas substation", "G", ["N", "N", "N", "C", "N", "C", "Y", "Y"]],
+   ["G(5)", "Sanitary utility", "G", ["C", "C", "C", "C", "C", "C", "C", "C"]],
+   ["G(6)", "Fire station", "G", ["Y", "Y", "Y", "Y", "Y", "Y", "N", "Y"]],
+   ["G(7)", "Fire signal", "G", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["H(1)", "Wholesale business and storage", "H", ["N", "N", "C", "C", "N", "C", "N", "N"]],
+   ["H(2)", "Warehouse", "H", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["H(3)", "Miniwarehouse", "H", ["N", "N", "N", "N", "SE", "SE", "N", "N"]],
+   ["H(4)", "Manufacturing", "H", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["H(5)", "Laboratory", "H", ["N", "N", "N", "N", "N", "Y", "N", "Y"]],
+   ["H(6)", "Contractor's office and storage", "H", ["N", "N", "N", "N", "N", "C", "N", "Y"]],
+   ["I(1)", "Home occupation", "I", ["SE", "SE", "SE", "SE", "SE", "SE", "N", "N"]],
+   ["I(2)", "No-impact home-based business", "I", ["Y", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["I(3)", "Residential accessory", "I", ["Y", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["I(4)", "Accessory dwelling", "I", ["C", "C", "C", "C", "C", "C", "N", "N"]],
+   ["I(5)", "Temporary structure or use", "I", ["C", "C", "C", "C", "C", "C", "C", "C"]],
+   ["I(6)", "Nonresidential accessory", "I", ["N", "N", "Y", "Y", "Y", "Y", "C", "C"]],
+   ["I(7)", "Outside storage", "I", ["N", "N", "N", "C", "N", "C", "C", "Y"]],
+   ["I(8)", "Outside display", "I", ["N", "N", "N", "Y", "Y", "N", "N", "N"]],
+   ["I(9)", "Travel trailer storage", "I", ["C", "C", "C", "C", "C", "C", "C", "C"]],
+   ["I(10)", "Signs", "I", ["?", "?", "?", "?", "?", "?", "?", "?"]],
+   ["J(1)", "Sanitary landfill", "J", ["N", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["J(2)", "Incinerator", "J", ["N", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["J(3)", "Transfer station", "J", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["J(4)", "Recycling facility", "J", ["N", "N", "N", "N", "C", "C", "N", "Y"]],
+   ["K(1)", "Forestry/timber harvesting", "K", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]]
+  ]
+ },
  "Upper Makefield Township": {
   "source": "Joint Zoning Ordinance of the Newtown Area Zoning Jointure (Newtown, Upper Makefield and Wrightstown), Articles IV and VII-A, each district's uses (eCode360)",
   "verified": "2026-12-11",
@@ -8327,6 +8466,402 @@
    ["H10", "Family day-care", "H", ["P", "P", "P", "P", "P", "P", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
    ["H11", "Financial self-service kiosk", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "C", "N", "N", "N", "N", "N", "N", "N"]],
    ["H12", "Electric vehicle charging station", "H", ["P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P"]]
+  ]
+ },
+ "Warwick Township": {
+  "source": "Warwick Township Code, Chapter 195 Zoning, Attachment 1, § 195-15 Table of Use Regulations (amended through July 2026)",
+  "verified": "2026-12-11",
+  "unlisted": "Uses not listed in the table are not permitted. In VC and VC 2, any building over 3,500 square feet needs conditional use approval, and mixed uses on one parcel in VC 2 are conditional only. The H (Historical) and MHP districts on the county map are not in this table.",
+  "columns": [
+   "RA",
+   "R1",
+   "R1a",
+   "R2",
+   "RR",
+   "RG",
+   "MF1",
+   "MF2",
+   "VC",
+   "VC2",
+   "C1",
+   "C2",
+   "C3",
+   "O",
+   "LI"
+  ],
+  "districts": {
+   "RA": {
+    "name": "Residential - Agricultural District"
+   },
+   "R1": {
+    "name": "Residential"
+   },
+   "R1a": {
+    "name": "Residential"
+   },
+   "R2": {
+    "name": "Residential"
+   },
+   "RR": {
+    "name": "Restricted Residential"
+   },
+   "RG": {
+    "name": "Residential - Golf District"
+   },
+   "MF1": {
+    "name": "Multi-Family"
+   },
+   "MF2": {
+    "name": "Multi-Family Residential"
+   },
+   "VC": {
+    "name": "Village Commercial"
+   },
+   "VC2": {
+    "name": "Village Commercial-2"
+   },
+   "C1": {
+    "name": "Local Commercial"
+   },
+   "C2": {
+    "name": "Highway Commercial"
+   },
+   "C3": {
+    "name": "Commercial-Multi-Family"
+   },
+   "O": {
+    "name": "Office/Non-Manufacturing"
+   },
+   "LI": {
+    "name": "Limited Industrial"
+   }
+  },
+  "groups": {
+   "A": "Agricultural",
+   "B": "Residential",
+   "C": "Institutional",
+   "D": "Recreational",
+   "E": "Utility",
+   "F": "Office",
+   "G": "Commercial consumer",
+   "H": "Industrial",
+   "I": "General accessory"
+  },
+  "notes": {
+   "B1@RA": "On tracts over 20 acres in RA, cluster subdivision (B2) is mandatory and single-family detached (B1) is not permitted.",
+   "B2@RA": "On tracts over 20 acres in RA, cluster subdivision (B2) is mandatory and single-family detached (B1) is not permitted.",
+   "G20@RA": "Billboards only along York Road (Route 263) between School Road and Sugar Bottom Road.",
+   "G20@RR": "Billboards only along York Road (Route 263) between School Road and Sugar Bottom Road.",
+   "G20@MF2": "Billboards only along York Road (Route 263) between School Road and Sugar Bottom Road.",
+   "G20@O": "Billboards only along York Road (Route 263) between School Road and Sugar Bottom Road."
+  },
+  "uses": [
+   ["A1", "General farming", "A", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["A2", "Farm unit", "A", ["Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A3", "Agricultural retail", "A", ["Y", "Y", "N", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["A4", "Intensive agriculture", "A", ["Y", "N", "N", "Y", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A5", "Commercial forestry", "A", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "Y", "Y", "Y", "Y", "Y"]],
+   ["A6", "Nursery", "A", ["Y", "Y", "N", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N"]],
+   ["A7", "Farm support facility", "A", ["Y", "N", "N", "Y", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A8", "Kennel – commercial", "A", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "Y"]],
+   ["A9", "Riding academy", "A", ["Y", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A10", "Kennel – noncommercial", "A", ["Y", "Y", "N", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A11", "Accessory Farm Business", "A", ["Y", "Y", "N", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B1", "Single-family detached dwelling", "B", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["B1a", "Single-family semidetached (twin)", "B", ["N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["B1b", "Two-family detached (duplex)", "B", ["N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["B2", "Cluster subdivision", "B", ["C", "C", "N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B3", "Performance standard development", "B", ["N", "N", "N", "N", "N", "N", "C", "C", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["B4", "Boarding or rooming house", "B", ["N", "N", "N", "N", "N", "N", "N", "N", "C", "C", "N", "N", "N", "N", "N"]],
+   ["B5", "Community treatment facility", "B", ["N", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "SE", "N"]],
+   ["B6", "Retirement community", "B", ["N", "N", "N", "C", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["B7", "Residential conversion", "B", ["N", "N", "N", "N", "N", "N", "N", "N", "SE", "SE", "SE", "SE", "SE", "SE", "N"]],
+   ["B8", "Accessory family apartment", "B", ["SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "N", "N", "SE", "N"]],
+   ["B9", "Golf course community", "B", ["N", "N", "N", "N", "N", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B10a", "Home occupation: Professional offices", "B", ["Y", "SE", "SE", "Y", "SE", "Y", "SE", "SE", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["B10b", "Home occupation: Personal services", "B", ["Y", "SE", "SE", "Y", "SE", "Y", "SE", "SE", "N", "N", "N", "N", "N", "SE", "N"]],
+   ["B10c", "Home occupation: Instructional services", "B", ["Y", "SE", "SE", "Y", "SE", "Y", "SE", "SE", "N", "N", "N", "N", "N", "SE", "N"]],
+   ["B10d", "Home occupation: Home crafts", "B", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["B10e", "Home occupation: Trades/business", "B", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "SE", "N"]],
+   ["B10f", "Home occupation: Repair service", "B", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "SE", "N"]],
+   ["B10g", "Home occupation: Family day-care", "B", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "SE", "SE", "SE", "SE", "SE"]],
+   ["B10h", "Home occupation: No-impact home-based business", "B", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["B11", "Bed-and-breakfast", "B", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "Y", "Y", "N"]],
+   ["B12", "Residential accessory building/structure", "B", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["C1", "Neighborhood place of worship", "C", ["Y", "Y", "Y", "SE", "SE", "SE", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["C2", "Community place of worship", "C", ["SE", "SE", "SE", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["C3", "School", "C", ["Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["C4", "Library/museum", "C", ["SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["C5", "Hospital", "C", ["N", "N", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "Y", "Y", "Y", "N", "Y"]],
+   ["C6", "Continuing care facility/assisted living", "C", ["SE", "N", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "Y", "Y", "Y", "N", "Y"]],
+   ["C7", "Skilled-care/nursing home", "C", ["SE", "N", "N", "SE", "SE", "SE", "N", "N", "N", "N", "Y", "Y", "Y", "N", "Y"]],
+   ["C8", "Cemetery", "C", ["SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["C9", "Municipal use", "C", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["D1", "Recreational facility", "D", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["D2", "Private club", "D", ["SE", "SE", "N", "SE", "SE", "SE", "SE", "SE", "Y", "N", "N", "N", "SE", "SE", "N"]],
+   ["D3", "Community center", "D", ["SE", "SE", "N", "SE", "SE", "SE", "SE", "SE", "Y", "Y", "Y", "Y", "SE", "SE", "N"]],
+   ["D4", "Golf course", "D", ["SE", "N", "N", "SE", "N", "SE", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["D5", "Camp", "D", ["SE", "N", "N", "SE", "N", "SE", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["D6", "Miscellaneous golf", "D", ["SE", "N", "N", "SE", "N", "SE", "N", "N", "Y", "Y", "Y", "Y", "N", "N", "N"]],
+   ["E1", "Utility/public services", "E", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "SE", "SE", "SE", "SE", "SE"]],
+   ["E2", "Emergency services", "E", ["N", "SE", "SE", "Y", "SE", "SE", "SE", "SE", "Y", "Y", "Y", "Y", "SE", "SE", "Y"]],
+   ["E3", "Terminal", "E", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["E4", "Airport/heliport", "E", ["C", "C", "C", "C", "C", "C", "C", "C", "N", "N", "N", "N", "N", "N", "SE"]],
+   ["E5", "Large-scale solar energy system", "E", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE"]],
+   ["F1", "Medical office", "F", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["F2", "Veterinary office", "F", ["SE", "N", "N", "SE", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["F3", "Office", "F", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["F4", "Business park", "F", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "C", "C"]],
+   ["G1", "Commercial school", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "SE", "SE", "SE", "N", "SE"]],
+   ["G2", "Day-care center", "G", ["N", "N", "N", "SE", "N", "N", "N", "N", "Y", "Y", "Y", "SE", "SE", "SE", "SE"]],
+   ["G3", "Retail store", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["G4", "Adult commercial", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE"]],
+   ["G5", "Village-oriented shop/service business", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["G6", "Adult day care", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "Y"]],
+   ["G7", "Financial establishment", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["G8", "Funeral home", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["G9", "Eating place", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["G10", "Drive-ins/eating places", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "N"]],
+   ["G11", "Tavern", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["G12", "Repair shop", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "Y"]],
+   ["G14", "Theater", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N", "N", "N"]],
+   ["G15", "Indoor athletic club", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N", "N", "Y"]],
+   ["G16", "Amusement hall/arcade", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "SE", "SE", "SE", "N", "N"]],
+   ["G17", "Outdoor entertainment", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "SE", "Y", "N", "Y"]],
+   ["G19", "Motel/hotel", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "SE"]],
+   ["G20", "Billboard", "G", ["SE", "N", "N", "N", "SE", "N", "N", "SE", "N", "N", "N", "N", "N", "SE", "N"]],
+   ["G21", "Convenience store", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["G22", "Service station/car-washing facility", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "SE"]],
+   ["G23", "Vehicular sales", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "Y"]],
+   ["G24", "Vehicular repair", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "Y"]],
+   ["G25", "Vehicular accessories", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "Y"]],
+   ["G26", "Heavy equipment/farm equipment sale", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "SE", "Y", "N", "Y"]],
+   ["G27", "Shopping center", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N"]],
+   ["G28", "Miniwarehouse", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "SE"]],
+   ["G29", "Dwelling in combination", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "SE", "SE", "SE", "N", "N"]],
+   ["G30", "Nonresidential conversion", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE", "SE", "SE", "Y", "Y"]],
+   ["G31", "Drug store with drive- through service", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N", "N"]],
+   ["G32", "Garden center", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "Y", "N", "N"]],
+   ["G33", "Consumer fireworks", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["H1", "Manufacturing", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["H2", "Research", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y"]],
+   ["H3", "Wholesale/storage/ warehousing", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "C", "N", "Y"]],
+   ["H4", "Printing", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "C", "N", "Y"]],
+   ["H5", "Contracting", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "C", "N", "Y"]],
+   ["H6", "Truck terminal", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "SE", "C", "N", "Y"]],
+   ["H7", "Crafts", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "N", "Y"]],
+   ["H8", "Lumber yard", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "Y", "C", "N", "Y"]],
+   ["H9", "Mill", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["H10", "Fuel storage/distribution", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE"]],
+   ["H11", "Auto salvage recycling center", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE"]],
+   ["H12", "Extractive operations", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["H13", "Industrial park", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["H14", "Resource recovery facility", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["H15", "Solid waste landfill", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["H16", "Flex space", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y"]],
+   ["H17", "Trash transfer station", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["H18", "Gas and oil recovery", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["H19", "Data centers and data center accessory uses", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["I1", "Nonresidential accessory building", "I", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y"]],
+   ["I2", "Outside storage or display", "I", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "Y"]],
+   ["I3", "Temporary use structure", "I", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "SE", "SE", "SE", "N", "SE"]],
+   ["I4", "Temporary community event", "I", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "Y"]],
+   ["I5", "Accessory heliport", "I", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "SE"]],
+   ["I6", "Accessory landing field", "I", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["I7", "Tower/masts, etc.", "I", ["Y", "N", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "Y", "N", "SE"]],
+   ["I8", "Commercial accessory office", "I", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["I9", "Accessory retail use", "I", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N", "N", "Y"]],
+   ["I10", "Geothermal energy system", "I", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["I11", "Wind energy conversion system", "I", ["C", "C", "C", "C", "C", "C", "C", "C", "C", "N", "N", "N", "N", "N", "C"]],
+   ["I12", "Small-scale solar energy system", "I", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["I13", "Outdoor furnace", "I", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "N", "N", "N", "N", "N", "SE"]]
+  ]
+ },
+ "West Rockhill Township": {
+  "source": "West Rockhill Township Code, Chapter 450 Zoning, Attachment 1, Table 16-1 Schedule of Uses by District (amended April 2026)",
+  "verified": "2026-12-11",
+  "unlisted": "Uses not listed in the table are not permitted. The township says the table is for reference; where it conflicts with the district regulations, the district regulations rule.",
+  "columns": [
+   "RC",
+   "RA",
+   "SR",
+   "VC",
+   "VR",
+   "PC",
+   "PC-2",
+   "PI",
+   "IS",
+   "EXT",
+   "REC",
+   "MHP"
+  ],
+  "districts": {
+   "RC": {
+    "name": "Residential Conservation"
+   },
+   "RA": {
+    "name": "Residential Agricultural"
+   },
+   "SR": {
+    "name": "Suburban Residential"
+   },
+   "VC": {
+    "name": "Village Center"
+   },
+   "VR": {
+    "name": "Village Residential"
+   },
+   "PC": {
+    "name": "Planned Commercial"
+   },
+   "PC-2": {
+    "name": "Planned Commercial"
+   },
+   "PI": {
+    "name": "Planned Industrial"
+   },
+   "IS": {
+    "name": "Insitutional Service"
+   },
+   "EXT": {
+    "name": "Extraction"
+   },
+   "REC": {
+    "name": "Recreational Service"
+   },
+   "MHP": {
+    "name": "Mobile Home Park"
+   }
+  },
+  "groups": {
+   "A": "Agricultural",
+   "B": "Residential",
+   "C": "Religious, educational, recreational and institutional",
+   "D": "Office",
+   "E": "Retail and consumer services",
+   "F": "Utilities and public services",
+   "G": "Industrial",
+   "H": "Accessory"
+  },
+  "notes": {},
+  "uses": [
+   ["A1", "Farming/Agriculture", "A", ["Y", "Y", "Y", "N", "N", "N", "N", "Y", "N", "N", "Y", "N"]],
+   ["A2", "Nursery", "A", ["Y", "Y", "Y", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["A3", "Intensive Agriculture", "A", ["Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A4", "Kennel", "A", ["N", "N", "N", "N", "N", "SE", "SE", "SE", "N", "N", "N", "N"]],
+   ["A5", "Riding Academy", "A", ["Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N"]],
+   ["A6", "Accessory Agricultural Retail", "A", ["Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A7", "Forestry", "A", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["A8", "Accessory Farm Dwelling", "A", ["Y", "Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A9", "Accessory Farm Business", "A", ["Y", "Y", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A10", "Farm Support Facility", "A", ["Y", "Y", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["A11", "Residential Accessory Livestock", "A", ["Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B1", "Single-Family Detached Dwelling", "B", ["Y", "Y", "Y", "Y", "Y", "N", "N", "N", "Y", "N", "N", "Y"]],
+   ["B2", "Performance Standard Subdivision", "B", ["N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["B3", "Multifamily Dwelling", "B", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B4", "Townhouse Dwelling", "B", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B5", "Twin Dwelling", "B", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B6", "Village House", "B", ["N", "N", "N", "Y", "Y", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B7", "Community Residential Facility", "B", ["N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N"]],
+   ["B8", "Mobile Home Park", "B", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["B9", "Continuing Care Retirement Community", "B", ["N", "N", "Y", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
+   ["B10", "Age-Qualified Community", "B", ["N", "N", "Y", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
+   ["B11", "Residential Conversion", "B", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["B12", "Rooming or Boarding House", "B", ["N", "N", "C", "Y", "N", "N", "N", "N", "C", "N", "N", "N"]],
+   ["C1", "Place of Worship", "C", ["C", "C", "Y", "Y", "C", "Y", "Y", "Y", "Y", "N", "N", "N"]],
+   ["C2", "School", "C", ["C", "C", "Y", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
+   ["C3", "Commercial School", "C", ["N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["C4", "Library or Museum", "C", ["N", "N", "N", "Y", "N", "Y", "Y", "N", "Y", "N", "N", "N"]],
+   ["C5", "Private Outdoor Sports Facility", "C", ["C", "C", "N", "N", "N", "Y", "Y", "Y", "N", "N", "C", "C"]],
+   ["C6", "Public Recreation Area", "C", ["Y", "Y", "Y", "Y", "C", "Y", "Y", "Y", "Y", "N", "Y", "C"]],
+   ["C7", "Golf Course", "C", ["C", "C", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["C8", "Private Organization or Club", "C", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["C9", "Day Care Center", "C", ["N", "N", "C", "Y", "N", "Y", "Y", "N", "Y", "N", "N", "N"]],
+   ["C10", "Nursing Home", "C", ["N", "N", "C", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
+   ["C11", "Hospital", "C", ["N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
+   ["C12", "Cemetery", "C", ["Y", "Y", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["C13", "Municipal Building", "C", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "N"]],
+   ["C14", "Community Center", "C", ["N", "N", "Y", "Y", "N", "N", "N", "N", "Y", "N", "N", "N"]],
+   ["C15", "Wellness Center", "C", ["N", "N", "C", "N", "N", "N", "N", "N", "Y", "N", "N", "N"]],
+   ["C16", "Target or Shooting Range", "C", ["C", "C", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["D1", "Office", "D", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N", "N", "N"]],
+   ["D2", "Medical Office", "D", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "Y", "N", "N", "N"]],
+   ["D3", "Veterinary Office or Clinic", "D", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["D4", "Office Park", "D", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["D5", "Village Office", "D", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["E1", "Retail Trade and Retail Service", "E", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "C", "N", "N", "N"]],
+   ["E2", "Large Retail Store", "E", ["N", "N", "N", "N", "N", "Y", "N", "Y", "N", "N", "N", "N"]],
+   ["E3", "Financial Establishment", "E", ["N", "N", "N", "Y", "N", "Y", "Y", "Y", "Y", "N", "N", "N"]],
+   ["E4", "Eating Place", "E", ["N", "N", "N", "Y", "N", "Y", "Y", "Y", "C", "N", "N", "N"]],
+   ["E5", "Eating Place, Drive-Through and/or Fast Food", "E", ["N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["E6", "Repair Shop", "E", ["N", "N", "N", "Y", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E7", "Motel or Hotel", "E", ["N", "N", "N", "N", "N", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["E8", "Motor Vehicle Fuel Station", "E", ["N", "N", "N", "C", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E9", "Convenience Store", "E", ["N", "N", "N", "C", "N", "N", "Y", "Y", "N", "N", "N", "N"]],
+   ["E10", "Automotive Sales", "E", ["N", "N", "N", "N", "N", "Y", "N", "Y", "N", "N", "N", "N"]],
+   ["E11", "Automotive Repair Shop and Retail Sales", "E", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E12", "Car Wash", "E", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E13", "Shopping Center", "E", ["N", "N", "N", "N", "N", "Y", "N", "N", "N", "N", "N", "N"]],
+   ["E14", "Village Shop", "E", ["N", "N", "N", "Y", "N", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["E15", "Funeral Home", "E", ["N", "N", "N", "C", "N", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["E16", "Recreational Campsite", "E", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N"]],
+   ["E17", "Adult Entertainment", "E", ["N", "N", "N", "N", "N", "N", "N", "SE", "N", "N", "N", "N"]],
+   ["E18", "Mini-Storage", "E", ["N", "N", "N", "N", "N", "Y", "C", "Y", "N", "N", "N", "N"]],
+   ["E19", "Guest House/Bed and Breakfast", "E", ["C", "C", "C", "C", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["E20", "Tavern", "E", ["N", "N", "N", "Y", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E21", "Private Indoor Sports Facility", "E", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E22", "Amusement Hall and Arcade", "E", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E23", "Theater", "E", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E24", "Commercial Recreation/Entertainment", "E", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["E25", "Outdoor Motion-Picture Establishment", "E", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["E26", "Inn", "E", ["N", "N", "N", "Y", "N", "N", "N", "N", "N", "N", "N", "N"]],
+   ["E27", "Dwelling in Combination with a Business", "E", ["N", "N", "N", "Y", "N", "N", "Y", "N", "N", "N", "N", "N"]],
+   ["E28", "Off-Premises Sign", "E", ["SE", "SE", "N", "N", "N", "N", "SE", "SE", "SE", "N", "N", "SE"]],
+   ["F1", "Utilities", "F", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "Y", "SE", "SE", "SE", "SE"]],
+   ["F2", "Emergency Services", "F", ["SE", "SE", "SE", "SE", "N", "Y", "Y", "Y", "SE", "N", "N", "N"]],
+   ["F3", "Public Transportation Facility", "F", ["N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N", "N"]],
+   ["F4", "Cellular Telecommunication Facility", "F", ["C", "C", "C", "C", "C", "C", "C", "C", "C", "C", "C", "C"]],
+   ["F5", "Airport, Heliport, Airfield, and Gliderport", "F", ["N", "N", "N", "N", "N", "N", "C", "N", "N", "N", "N", "N"]],
+   ["F6", "Wind Energy Facility", "F", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N"]],
+   ["G1", "Manufacturing", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["G2", "Research", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["G3", "Wholesale Business and Warehouse", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["G4", "Contractor Services", "G", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["G5", "Fuel Storage and Distribution", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["G6", "Building Materials Sales", "G", ["N", "N", "N", "N", "N", "Y", "N", "Y", "N", "N", "N", "N"]],
+   ["G7", "Truck Terminal", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "Y", "N", "N"]],
+   ["G8", "Industrial Animal Production", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["G9", "Solid Waste Facility", "G", ["N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N", "N"]],
+   ["G10", "Junkyard or Automotive Salvage Yard", "G", ["N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N", "N"]],
+   ["G11", "Extraction Operation", "G", ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["G12", "Equipment Sales and Storage", "G", ["N", "N", "N", "N", "N", "Y", "N", "Y", "N", "N", "N", "N"]],
+   ["G13", "Asphalt Plant and Ready Mix Concrete Plant", "G", ["N", "N", "N", "N", "N", "N", "N", "SE", "N", "N", "N", "N"]],
+   ["G14", "Crafts", "G", ["N", "N", "N", "C", "N", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["G15", "Flex Space", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["G16", "Industrial Park", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["G17", "Recovery of Subsurface Gas and Oil Deposits", "G", ["N", "N", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["G18", "Data Center", "G", ["N", "N", "N", "N", "N", "N", "N", "SE", "N", "N", "N", "N"]],
+   ["H1", "Home Occupation", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "Y"]],
+   ["H2", "Residential Accessory Structure", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "Y"]],
+   ["H3", "Outside Storage or Display", "H", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "N", "Y", "N", "N"]],
+   ["H4", "Temporary Structure and Vehicle", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["H5", "Swimming Pool", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "Y"]],
+   ["H6", "Recreational Vehicle", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "Y"]],
+   ["H7", "Spa/Hot Tub", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "Y"]],
+   ["H8", "Accessory Apartment for Family Member", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "N", "Y"]],
+   ["H9", "Garage or Yard Sale", "H", ["Y", "Y", "Y", "Y", "Y", "N", "N", "N", "Y", "N", "N", "Y"]],
+   ["H10", "Temporary Outdoor Eating", "H", ["N", "N", "N", "Y", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["H11", "Accessory Drive-Through Facility", "H", ["N", "N", "N", "N", "N", "Y", "Y", "Y", "C", "N", "N", "N"]],
+   ["H12", "Wind Energy Conversion System", "H", ["Y", "Y", "N", "N", "N", "Y", "Y", "Y", "N", "N", "N", "N"]],
+   ["H13", "Radio, Television, and Paging Tower, Flagpole, and Dish and Microwave Antenna", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "N", "Y"]],
+   ["H14", "Helistop", "H", ["N", "N", "N", "N", "N", "N", "N", "N", "C", "N", "N", "N"]],
+   ["H15", "Private Airfield", "H", ["Y", "Y", "N", "N", "N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["H16", "Family Day Care", "H", ["Y", "Y", "Y", "N", "Y", "N", "N", "N", "N", "N", "N", "N"]],
+   ["H17", "No-Impact Home-Based Business", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["H18", "Nonresidential Accessory Building", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["H19", "Temporary Community Event", "H", ["C", "C", "C", "C", "N", "C", "C", "C", "C", "N", "C", "C"]],
+   ["H20", "Solar Energy System", "H", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["H21", "Chicken Keeping", "H", ["Y", "Y", "N", "N", "N", "N", "N", "N", "N", "N", "N", "N"]]
   ]
  },
  "Wrightstown Township": {
