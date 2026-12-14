@@ -19,7 +19,7 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Doylestown Township (Summary of Permitted Uses, all 16 districts, 98 uses; the township calls it an unofficial summary)
 - [x] Dublin Borough (Table of Use Regulations, 7 districts, 80 uses; the county map's C-1 is not in the table)
 - [x] Durham Township (Section 404 Table of Use Regulations, all 5 districts, 108 uses)
-- [x] East Rockhill Township (C-O only)
+- [x] East Rockhill Township (Table of Use Regulations, all 12 districts, 111 uses)
 - [x] Falls Township (Article IV, each district's uses, 27 districts including Riverfront sectors RD-1 to RD-3, 201 uses; BP and the HD overlay not charted)
 - [x] Haycock Township (Appendix A, Table of Permitted Land Uses, all 7 districts, 121 uses)
 - [x] Hilltown Township (Table of Use Regulations, all 11 districts, 104 uses)
