@@ -50,6 +50,7 @@ Below the buttons, the Zoning tab shows a chart of the clicked district's uses w
 - [x] Silverdale Borough (§ 340-20 Table of Use Regulations, all districts, 87 uses)
 - [x] Solebury Township (Table of Use Regulations, all 16 districts, 101 uses)
 - [x] Springfield Township (Article 6 district use lists, all 9 districts, 109 uses)
+- [x] Telford Borough (Table of Use Regulations, 8 districts, 74 uses; the county map's C and RR have no match)
 - [x] Tinicum Township (each district's Use Regulations, all 10 districts, 90 uses)
 - [x] Trumbauersville Borough (Section 403 Table of Use Regulations, all 3 districts, 112 uses)
 - [x] Upper Makefield Township (Newtown Area Zoning Jointure, 9 of 10 districts; VC-1 not yet)

@@ -7239,6 +7239,140 @@
    ["H-17", "Emerging Alternative Energy Generation Systems", "H", ["SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE", "SE"]]
   ]
  },
+ "Telford Borough": {
+  "source": "Telford Borough Code, Chapter 27 Zoning, § 27-414 Table of Use Regulations (amended through 2016)",
+  "verified": "2026-12-11",
+  "unlisted": "Uses not listed in the table are not permitted. The county map uses older district codes for some Telford parcels: I is charted as the INST (Institutional) column, while C and RR have no match in this table.",
+  "aliases": {
+   "I": "INST"
+  },
+  "columns": [
+   "A",
+   "B",
+   "PMR",
+   "INST",
+   "C-1",
+   "C-2",
+   "LPO",
+   "LI"
+  ],
+  "districts": {
+   "A": {
+    "name": "Residential"
+   },
+   "B": {
+    "name": "Residential"
+   },
+   "PMR": {
+    "name": "Planned Mixed Residential"
+   },
+   "INST": {
+    "name": ""
+   },
+   "C-1": {
+    "name": ""
+   },
+   "C-2": {
+    "name": ""
+   },
+   "LPO": {
+    "name": ""
+   },
+   "LI": {
+    "name": "Limited Industrial"
+   }
+  },
+  "groups": {
+   "R": "Residential",
+   "IR": "Institutional and recreational",
+   "AC": "Accessory",
+   "C": "Commercial",
+   "LI": "Light industrial",
+   "AG": "Agricultural"
+  },
+  "notes": {
+   "AC5": "Accessory to a retirement community (use IR6).",
+   "AC6": "Accessory to a retirement community (use IR6).",
+   "AC7": "Accessory to a retirement community (use IR6).",
+   "AC8": "Accessory to a retirement community (use IR6)."
+  },
+  "uses": [
+   ["R1", "Single-family detached", "R", ["Y", "Y", "Y", "N", "N", "N", "Y", "N"]],
+   ["R2", "Two-family detached dwelling (Duplexes)", "R", ["SE", "Y", "Y", "N", "N", "N", "Y", "N"]],
+   ["R3", "Single-family attached (Townhouses)", "R", ["SE", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["R4", "Single-family semidetached (Twins)", "R", ["SE", "Y", "Y", "N", "N", "N", "Y", "N"]],
+   ["R5", "Garden apartment, multiplex and multiple dwelling", "R", ["N", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["R6", "Conversion of a single-family detached dwelling", "R", ["N", "N", "N", "N", "N", "SE", "SE", "N"]],
+   ["R7", "Single-family detached dwellings for retirement community", "R", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["R8", "Single-family attached dwelling for retirement community", "R", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["R9", "Apartment building for retirement community", "R", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["R10", "Residential rooms for a retirement community", "R", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["R11", "Dwelling, on the second floor and above, in combination with a business", "R", ["N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["IR1", "Educational", "IR", ["SE", "SE", "N", "N", "N", "N", "N", "N"]],
+   ["IR2", "Library", "IR", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["IR3", "Religious institutions and their ancillary uses", "IR", ["SE", "SE", "C", "Y", "C", "Y", "C", "N"]],
+   ["IR4", "Philanthropic use and halfway house, excluding correctional or penal institutions", "IR", ["SE", "SE", "N", "N", "N", "N", "N", "N"]],
+   ["IR5", "Passenger station for public transportation", "IR", ["SE", "SE", "N", "N", "N", "Y", "N", "N"]],
+   ["IR6", "Hospital, sanitarium, nursing home, retirement community, life care facility", "IR", ["SE", "SE", "N", "Y", "N", "N", "N", "N"]],
+   ["IR7", "Municipal use", "IR", ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"]],
+   ["IR8", "Club, fraternity house or lodge", "IR", ["SE", "SE", "N", "N", "C", "C", "N", "N"]],
+   ["IR9", "Community Center", "IR", ["C", "C", "C", "N", "N", "N", "N", "N"]],
+   ["IR10", "Cemetery not less than 2 acres", "IR", ["SE", "SE", "N", "Y", "N", "N", "N", "N"]],
+   ["IR11", "Public utility use", "IR", ["SE", "SE", "N", "N", "N", "N", "N", "Y"]],
+   ["IR12", "Common/required open space and outdoor recreation facilities", "IR", ["SE", "SE", "SE", "Y", "N", "Y", "N", "Y"]],
+   ["IR13", "Transit facility", "IR", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["AC1", "Accessory uses on same lot", "AC", ["Y", "Y", "Y", "N", "N", "Y", "Y", "N"]],
+   ["AC2", "No-impact home occupations", "AC", ["Y", "Y", "Y", "N", "N", "Y", "Y", "N"]],
+   ["AC3", "Outside storage or equipment area", "AC", ["N", "N", "N", "N", "C", "N", "N", "C"]],
+   ["AC4", "Drive-through facilities", "AC", ["N", "N", "N", "N", "C", "C", "N", "N"]],
+   ["AC5", "Dining facilities for residents, guests and employees of retirement community", "AC", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["AC6", "Auditoriums, activity rooms, craft rooms, library facilities, lounges and similar recreational/social facilities for residents of the retirement community", "AC", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["AC7", "Swimming pools and other similar therapeutic and recreational facilities", "AC", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["AC8", "Office, retail and personal service facilities designed to serve only residents, employees and guests of retirement community", "AC", ["N", "N", "N", "Y", "N", "N", "N", "N"]],
+   ["AC9", "Retail businesses accessory to and directly in connection with permitted light industrial uses", "AC", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["AC10", "Nonresidential accessory buildings", "AC", ["N", "N", "N", "N", "N", "Y", "N", "SE"]],
+   ["AC11", "Garage and yard sales", "AC", ["Y", "Y", "Y", "N", "N", "N", "N", "N"]],
+   ["C1", "Retail sales", "C", ["N", "N", "N", "N", "Y", "Y", "N", "C"]],
+   ["C2", "Personal service shop", "C", ["N", "N", "N", "N", "Y", "Y", "SE", "N"]],
+   ["C3", "Establishment serving food or beverages to the general public, excluding adult uses", "C", ["N", "N", "N", "N", "Y", "Y", "N", "N"]],
+   ["C4", "Indoor entertainment", "C", ["N", "N", "N", "N", "C", "C", "N", "Y"]],
+   ["C5", "Day care center, including adult day care", "C", ["N", "N", "N", "N", "C", "C", "N", "N"]],
+   ["C6", "Gasoline service station and filling station", "C", ["N", "N", "N", "N", "C", "N", "N", "N"]],
+   ["C7", "Vehicle sales service or repair establishments, including vehicle body repair, vehicle painting or washing", "C", ["N", "N", "N", "N", "C", "N", "N", "SE"]],
+   ["C8", "Funeral home or mortuary", "C", ["N", "N", "N", "Y", "C", "C", "N", "N"]],
+   ["C9", "Financial institution, such as a bank or savings and loan association", "C", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["C10", "Hotel, motel, lodge or inn", "C", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["C11", "Bed and breakfast inn and bed and breakfast house", "C", ["N", "N", "N", "N", "N", "Y", "C", "N"]],
+   ["C12", "Studio for dance, music, art or photography", "C", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["C13", "Art gallery or museum", "C", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["C14", "Pet day care and salon", "C", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["C15", "Dwelling, on the second floor and above, in combination with a business, excluding adult uses", "C", ["N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["C16", "Outdoor dining", "C", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["C17", "Farmer’s market or roadside stand", "C", ["N", "N", "N", "N", "N", "Y", "N", "N"]],
+   ["C18", "Professional office or business office, on the second floor and above, in combination with a business, excluding adult uses", "C", ["N", "N", "N", "N", "N", "Y", "Y", "N"]],
+   ["C19", "Professional office", "C", ["N", "N", "N", "N", "C", "C", "Y", "Y"]],
+   ["C20", "Instructional services", "C", ["N", "N", "N", "N", "Y", "Y", "Y", "C"]],
+   ["C21", "Business office", "C", ["N", "N", "N", "N", "C", "C", "Y", "N"]],
+   ["C22", "Telecommunications tower", "C", ["N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["C23", "Solar energy equipment", "C", ["N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["C24", "Wind turbine", "C", ["N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["C25", "Outdoor wood-fired hydronic heaters", "C", ["N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["C26", "Body art/tattoo parlor", "C", ["N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["LI1", "Manufacturing, storage and/or wholesaling of household/office appointments, other consumer goods and similar items", "LI", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["LI2", "Light industrial sales, storage and wholesaling of nursery and garden materials and stock, contractor supplies", "LI", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["LI3", "Processing, packaging, storage and/or wholesaling of food products excluding breweries and distilleries, pickling processes and refineries", "LI", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["LI4", "Repair shops for any electrical, mechanical or structural products permitted to be manufactured in this zone, provided there is no storage of fuels or flammable materials involved", "LI", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["LI5", "Veterinary facilities including office, clinic, animal hospital and/or kennels", "LI", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["LI6", "Sign makers", "LI", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["LI7", "Research facilities not dealing with hazardous materials", "LI", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["LI8", "Bookbinding, printing and publishing", "LI", ["N", "N", "N", "N", "N", "N", "N", "Y"]],
+   ["LI9", "Truck sales or transportation, bus, taxi and limousine services and couriers", "LI", ["N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["LI10", "Nonmunicipal parking lot as a principal use", "LI", ["N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["LI11", "Mini-warehouse", "LI", ["N", "N", "N", "N", "N", "N", "N", "C"]],
+   ["LI12", "Recycling facility for paper, metal or glass products", "LI", ["N", "N", "N", "N", "N", "N", "N", "SE"]],
+   ["AG1", "General farming or other agricultural use", "AG", ["N", "N", "N", "N", "N", "N", "N", "N"]]
+  ]
+ },
  "Tinicum Township": {
   "source": "Tinicum Township Codified Zoning Ordinance (revised August 7, 2023), each district's Use Regulations",
   "verified": "2026-12-11",
