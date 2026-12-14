@@ -1,0 +1,250 @@
+{
+ "_help": "Written by tools/check-zoning-links.py, run each week by the Check zoning links workflow. 'result' per municipality: ok (every link that could be tested opens), changed (an ordinance PDF is different from last week: check the page numbers), broken, or untestable (the site blocks automated checks, so only a person can check it).",
+ "checked": "2026-12-14",
+ "municipalities": {
+  "Bedminster Township": {
+   "result": "broken",
+   "problems": [
+    "HTTP 406 for https://bedminsterpa.com/building-zoning/"
+   ]
+  },
+  "Bensalem Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Bridgeton Township": {
+   "result": "ok",
+   "problems": []
+  },
+  "Bristol Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Bristol Township": {
+   "result": "ok",
+   "problems": []
+  },
+  "Buckingham Township": {
+   "result": "broken",
+   "problems": [
+    "HTTP 404 for https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
+   ]
+  },
+  "Chalfont Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Doylestown Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Doylestown Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Dublin Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Durham Township": {
+   "result": "ok",
+   "problems": []
+  },
+  "East Rockhill Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Falls Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Haycock Township": {
+   "result": "broken",
+   "problems": [
+    "HTTP 000 for http://www.haycocktwp.com/zoning_ordinance.htm"
+   ]
+  },
+  "Hilltown Township": {
+   "result": "ok",
+   "problems": []
+  },
+  "Hulmeville Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "Ivyland Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "Langhorne Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "Langhorne Manor Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "Lower Makefield Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Lower Southampton Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Middletown Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Milford Township": {
+   "result": "ok",
+   "problems": []
+  },
+  "Morrisville Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "New Britain Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "New Britain Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "New Hope Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Newtown Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "Newtown Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Nockamixon Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Northampton Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Penndel Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Perkasie Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Plumstead Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Quakertown Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Richland Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Richlandtown Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "Riegelsville Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "Sellersville Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Silverdale Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Solebury Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Springfield Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Telford Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Tinicum Township": {
+   "result": "broken",
+   "problems": [
+    "HTTP 404 for http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
+   ]
+  },
+  "Trumbauersville Borough": {
+   "result": "ok",
+   "problems": []
+  },
+  "Tullytown Borough": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Upper Makefield Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Upper Southampton Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Warminster Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Warrington Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Warwick Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "West Rockhill Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Wrightstown Township": {
+   "result": "untestable",
+   "problems": []
+  },
+  "Yardley Borough": {
+   "result": "untestable",
+   "problems": []
+  }
+ },
+ "pdfFingerprints": {
+  "http://durhamtownship.org/user_docs/forms/DURHAM%20TOWNSHIP%20ZONING%20ORDINANCE.pdf": "97664ea5caebb62e84463b8388072dc681adc833e36e26586be4984496b8dc2b",
+  "http://www.hulmeville-pa.gov/ordinances/documents/zoning_ordinance/Hulmeville%20Boro%202012%20Zoning%20Ordinance_Part%205.pdf": "7870b67a4cbf82542d20436ef5771b03c190691bebc7af2cdfc8c3ddd26bf5d7",
+  "https://bridgetontwp.files.wordpress.com/2015/09/zoning_ordinance_bridgeton_022317.pdf": "e38ab429e8396d6956489a78f70efe0ae6bf9268b7bd829e4cd34529e393e591",
+  "https://bridgetontwp.org/wp-content/uploads/2015/09/zoning_ordinance_bridgeton_022317.pdf": "e38ab429e8396d6956489a78f70efe0ae6bf9268b7bd829e4cd34529e393e591",
+  "https://ecode360.com/attachment/325021/HI2020-160b%20Table%20of%20Use%20Regulations.pdf": "6fdb05247e2d7b2a4037b74b749cfd9f7a4cb6bd7f42afc577b6f86e5026c45d",
+  "https://ecode360.com/attachment/336562/MO2399-465a%20Table%20465-17%20Land%20Uses.pdf": "e0762872e4fcf80be8a624de2692f5476c4320ed6dd4e81bf8a7104009628e1b",
+  "https://ecode360.com/attachment/338517/BR1318-205a%20Table%20of%20Use%20Regulations.pdf": "608b0b9cf7eadde848f9161a35430e7c82a4cf1a002e948e11358a06dc9b7d9f",
+  "https://evogov.s3.amazonaws.com/media/71/media/49013.pdf": "92d492ad31eb07d5a4ff537ab46c535d92a2128ed06ecda90d2646d44c523380",
+  "https://haycocktownship.gov/wp-content/uploads/2025/11/Zoning-Ordinance-2025.pdf": "04b5bbd88ea81119f0888b58b4d560fcde11aae35b4da6f068d6221af5b35bd4",
+  "https://ivylandborough.org/wp-content/uploads/2020/11/Chapter-27-Zoning.pdf": "1816ec51e05a19d968ef236e9b867ba164d46af3c125998b41c650ee9db94170",
+  "https://langhorneborough.com/wp-content/uploads/2023/07/Zoning-Ordinance.pdf": "89095c34b36696b3a843e33f548ca20f07de36b4e483a730ea4f5fef7ff08b35",
+  "https://langhornemanor.org/document/zoning-code-1993/": "126f83c2f4581af30f2278daf362b24fa55506cc8787761776f8603ff0a2b2e9",
+  "https://langhornemanor.org/document/zoning-ordinance-1993/": "126f83c2f4581af30f2278daf362b24fa55506cc8787761776f8603ff0a2b2e9",
+  "https://milfordtownship.org/wp-content/uploads/2018/08/milford_zoning.pdf": "8cd355db9b609ea56d752d4f5988c23fcb004514c8a1a4c243d11c6a09ab40aa",
+  "https://riegelsville.org/wp-content/uploads/Zoning-Book-March-2012-Ord-222-PDF-1.pdf": "91356046d4aca1049e9e9cd7b24848a116c8ba0c54eaf317f2232e06c89503e8",
+  "https://tinicumtownship.org/wp-content/uploads/2024/01/CODIFIED_ZONING_ORDINANCE_REVISED%208-7-23.pdf": "23ab8f4ab09c0ac0d1773790acb7d1bc297120f5f85877fcd0fad1c2aae96f79",
+  "https://trumbauersvilleboro.org/wp-content/uploads/2022/03/Tville-Boro-ZO.pdf": "e875d19e738cf95dd514ed04992435ae0979a9a0774c532364991252d018faff",
+  "https://www.buckinghampa.org/DocumentCenter/View/634/Zoning-Ordinance-Incorporating-Amendments-Enacted-To-September-22-2021-PDF": "3bec4164f20b05baa29d28d7af4d8e7b55c3654d770fbd19bf9347f3d732a0d6"
+ }
+}
