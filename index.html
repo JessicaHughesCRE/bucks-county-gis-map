@@ -459,9 +459,13 @@
           var target = columns[normDistrict(entry.aliases[countyAbbr])];
           if (target) { columns[normDistrict(countyAbbr)] = target; }
         });
+        // Districts on the county map with no column, and why (repealed, not in the ordinance's table, and so on).
+        var uncharted = {};
+        Object.keys(entry.unchartedDistricts || {}).forEach(function (abbr) { uncharted[normDistrict(abbr)] = entry.unchartedDistricts[abbr]; });
         zoningUses[normName(name)] = {
           source: entry.source || '', verified: entry.verified || '', unlisted: entry.unlisted || '', columns: columns,
-          districts: entry.districts || {}, uses: entry.uses, groups: entry.groups || {}, notes: entry.notes || {}
+          districts: entry.districts || {}, uses: entry.uses, groups: entry.groups || {}, notes: entry.notes || {},
+          uncharted: uncharted
         };
       });
     })
@@ -499,6 +503,10 @@
     }
     var column = entry.columns[normDistrict(props[Z.district])];
     if (!column) {
+      var why = entry.uncharted[normDistrict(props[Z.district])];
+      if (why) {
+        return '<p class="linknote">No chart of uses for district ' + esc(props[Z.district] || '(unknown)') + ': ' + esc(why) + '</p>';
+      }
       return '<p class="linknote">The chart of uses for ' + esc(titleCase(muni)) + ' does not cover district ' + esc(props[Z.district] || '(unknown)') + ' yet. Use the button above to read its uses in the ordinance.</p>';
     }
     var abbr = column.abbr;
