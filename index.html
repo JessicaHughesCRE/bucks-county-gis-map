@@ -35,6 +35,17 @@
   .sp .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 14px; }
   .sp label.check { display: block; font-weight: 400; padding: 2px 0; cursor: pointer; }
   .sp label.check[hidden] { display: none; }
+  .sp .tagbox { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 4px; border: 1px solid #b8c4d0; border-radius: 3px; background: #fff; cursor: text; }
+  .sp .tagbox input[type=text] { flex: 1; min-width: 110px; width: auto; border: 0; padding: 3px 4px; outline: none; }
+  .sp .tagbox:focus-within { border-color: #1d6fd8; box-shadow: 0 0 0 2px rgba(29,111,216,0.2); }
+  .sp .tag { background: #e3edf8; border: 1px solid #b9cde4; border-radius: 12px; padding: 1px 2px 1px 8px; font-size: 0.85rem; white-space: nowrap; }
+  .sp .tag button { border: 0; background: none; padding: 0 5px; font-size: 1rem; line-height: 1; cursor: pointer; color: #17324d; }
+  .sp .towndrop { border: 1px solid #b8c4d0; border-radius: 3px; background: #fff; }
+  .sp .towndrop summary { cursor: pointer; padding: 7px 10px; list-style-position: inside; }
+  .sp .towndrop summary .towncount { font-weight: 400; color: #5a6876; }
+  .sp .towndrop[open] summary { border-bottom: 1px solid #e1e6eb; }
+  .sp .towndrop .sprow { padding: 8px 10px 0; }
+  .sp .towndrop .towns { border: 0; margin: 0 4px 6px; }
   .sp .areanote, .sp .sphint { margin: 0; color: #44525f; font-size: 0.85rem; }
   .sp .spbar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 0 -18px; background: #fff; border-top: 1px solid #d5dce3; box-shadow: 0 -2px 6px rgba(0,0,0,0.08); }
   .sp .spbar button { font: inherit; padding: 7px 16px; border: 1px solid #17324d; border-radius: 4px; background: #fff; color: #17324d; cursor: pointer; }
@@ -1721,7 +1732,7 @@
       });
       if (!searched) { return; }
       spec.zips.forEach(function (zip) { addChip('ZIP ' + zip, function () { dropChoice('zips', zip); }, 'term'); });
-      if (spec.school) { addChip(spec.school + ' School District', function () { dropChoice('school'); }, 'term'); }
+      spec.schools.forEach(function (name) { addChip(name + ' School District', function () { dropChoice('schools', name); }, 'term'); });
       if (spec.address) { addChip('Address: ' + spec.address, function () { dropChoice('address'); }, 'term'); }
       if (spec.owner) { addChip('Owner: ' + spec.owner, function () { dropChoice('owner'); }, 'term'); }
       spec.types.forEach(function (type) { addChip(type, function () { dropChoice('types', type); }, 'term'); });
@@ -1729,10 +1740,10 @@
       spec.uses.forEach(function (use) { addChip('Use: ' + use, function () { dropChoice('uses', use); }, 'term'); });
       if (spec.lot) { addChip('Lot ' + spec.lot.phrase.replace(/^of /, ''), function () { dropChoice('lot'); }, 'term'); }
     }
-    function anyChoice() { return zoningAsked() || parcelAsked() || spec.zips.length > 0 || !!spec.school; }
+    function anyChoice() { return zoningAsked() || parcelAsked() || spec.zips.length > 0 || spec.schools.length > 0; }
     // Takes one choice off the search (and the search page), then searches again with the rest.
     function dropChoice(kind, value) {
-      if (kind === 'zips' || kind === 'types' || kind === 'codes' || kind === 'uses') {
+      if (kind === 'zips' || kind === 'schools' || kind === 'types' || kind === 'codes' || kind === 'uses') {
         spec[kind] = spec[kind].filter(function (item) { return item !== value; });
       } else if (kind === 'lot') {
         spec.lot = null;
@@ -1767,16 +1778,18 @@
       var genNames = Object.keys(gens).sort();
       page.innerHTML =
         '<form class="sp" autocomplete="off">' +
-        '<p class="sptip">Choose as much or as little as you like, then press <b>Search</b> to see the results on the map. Inside a box, separate several entries with commas: a parcel or district can match any of them. Between boxes, results must match every box you filled in. Leave everything in a section empty to skip it.</p>' +
+        '<p class="sptip">Choose as much or as little as you like, then press <b>Search</b> to see the results on the map. In boxes marked &ldquo;press Enter after each&rdquo;, type one entry, press <b>Enter</b>, then type the next: a parcel or district can match any of them. Between boxes, results must match every box you filled in. Leave everything in a section empty to skip it.</p>' +
         '<section><h2>Location</h2>' +
           '<div class="spgrid">' +
-            '<div class="spfield spwide"><label>Townships and boroughs <small>(none checked: the whole county)</small></label>' +
+            '<div class="spfield spwide"><label>County</label>' +
+              '<label class="check"><input type="checkbox" name="county"> ' + esc(CFG.countyName || 'The whole county') + ' <small>(the whole county)</small></label></div>' +
+            '<div class="spfield spwide"><details class="towndrop"><summary><b>Townships and boroughs</b> <span class="towncount"></span></summary>' +
               '<div class="sprow"><input type="text" class="townfilter" placeholder="Type to find a township"><button type="button" class="link townall">Select all</button><button type="button" class="link townnone">Select none</button></div>' +
               '<div class="towns">' + townNames.map(function (name) {
                 return '<label class="check"><input type="checkbox" name="town" value="' + esc(name) + '"> ' + esc(name) + '</label>';
-              }).join('') + '</div></div>' +
-            '<div class="spfield"><label for="sp-zips">ZIP codes</label><input type="text" id="sp-zips" name="zips" placeholder="e.g. 18940, 18901"></div>' +
-            '<div class="spfield"><label for="sp-school">School district</label><select id="sp-school" name="school"><option value="">Any</option></select></div>' +
+              }).join('') + '</div></details></div>' +
+            '<div class="spfield"><label for="sp-zips">ZIP codes <small>(press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-zips" name="zips" placeholder="e.g. 18940"></div></div>' +
+            '<div class="spfield"><label for="sp-school">School districts <small>(press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-school" name="schools" placeholder="e.g. Central Bucks"></div></div>' +
             '<div class="spfield"><label for="sp-address">Address</label><input type="text" id="sp-address" name="address" placeholder="e.g. 55 E Court St, or just Court St"></div>' +
             '<div class="spfield"><label>Drawn areas</label><p class="areanote"></p></div>' +
           '</div></section>' +
@@ -1785,8 +1798,8 @@
             '<div class="spfield spwide"><label>Zoning type</label><div class="types">' + genNames.map(function (gen) {
               return '<label class="check"><input type="checkbox" name="type" value="' + esc(gen) + '"> ' + esc(gen) + '</label>';
             }).join('') + '</div></div>' +
-            '<div class="spfield"><label for="sp-codes">District codes</label><input type="text" id="sp-codes" name="codes" placeholder="e.g. R-1, C-2, LI"></div>' +
-            '<div class="spfield"><label for="sp-uses">Permitted uses</label><input type="text" id="sp-uses" name="uses" placeholder="e.g. restaurant, daycare"></div>' +
+            '<div class="spfield"><label for="sp-codes">District codes <small>(press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-codes" name="codes" placeholder="e.g. R-1"></div></div>' +
+            '<div class="spfield"><label for="sp-uses">Permitted uses <small>(press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-uses" name="uses" placeholder="e.g. restaurant"></div></div>' +
           '</div></section>' +
         '<section><h2>Lot size</h2>' +
           '<div class="spgrid">' +
@@ -1802,15 +1815,26 @@
       pageMsg = page.querySelector('.spmsg');
       var form = page.querySelector('form');
       form.addEventListener('submit', function (event) { event.preventDefault(); submitSearch(); });
+      makeTagField('zips', checkZip);
+      makeTagField('schools', matchSchool);
+      makeTagField('codes', function (text) { return { name: text.toUpperCase() }; });
+      makeTagField('uses', function (text) { return { name: text }; });
       page.querySelector('.spclear').addEventListener('click', clearEverything);
       page.querySelector('.spmap').addEventListener('click', function () { showPage('map'); });
       // Checking a township selects it on the map too (and clicking one on the map checks it here).
       Array.prototype.forEach.call(page.querySelectorAll('input[name=town]'), function (box) {
         box.addEventListener('change', function () {
           if (box.checked) { selected[box.value] = true; } else { delete selected[box.value]; }
+          if (box.checked && countyMode) { setCountyMode(false); }
           applySelectionStyle();
+          updateTownCount();
           renderChips();
         });
+      });
+      // The whole county: unchecks the townships, like clicking the county on the map.
+      pageField('county').addEventListener('change', function () {
+        setCountyMode(pageField('county').checked);
+        syncTownBoxes();
       });
       var filter = page.querySelector('.townfilter');
       filter.addEventListener('input', function () {
@@ -1829,22 +1853,16 @@
           box.checked = on;
           if (on) { selected[box.value] = true; } else { delete selected[box.value]; }
         });
+        if (on && countyMode) { setCountyMode(false); }
         applySelectionStyle();
+        updateTownCount();
         renderChips();
       }
       page.querySelector('.townall').addEventListener('click', function () { setAllTowns(true); });
       page.querySelector('.townnone').addEventListener('click', function () { setAllTowns(false); });
-      loadSchoolNames(function () {
-        var select = pageField('school');
-        (schoolNames || []).forEach(function (name) {
-          var option = document.createElement('option');
-          option.value = name;
-          option.textContent = name;
-          select.appendChild(option);
-        });
-        if (spec.school) { select.value = spec.school; }
-      });
+      loadSchoolNames(function () {});   // to check typed school district names
       updateAreaNote();
+      syncTownBoxes();
       setPageMessage('');
     }
     function setPageMessage(text, isError) {
@@ -1859,19 +1877,77 @@
       note.textContent = included ? included + (included === 1 ? ' area drawn on the map. The search stays inside it.' : ' areas drawn on the map. The search stays inside them.')
         : 'None. To search inside a shape you draw, go to the Map tab and press Draw lines or Pencil.';
     }
+    // Boxes that take several entries: type one, press Enter, and it becomes a tag in the box (× removes it).
+    // Commas also separate entries, for pasting a list.
+    var tagFields = {};
+    function checkZip(text) {
+      return /^\d{5}(-\d{4})?$/.test(text) ? { name: text.slice(0, 5) }
+        : { error: '"' + text + '" is not a ZIP code. Type a 5-digit ZIP code, like 18940, and press Enter.' };
+    }
+    function makeTagField(name, check) {
+      var input = pageField(name);
+      var box = input.parentNode;
+      var field = { values: [] };
+      function render() {
+        Array.prototype.forEach.call(box.querySelectorAll('.tag'), function (tag) { tag.remove(); });
+        field.values.forEach(function (value, index) {
+          var tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.appendChild(document.createTextNode(value + ' '));
+          var remove = document.createElement('button');
+          remove.type = 'button';
+          remove.textContent = '\u00d7';
+          remove.setAttribute('aria-label', 'Remove ' + value);
+          remove.addEventListener('click', function () { field.values.splice(index, 1); render(); input.focus(); });
+          tag.appendChild(remove);
+          box.insertBefore(tag, input);
+        });
+        input.placeholder = field.values.length ? 'Add another' : input.getAttribute('data-first');
+      }
+      // Adds what is typed; returns an error message, or '' when all went in.
+      field.commit = function () {
+        var error = '';
+        var left = [];
+        listOf(input.value).forEach(function (text) {
+          var found = check(text);
+          if (found.error) { error = error || found.error; left.push(text); return; }
+          if (field.values.indexOf(found.name) < 0) { field.values.push(found.name); }
+        });
+        input.value = left.join(', ');
+        render();
+        return error;
+      };
+      field.set = function (values) { field.values = values.slice(); input.value = ''; render(); };
+      input.setAttribute('data-first', input.placeholder);
+      input.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          var error = field.commit();
+          setPageMessage(error, !!error);
+        } else if (event.key === 'Backspace' && !input.value && field.values.length) {
+          field.values.pop();
+          render();
+        }
+      });
+      box.addEventListener('click', function (event) { if (event.target === box) { input.focus(); } });
+      tagFields[name] = field;
+    }
     // Reads the search page into a search. Returns an error message when something can't be used.
     function readForm() {
       var next = emptySpec();
-      var zips = listOf(pageField('zips').value);
-      var badZip = zips.filter(function (zip) { return !/^\d{5}(-\d{4})?$/.test(zip); })[0];
-      if (badZip) { return { error: '"' + badZip + '" is not a ZIP code. Type 5-digit ZIP codes separated by commas, like 18940, 18901.' }; }
-      next.zips = zips.map(function (zip) { return zip.slice(0, 5); }).filter(function (zip, i, list) { return list.indexOf(zip) === i; });
-      next.school = pageField('school').value;
+      // Anything typed in a tag box but not yet entered counts too.
+      var names = Object.keys(tagFields);
+      for (var i = 0; i < names.length; i += 1) {
+        var pending = tagFields[names[i]].commit();
+        if (pending) { return { error: pending }; }
+      }
+      next.zips = tagFields.zips.values.slice();
+      next.schools = tagFields.schools.values.slice();
       next.address = pageField('address').value.trim();
       next.owner = pageField('owner').value.trim();
       next.types = Array.prototype.filter.call(page.querySelectorAll('input[name=type]'), function (box) { return box.checked; }).map(function (box) { return box.value; });
-      next.codes = listOf(pageField('codes').value);
-      next.uses = listOf(pageField('uses').value);
+      next.codes = tagFields.codes.values.slice();
+      next.uses = tagFields.uses.values.slice();
       var minText = pageField('lotmin').value.trim(), maxText = pageField('lotmax').value.trim();
       if (minText || maxText) {
         var sqft = pageField('lotunit').value === 'sqft';
@@ -1889,19 +1965,30 @@
     // Puts a search back on the page (after a tag is removed on the map, or Clear).
     function writeForm() {
       if (!pageMsg) { return; }
-      pageField('zips').value = spec.zips.join(', ');
-      pageField('school').value = spec.school;
+      tagFields.zips.set(spec.zips);
+      tagFields.schools.set(spec.schools);
       pageField('address').value = spec.address;
       pageField('owner').value = spec.owner;
       Array.prototype.forEach.call(page.querySelectorAll('input[name=type]'), function (box) { box.checked = spec.types.indexOf(box.value) >= 0; });
-      pageField('codes').value = spec.codes.join(', ');
-      pageField('uses').value = spec.uses.join(', ');
+      tagFields.codes.set(spec.codes);
+      tagFields.uses.set(spec.uses);
       if (!spec.lot) { pageField('lotmin').value = ''; pageField('lotmax').value = ''; }
       syncTownBoxes();
     }
     function syncTownBoxes() {
       if (!pageMsg) { return; }
       Array.prototype.forEach.call(page.querySelectorAll('input[name=town]'), function (box) { box.checked = !!selected[box.value]; });
+      pageField('county').checked = countyMode;
+      updateTownCount();
+    }
+    // The township list folds up; its heading says how many are checked.
+    function updateTownCount() {
+      var count = page.querySelector('.towncount');
+      if (!count) { return; }
+      var names = Object.keys(selected).sort();
+      count.textContent = !names.length ? '(none checked: ' + (countyMode ? 'the whole county is selected above' : 'the whole county') + ')'
+        : names.length <= 3 ? '(' + names.map(function (n) { return String(n).trim(); }).join(', ') + ')'
+        : '(' + names.length + ' checked)';
     }
     function submitSearch() {
       if (!dataReady) { setPageMessage('Still loading zoning names. Try again in a moment.', true); return; }
@@ -1930,6 +2017,7 @@
       applySelectionStyle();
       if (pageMsg) {
         page.querySelector('form').reset();
+        Object.keys(tagFields).forEach(function (name) { tagFields[name].set([]); });
         page.querySelector('.townfilter').value = '';
         Array.prototype.forEach.call(page.querySelectorAll('.towns label'), function (label) { label.hidden = false; });
       }
@@ -1982,6 +2070,9 @@
       if (on) {
         selected = {};
         applySelectionStyle();
+      }
+      syncTownBoxes();
+      if (on) {
         if (!searched) { setMessage('Entire county selected. Press Back to search to choose what to find. Click the county again to unselect it.'); }
       }
       renderChips();
@@ -2641,13 +2732,13 @@
     }
     function placeKey(s) {
       var key = s.zips.length ? 'zip:' + s.zips.join(',') : '';
-      if (s.school) { key += (key ? '|' : '') + 'sd:' + s.school; }
+      if (s.schools.length) { key += (key ? '|' : '') + 'sd:' + s.schools.join(','); }
       return key;
     }
     function placeName(s) {
       var parts = [];
       if (s.zips.length) { parts.push((s.zips.length === 1 ? 'ZIP ' : 'ZIP codes ') + s.zips.join(', ')); }
-      if (s.school) { parts.push('the ' + s.school + ' School District'); }
+      if (s.schools.length) { parts.push('the ' + s.schools.join(', ').replace(/, ([^,]*)$/, ' and $1') + (s.schools.length === 1 ? ' School District' : ' School Districts')); }
       return parts.join(' and ');
     }
     function fetchZip(zip, done) {
@@ -2694,9 +2785,9 @@
       var steps = s.zips.map(function (zip) {
         return function (next) { fetchZip(zip, function (error, fc) { if (error) { next(error); return; } zipPolys = zipPolys.concat(polygonsOf(fc)); next(); }); };
       });
-      if (s.school) {
-        steps.push(function (next) { fetchSchool(s.school, function (error, fc) { if (error) { next(error); return; } schoolPolys = polygonsOf(fc); next(); }); });
-      }
+      s.schools.forEach(function (name) {
+        steps.push(function (next) { fetchSchool(name, function (error, fc) { if (error) { next(error); return; } schoolPolys = (schoolPolys || []).concat(polygonsOf(fc)); next(); }); });
+      });
       (function step(index) {
         if (index >= steps.length) { finish(); return; }
         steps[index](function (error) {
@@ -2710,7 +2801,7 @@
           try {
             shape = window.polygonClipping.intersection(zipPolys, schoolPolys);
           } catch (error) { shape = zipPolys; }
-          if (!shape.length) { setMessage(placeName(s) + ' do not overlap. Change the ZIP codes or school district on the search page.'); done(false); return; }
+          if (!shape.length) { setMessage(placeName(s) + ' do not overlap. Change the ZIP codes or school districts on the search page.'); done(false); return; }
         }
         showPlace(placeName(s), key, { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: shape } }] });
         done(true);
@@ -2739,6 +2830,25 @@
           schoolNames.sort();
           done();
         });
+    }
+    // A typed school district ("central bucks", "Pennsbury SD") as the county names it. Words like "school district"
+    // are optional, and the start of each word is enough ("council" finds Council Rock).
+    function plainWords(text) { return String(text || '').toLowerCase().match(/[a-z0-9]+/g) || []; }
+    function matchSchool(text) {
+      var filler = /^(school|schools|district|districts|sd|the|area)$/;
+      var words = plainWords(text).filter(function (w) { return !filler.test(w); });
+      if (!words.length) { return { error: '"' + text + '" is not a school district name.' }; }
+      if (!schoolNames || !schoolNames.length) { return { name: String(text).trim() }; }
+      var exact = [], partial = [];
+      schoolNames.forEach(function (name) {
+        var nameWords = plainWords(name).filter(function (w) { return !filler.test(w); });
+        if (nameWords.join(' ') === words.join(' ')) { exact.push(name); return; }
+        if (words.every(function (w) { return nameWords.some(function (n) { return n.indexOf(w) === 0; }); })) { partial.push(name); }
+      });
+      var found = exact.length ? exact : partial;
+      if (found.length === 1) { return { name: found[0] }; }
+      if (found.length > 1) { return { error: '"' + text + '" could be ' + found.join(' or ') + '. Type more of the name.' }; }
+      return { error: 'No school district named "' + text + '". The school districts are: ' + schoolNames.join(', ') + '.' };
     }
 
     // About what share of a district lies inside the ZIP: sample a grid of points across each of its shapes.
@@ -2847,7 +2957,7 @@
     }
     // ----- running the search -----
     // What the last Search on the search page asked for (see readForm). The townships are in `selected`.
-    function emptySpec() { return { zips: [], school: '', address: '', owner: '', types: [], codes: [], uses: [], lot: null }; }
+    function emptySpec() { return { zips: [], schools: [], address: '', owner: '', types: [], codes: [], uses: [], lot: null }; }
     var spec = emptySpec();
     var searched = false;       // a search is showing: changing townships or drawings on the map runs it again
     function zoningAsked() { return !!(spec.types.length || spec.codes.length || spec.uses.length); }
@@ -3210,11 +3320,11 @@
     '<li><b>Zoning:</b> the district, a button to that district\'s section of the township\'s ordinance, and a chart of every use: permitted by right, by special exception, by conditional use, depending on conditions, or not permitted, with notes on limits. Type in the filter box to find a use quickly. The chart says where it came from and when it was last checked.</li></ul>' +
     '<h3>The Search tab</h3><ul>' +
     '<li>A full page of choices, like Bright MLS. Fill in as much or as little as you like, then press <b>Search</b> to see the results on the Map tab.</li>' +
-    '<li><b>Location:</b> check townships and boroughs (none checked searches the whole county), type ZIP codes, pick a school district, or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
-    '<li><b>Zoning and uses:</b> check zoning types (Commercial, Residential, Industrial/Utility and more), type district codes (<i>R-1, C-2</i>), or type uses (<i>restaurant, daycare</i>). A use finds every district whose chart allows it, and says how.</li>' +
+    '<li><b>Location:</b> check the county to search all of it, or open the townships and boroughs list (click its heading to open or fold it up) and check the ones you want (none checked also searches the whole county), type ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
+    '<li><b>Zoning and uses:</b> check zoning types (Commercial, Residential, Industrial/Utility and more), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
     '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
     '<li><b>Owner:</b> a last name, a full name or a business name.</li>' +
-    '<li>Inside a box, separate several entries with commas: results can match any of them. Between boxes, results must match every box you filled in. Zoning choices with a lot size, address or owner find the parcels inside those districts (for example, lots of 10 acres or more in Commercial districts).</li>' +
+    '<li>In the ZIP code, school district, district code and use boxes, type one entry and press Enter, then type the next; click a tag&#39;s &times; to remove it. Results can match any entry in a box. Between boxes, results must match every box you filled in. Zoning choices with a lot size, address or owner find the parcels inside those districts (for example, lots of 10 acres or more in Commercial districts).</li>' +
     '<li><b>Clear</b> empties every choice. <b>Map without searching</b> goes to the map without changing anything.</li></ul>' +
     '<h3>Results on the Map tab</h3><ul>' +
     '<li>The results panel (top right) lists what was found. Hover over a result to see it in darker orange; click it to zoom there and open its details.</li>' +
