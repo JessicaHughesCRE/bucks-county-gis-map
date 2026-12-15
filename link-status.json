@@ -1,12 +1,10 @@
 {
  "_help": "Written by tools/check-zoning-links.py, run each week by the Check zoning links workflow. 'result' per municipality: ok (every link that could be tested opens), changed (an ordinance PDF is different from last week: check the page numbers), broken, or untestable (the site blocks automated checks, so only a person can check it).",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "municipalities": {
   "Bedminster Township": {
-   "result": "broken",
-   "problems": [
-    "HTTP 406 for https://bedminsterpa.com/building-zoning/"
-   ]
+   "result": "ok",
+   "problems": []
   },
   "Bensalem Township": {
    "result": "untestable",
@@ -25,10 +23,8 @@
    "problems": []
   },
   "Buckingham Township": {
-   "result": "broken",
-   "problems": [
-    "HTTP 404 for https://www.buckinghampa.org/media/2736/zon-ord-final-as-amended-to-092221.pdf"
-   ]
+   "result": "ok",
+   "problems": []
   },
   "Chalfont Borough": {
    "result": "untestable",
@@ -59,10 +55,8 @@
    "problems": []
   },
   "Haycock Township": {
-   "result": "broken",
-   "problems": [
-    "HTTP 000 for http://www.haycocktwp.com/zoning_ordinance.htm"
-   ]
+   "result": "ok",
+   "problems": []
   },
   "Hilltown Township": {
    "result": "ok",
@@ -153,7 +147,7 @@
    "problems": []
   },
   "Richlandtown Borough": {
-   "result": "ok",
+   "result": "untestable",
    "problems": []
   },
   "Riegelsville Borough": {
@@ -181,10 +175,8 @@
    "problems": []
   },
   "Tinicum Township": {
-   "result": "broken",
-   "problems": [
-    "HTTP 404 for http://tinicumbucks.org/township_docs/Ordinances/Tinicum%20Complete.pdf"
-   ]
+   "result": "ok",
+   "problems": []
   },
   "Trumbauersville Borough": {
    "result": "ok",
