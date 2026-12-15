@@ -2043,7 +2043,7 @@
         if ((bMinText && !(bMin >= 0)) || (bMaxText && !(bMax >= 0))) { return { error: 'Type the building value as a number, like 20000 or $20,000.' }; }
         if (bMin != null && bMax != null && bMin > bMax) { var bSwap = bMin; bMin = bMax; bMax = bSwap; }
         next.building = { min: bMin, max: bMax,
-          phrase: bMin != null && bMax != null ? dollars(bMin) + ' to ' + dollars(bMax) : bMin != null ? dollars(bMin) + ' or more' : dollars(bMax) + ' or less' };
+          phrase: bMin != null && bMax != null ? (bMin === bMax ? dollars(bMin) : dollars(bMin) + ' to ' + dollars(bMax)) : bMin != null ? dollars(bMin) + ' or more' : bMax === 0 ? '$0 (no building on record)' : dollars(bMax) + ' or less' };
       }
       return { spec: next };
     }
@@ -2706,7 +2706,9 @@
         var query = L.esri.query({ url: BASE + '/' + parcelId }).where(whereFor(plain))
           .fields(fieldList([P.address, P.municipality, P.parcelNumber, P.owner, P.owner2, P.lotSize, P.mappedArea, spec.building ? P.buildingValue : '']))
           .limit(PAGE).simplify(map, 0.5);
+        // Largest lots first for a lot size; otherwise by township and address, so a partial list is at least in order.
         if (lot && P.mappedArea) { query = query.orderBy(P.mappedArea, 'DESC'); }
+        else { query = query.orderBy(P.municipality, 'ASC').orderBy(P.address, 'ASC'); }
         if (index) { query = query.offset(index * PAGE); }
         if (area) { query = query.intersects(area); }
         query.run(function (error, collection, response) {
@@ -2720,7 +2722,8 @@
           features = features.concat(got);
           var full = got.length >= PAGE || !!(response && response.exceededTransferLimit);
           if (full && index + 1 < MAX_PAGES) { page(index + 1); return; }
-          finish(full);
+          pagesFull = full;
+          maybeFinish();
         });
       }
       function finish(more) {
@@ -2774,7 +2777,10 @@
           var best = Math.max.apply(null, hits.map(function (hit) { return hit.score; }));
           if (!ownerWords.length) { hits = hits.filter(function (hit) { return hit.score >= best - 0.5; }); }
         }
-        var tooMany = more ? ' The county sends only so many parcels at a time, so this may not be all of them: choose townships, add a ZIP code or draw an area to narrow it.' : '';
+        var tooMany = !more ? '' : (total > features.length
+          ? ' About ' + total.toLocaleString('en-US') + ' parcels match in all, but the county sends only ' + features.length.toLocaleString('en-US') + ' at a time, so the rest are not shown.'
+          : ' The county sends only so many parcels at a time, so this may not be all of them.') +
+          ' To see them all, press Back to search and add townships, ZIP codes or a school district, or draw an area.';
         var what = describeParcels();
         if (!hits.length) {
           setMessage('No parcels found' + (what ? ' ' + what : '') + place + '.' + (addr ? ' Check the house number and street name, or try just the number and street, like 55 Court.' : '') + tooMany);
@@ -2782,17 +2788,32 @@
         }
         hits.sort(function (a, b) {
           return (b.score - a.score) || (b.acres - a.acres) ||
+            (ownerWords.length ? 0 : String(a.feature.properties[P.municipality] || '').localeCompare(String(b.feature.properties[P.municipality] || ''))) ||
             String(a.feature.properties[P.owner] || '').localeCompare(String(b.feature.properties[P.owner] || '')) ||
             String(a.feature.properties[P.address] || '').localeCompare(String(b.feature.properties[P.address] || ''));
         });
         var note = lot ? ' Sizes are the deed area from county records, or the size on the map when there is none.' : '';
         showParcelHits(hits, {
           showOwner: true,
-          found: 'Found 1 parcel' + (what ? ' ' + what : '') + place + '.' + note,
-          many: hits.length + ' parcels' + (what ? ' ' + what : '') + place + (lot && !addr && !ownerWords.length ? ', largest first' : '') + '.' + note + tooMany
+          found: 'Found 1 parcel' + (what ? ' ' + what : '') + place + '.' + note + tooMany,
+          many: (more ? 'Showing ' : '') + hits.length.toLocaleString('en-US') + ' parcels' + (what ? ' ' + what : '') + place + (lot && !addr && !ownerWords.length ? ', largest first' : '') + '.' + note + tooMany
         });
         // Gray around the parcels in the chosen townships and areas, as with zoning results (skipped for long lists).
         if (hits.length > 1 && hits.length <= 300 && resultsLayer) { buildGrayMask([{ layers: resultsLayer.getLayers() }]); }
+      }
+      // How many match in all, to say so when the county sends only part of them (not after a zoning search, whose
+      // districts narrow the parcels further here).
+      var total = 0;
+      var countDone = !!districtEntries, pagesFull = null;
+      function maybeFinish() { if (countDone && pagesFull !== null) { finish(pagesFull); } }
+      if (!countDone) {
+        var counter = L.esri.query({ url: BASE + '/' + parcelId }).where(whereFor(false));
+        if (area) { counter = counter.intersects(area); }
+        counter.count(function (error, count) {
+          if (!error && count > 0) { total = count; }
+          countDone = true;
+          maybeFinish();
+        });
       }
       page(0);
     }
