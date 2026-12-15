@@ -12,6 +12,6 @@ Interactive live GIS map of Bucks County, Pennsylvania with roads, parcels, town
   the "last verified" date.
 - **Flood zones:** turn on "Flood zones (FEMA)" in the layer list to see FEMA's flood maps when zoomed in.
 - **Search:** find zoning districts by everyday words ("warehouse", "retail") or by a use ("restaurant", "daycare"),
-  parcels by address, or parcels by owner ("owner Smith"). A ZIP code or school district limits any search.
+  parcels by address, or parcels by owner ("owner Smith"), or lots by size ("10 acres", "5-10 acres", "under 2 acres"; add a zoning word to find lots of that size in those districts). A ZIP code or school district limits any search.
 
 All county-specific settings are in `county-config.js`. To make the same map for another county, see [REUSE.md](REUSE.md).
