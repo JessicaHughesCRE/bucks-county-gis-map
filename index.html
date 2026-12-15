@@ -35,6 +35,12 @@
   .sp .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 14px; }
   .sp label.check { display: block; font-weight: 400; padding: 2px 0; cursor: pointer; }
   .sp label.check[hidden] { display: none; }
+  .sp .towndrop { border: 1px solid #b8c4d0; border-radius: 3px; background: #fff; }
+  .sp .towndrop summary { cursor: pointer; padding: 7px 10px; list-style-position: inside; }
+  .sp .towndrop summary .towncount { font-weight: 400; color: #5a6876; }
+  .sp .towndrop[open] summary { border-bottom: 1px solid #e1e6eb; }
+  .sp .towndrop .sprow { padding: 8px 10px 0; }
+  .sp .towndrop .towns { border: 0; margin: 0 4px 6px; }
   .sp .areanote, .sp .sphint { margin: 0; color: #44525f; font-size: 0.85rem; }
   .sp .spbar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 0 -18px; background: #fff; border-top: 1px solid #d5dce3; box-shadow: 0 -2px 6px rgba(0,0,0,0.08); }
   .sp .spbar button { font: inherit; padding: 7px 16px; border: 1px solid #17324d; border-radius: 4px; background: #fff; color: #17324d; cursor: pointer; }
@@ -1770,11 +1776,13 @@
         '<p class="sptip">Choose as much or as little as you like, then press <b>Search</b> to see the results on the map. Inside a box, separate several entries with commas: a parcel or district can match any of them. Between boxes, results must match every box you filled in. Leave everything in a section empty to skip it.</p>' +
         '<section><h2>Location</h2>' +
           '<div class="spgrid">' +
-            '<div class="spfield spwide"><label>Townships and boroughs <small>(none checked: the whole county)</small></label>' +
+            '<div class="spfield spwide"><label>County</label>' +
+              '<label class="check"><input type="checkbox" name="county"> ' + esc(CFG.countyName || 'The whole county') + ' <small>(the whole county)</small></label></div>' +
+            '<div class="spfield spwide"><details class="towndrop"><summary><b>Townships and boroughs</b> <span class="towncount"></span></summary>' +
               '<div class="sprow"><input type="text" class="townfilter" placeholder="Type to find a township"><button type="button" class="link townall">Select all</button><button type="button" class="link townnone">Select none</button></div>' +
               '<div class="towns">' + townNames.map(function (name) {
                 return '<label class="check"><input type="checkbox" name="town" value="' + esc(name) + '"> ' + esc(name) + '</label>';
-              }).join('') + '</div></div>' +
+              }).join('') + '</div></details></div>' +
             '<div class="spfield"><label for="sp-zips">ZIP codes</label><input type="text" id="sp-zips" name="zips" placeholder="e.g. 18940, 18901"></div>' +
             '<div class="spfield"><label for="sp-school">School district</label><select id="sp-school" name="school"><option value="">Any</option></select></div>' +
             '<div class="spfield"><label for="sp-address">Address</label><input type="text" id="sp-address" name="address" placeholder="e.g. 55 E Court St, or just Court St"></div>' +
@@ -1808,9 +1816,16 @@
       Array.prototype.forEach.call(page.querySelectorAll('input[name=town]'), function (box) {
         box.addEventListener('change', function () {
           if (box.checked) { selected[box.value] = true; } else { delete selected[box.value]; }
+          if (box.checked && countyMode) { setCountyMode(false); }
           applySelectionStyle();
+          updateTownCount();
           renderChips();
         });
+      });
+      // The whole county: unchecks the townships, like clicking the county on the map.
+      pageField('county').addEventListener('change', function () {
+        setCountyMode(pageField('county').checked);
+        syncTownBoxes();
       });
       var filter = page.querySelector('.townfilter');
       filter.addEventListener('input', function () {
@@ -1829,7 +1844,9 @@
           box.checked = on;
           if (on) { selected[box.value] = true; } else { delete selected[box.value]; }
         });
+        if (on && countyMode) { setCountyMode(false); }
         applySelectionStyle();
+        updateTownCount();
         renderChips();
       }
       page.querySelector('.townall').addEventListener('click', function () { setAllTowns(true); });
@@ -1845,6 +1862,7 @@
         if (spec.school) { select.value = spec.school; }
       });
       updateAreaNote();
+      syncTownBoxes();
       setPageMessage('');
     }
     function setPageMessage(text, isError) {
@@ -1902,6 +1920,17 @@
     function syncTownBoxes() {
       if (!pageMsg) { return; }
       Array.prototype.forEach.call(page.querySelectorAll('input[name=town]'), function (box) { box.checked = !!selected[box.value]; });
+      pageField('county').checked = countyMode;
+      updateTownCount();
+    }
+    // The township list folds up; its heading says how many are checked.
+    function updateTownCount() {
+      var count = page.querySelector('.towncount');
+      if (!count) { return; }
+      var names = Object.keys(selected).sort();
+      count.textContent = !names.length ? '(none checked: ' + (countyMode ? 'the whole county is selected above' : 'the whole county') + ')'
+        : names.length <= 3 ? '(' + names.map(function (n) { return String(n).trim(); }).join(', ') + ')'
+        : '(' + names.length + ' checked)';
     }
     function submitSearch() {
       if (!dataReady) { setPageMessage('Still loading zoning names. Try again in a moment.', true); return; }
@@ -1982,6 +2011,9 @@
       if (on) {
         selected = {};
         applySelectionStyle();
+      }
+      syncTownBoxes();
+      if (on) {
         if (!searched) { setMessage('Entire county selected. Press Back to search to choose what to find. Click the county again to unselect it.'); }
       }
       renderChips();
@@ -3210,7 +3242,7 @@
     '<li><b>Zoning:</b> the district, a button to that district\'s section of the township\'s ordinance, and a chart of every use: permitted by right, by special exception, by conditional use, depending on conditions, or not permitted, with notes on limits. Type in the filter box to find a use quickly. The chart says where it came from and when it was last checked.</li></ul>' +
     '<h3>The Search tab</h3><ul>' +
     '<li>A full page of choices, like Bright MLS. Fill in as much or as little as you like, then press <b>Search</b> to see the results on the Map tab.</li>' +
-    '<li><b>Location:</b> check townships and boroughs (none checked searches the whole county), type ZIP codes, pick a school district, or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
+    '<li><b>Location:</b> check the county to search all of it, or open the townships and boroughs list (click its heading to open or fold it up) and check the ones you want (none checked also searches the whole county), type ZIP codes, pick a school district, or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
     '<li><b>Zoning and uses:</b> check zoning types (Commercial, Residential, Industrial/Utility and more), type district codes (<i>R-1, C-2</i>), or type uses (<i>restaurant, daycare</i>). A use finds every district whose chart allows it, and says how.</li>' +
     '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
     '<li><b>Owner:</b> a last name, a full name or a business name.</li>' +
