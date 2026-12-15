@@ -280,7 +280,7 @@
 
   // Draw order: zoning and parcels share one pane, boundaries sit on top and let clicks pass through.
   map.createPane('dataPane').style.zIndex = 410;
-  map.createPane('boundary').style.zIndex = 430;
+  map.createPane('boundary').style.zIndex = 420;   // under the orange search results (425), so its shading never tints them
   map.createPane('county').style.zIndex = 440;
   map.createPane('results').style.zIndex = 425;
   map.createPane('flood').style.zIndex = 415;
@@ -325,15 +325,10 @@
     return false;
   }
   function zoningStyle(feature) {
-    // Search results showing: the results are orange (drawn on top). Inside the selected or named townships (or the
-    // whole county, when selected) the rest is faded blue; everywhere else is gray. The blue is drawn here, under the
-    // results, so it does not tint them; the township layer keeps only its blue outline meanwhile.
+    // Search results showing: only thin district lines here. The township layer shades the selected or named
+    // townships faded blue and every other township gray, at every zoom; the results are orange on top.
     if (focus.results && !focus.parcel) {
-      var muniKey = normName(feature.properties && feature.properties[Z.municipality]);
-      if (countySelected || selectedKeys[muniKey] || typedKeys[muniKey]) {
-        return { stroke: true, color: '#1d6fd8', weight: 0.75, opacity: 0.5, fill: true, fillColor: '#3b82f6', fillOpacity: 0.28, interactive: false };
-      }
-      return { stroke: true, color: '#4b5563', weight: 0.75, opacity: 0.5, fill: true, fillColor: '#9ca3af', fillOpacity: 0.45, interactive: false };
+      return { stroke: true, color: '#4b5563', weight: 0.6, opacity: 0.45, fill: false, interactive: false };
     }
     if (zoningDimmed(feature)) {
       return { stroke: true, color: '#000000', weight: 0.75, opacity: 0.35, fill: false, interactive: false };
@@ -348,9 +343,17 @@
   function townshipStyle(feature) {
     var props = (feature && feature.properties) || {};
     var key = normName(props.NAME || props.BASENAME);
-    if (selectedKeys[key] || typedKeys[key]) {
-      // While search results show, keep the blue outline but drop the tint so the gray and orange read clearly.
-      return { color: '#1d6fd8', weight: 4, fill: !focus.results, fillColor: '#1d6fd8', fillOpacity: 0.18, interactive: false };
+    var chosen = selectedKeys[key] || typedKeys[key];
+    // Search results showing: the selected or named townships (or all, with the whole county selected) are faded
+    // blue, every other township gray. This layer sits under the orange results.
+    if (focus.results) {
+      if (chosen || countySelected) {
+        return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#3b82f6', fillOpacity: 0.28, interactive: false };
+      }
+      return { color: '#000000', weight: 3, fill: true, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false };
+    }
+    if (chosen) {
+      return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.18, interactive: false };
     }
     return { color: '#000000', weight: 3, fill: false, interactive: false };
   }
