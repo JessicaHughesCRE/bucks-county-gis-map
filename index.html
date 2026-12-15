@@ -277,6 +277,7 @@
     focus[name] = !!on;
     refreshZoningColors();
     if (name === 'results' && townshipLayer) { townshipLayer.setStyle(townshipStyle); }
+    if (name === 'results' && countyLayer) { countyLayer.setStyle(countyStyle); }
   }
   function zoningDimmed(feature) {
     if (focus.parcel || focus.results) { return true; }
@@ -286,8 +287,14 @@
     return false;
   }
   function zoningStyle(feature) {
-    // Search results showing: everything that was not found is gray; the results are drawn in orange on top.
+    // Search results showing: the results are orange (drawn on top). Inside the selected or named townships (or the
+    // whole county, when selected) the rest is faded blue; everywhere else is gray. The blue is drawn here, under the
+    // results, so it does not tint them; the township layer keeps only its blue outline meanwhile.
     if (focus.results && !focus.parcel) {
+      var muniKey = normName(feature.properties && feature.properties[Z.municipality]);
+      if (countySelected || selectedKeys[muniKey] || typedKeys[muniKey]) {
+        return { stroke: true, color: '#1d6fd8', weight: 0.75, opacity: 0.5, fill: true, fillColor: '#3b82f6', fillOpacity: 0.28, interactive: false };
+      }
       return { stroke: true, color: '#4b5563', weight: 0.75, opacity: 0.5, fill: true, fillColor: '#9ca3af', fillOpacity: 0.45, interactive: false };
     }
     if (zoningDimmed(feature)) {
@@ -313,7 +320,7 @@
   var countyLayer = null;
   function countyStyle() {
     if (countySelected) {
-      return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.15, interactive: false };
+      return { color: '#1d6fd8', weight: 4, fill: !focus.results, fillColor: '#1d6fd8', fillOpacity: 0.15, interactive: false };
     }
     return { color: '#000000', weight: 4, fill: false, interactive: false };
   }
@@ -1895,7 +1902,7 @@
       setTypedTowns(null);
     }
     function highlightStyle() {
-      return { color: '#c2410c', weight: 2.5, fill: true, fillColor: '#ea580c', fillOpacity: 0.55, interactive: false };
+      return { color: '#c2410c', weight: 2.5, fill: true, fillColor: '#f97316', fillOpacity: 0.8, interactive: false };
     }
     function emphasizeStyle() {
       return { color: '#7c2d12', weight: 4, fill: true, fillColor: '#c2410c', fillOpacity: 0.85, interactive: false };
@@ -2304,7 +2311,8 @@
         clearResults();
         var found = {};
         var entries = [];
-        if (townOnly) { setTypedTowns(muniWords.munis); } else { setFocus('results', true); }
+        setTypedTowns(muniWords.munis);
+        if (!townOnly) { setFocus('results', true); }
         resultsLayer = L.geoJSON(collection, {
           pane: 'results',
           style: townOnly ? hiddenStyle : highlightStyle,
@@ -2531,7 +2539,7 @@
     '<li>An owner: <i>owner Smith</i>.</li>' +
     '<li>A ZIP code, school district, or township or borough name: <i>18940</i>, <i>Pennsbury</i>, <i>west rockhill</i>.</li>' +
     '<li>Mix them to narrow it down: <i>restaurant 18940</i>, <i>outdoor storage bedminster</i>.</li>' +
-    '<li>What you searched for shows in orange and everything else turns gray. Hover over a result in the list to see it in darker orange; click it to zoom there.</li></ul>' +
+    '<li>What you searched for shows in orange. The rest of a selected or named township stays a faded blue, and everything else turns gray. Hover over a result in the list to see it in darker orange; click it to zoom there.</li></ul>' +
     '<h3>Pick where to search</h3><ul>' +
     '<li>Click townships on the map to select them (blue), or the whole county when zoomed all the way out. Click again to unselect.</li>' +
     '<li>Draw an area: click corners and click the starting point to close it, or use the pencil and draw around it. Drag corners to adjust, double-click one to remove it, and click the red starting dot to set the drawing aside or delete it.</li></ul>' +
