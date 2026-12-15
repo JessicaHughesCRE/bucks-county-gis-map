@@ -123,6 +123,15 @@
   .sheet .bar { margin: 0 0 14px; display: flex; gap: 8px; }
   .sheet .bar button { font: inherit; padding: 6px 12px; background: #17324d; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
   .sheet .bar button.secondary { background: #fff; color: #17324d; border: 1px solid #17324d; }
+  .helpctl button { background: #17324d; color: #fff; border: 0; border-radius: 4px; padding: 6px 10px; font: inherit; font-size: 0.85rem; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+  .helpwrap { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 3000; display: flex; align-items: flex-start; justify-content: center; padding: 4vh 12px; }
+  .helpbox { background: #fff; color: #1f2933; max-width: 720px; width: 100%; max-height: 92vh; overflow-y: auto; border-radius: 8px; padding: 16px 22px 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); font-size: 0.9rem; line-height: 1.45; }
+  .helpbox h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  .helpbox h3 { margin: 16px 0 4px; font-size: 1rem; color: #17324d; }
+  .helpbox ul { margin: 4px 0; padding-left: 20px; }
+  .helpbox li { margin: 2px 0; }
+  .helpbox .helpclose { float: right; background: none; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #4a5a6a; }
+  .helpbox .helpfoot { margin-top: 14px; color: #4a5a6a; font-size: 0.8rem; }
   @media print {
     html, body { height: auto; display: block; overflow: visible; }
     body.printing > *:not(.sheetwrap) { display: none !important; }
@@ -267,6 +276,7 @@
     if (focus[name] === !!on) { return; }
     focus[name] = !!on;
     refreshZoningColors();
+    if (name === 'results' && townshipLayer) { townshipLayer.setStyle(townshipStyle); }
   }
   function zoningDimmed(feature) {
     if (focus.parcel || focus.results) { return true; }
@@ -276,6 +286,10 @@
     return false;
   }
   function zoningStyle(feature) {
+    // Search results showing: everything that was not found is gray; the results are drawn in orange on top.
+    if (focus.results && !focus.parcel) {
+      return { stroke: true, color: '#4b5563', weight: 0.75, opacity: 0.5, fill: true, fillColor: '#9ca3af', fillOpacity: 0.45, interactive: false };
+    }
     if (zoningDimmed(feature)) {
       return { stroke: true, color: '#000000', weight: 0.75, opacity: 0.35, fill: false, interactive: false };
     }
@@ -290,7 +304,8 @@
     var props = (feature && feature.properties) || {};
     var key = normName(props.NAME || props.BASENAME);
     if (selectedKeys[key] || typedKeys[key]) {
-      return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#1d6fd8', fillOpacity: 0.18, interactive: false };
+      // While search results show, keep the blue outline but drop the tint so the gray and orange read clearly.
+      return { color: '#1d6fd8', weight: 4, fill: !focus.results, fillColor: '#1d6fd8', fillOpacity: 0.18, interactive: false };
     }
     return { color: '#000000', weight: 3, fill: false, interactive: false };
   }
@@ -1326,6 +1341,17 @@
     });
     return matched === 0 ? 0 : total / queryWords.length;
   }
+  var districtCodes = null;   // every district code in the county, lower case without dashes ('li', 'r2'), for the search
+  var ZONING_TYPE_WORDS = tokenize('residential residence residences commercial commerce industrial industry agricultural ' +
+    'agriculture office offices institutional institution business manufacturing conservation rural village mixed district ' +
+    'districts zone zoning light heavy general highway neighborhood planned density low medium high center town ' +
+    'professional research technology overlay suburban urban core gateway corridor limited quarry mining');
+  // True when every word is a zoning type or a district code (r2, c1, li, vc), given the county's district codes.
+  function zoningTypeOnly(words, codes) {
+    return words.length > 0 && words.every(function (word) {
+      return ZONING_TYPE_WORDS.indexOf(word) >= 0 || /\d/.test(word) || !!codes[word];
+    });
+  }
   // ----- searching the uses charts (zoning-uses.json) -----
   // Words the charts may use for the same thing ("outdoor storage" is "Outside Storage or Display").
   var CHART_SYNONYMS = { outdoor: ['outside', 'outdoors'], outside: ['outdoor'], house: ['dwelling', 'detached'], home: ['dwelling'],
@@ -2223,7 +2249,14 @@
       // A use in a township's uses chart ("outdoor storage") finds the districts whose chart allows it. Districts with
       // no chart are found by best guess from their names, as before, and the results say which is which.
       var muniWords = splitMunicipalityWords(queryWords, districts);
-      var useHits = chartUseMatches(muniWords.rest);
+      // A zoning type or district code ("commercial", "light industrial", "R-2") finds districts by name. Uses
+      // charts are searched only when a word names a use ("commercial school", "restaurant"): otherwise "commercial"
+      // would also find every district that allows a commercial school or greenhouse, nearly whole townships.
+      if (!districtCodes && Object.keys(districts).length) {
+        districtCodes = {};
+        Object.keys(districts).forEach(function (key) { districtCodes[normDistrict(districts[key].abbr).toLowerCase()] = true; });
+      }
+      var useHits = zoningTypeOnly(muniWords.rest, districtCodes || {}) ? {} : chartUseMatches(muniWords.rest);
       var chartMode = Object.keys(useHits).length > 0;
       // Only a township's name ("west rockhill"): show the township in blue, like clicking it on the map, and list its
       // districts without coloring them orange (hovering a district in the list still shows it in orange).
@@ -2478,6 +2511,52 @@
   }
 
   // Small hint that shows when zoomed out too far to see zoning or parcels.
+  // ---------- How to use this map ----------
+  var HELP_HTML = '<button type="button" class="helpclose" aria-label="Close">&times;</button>' +
+    '<h2>How to use this map</h2>' +
+    '<h3>The map</h3><ul>' +
+    '<li>Zoning districts are color-coded across Bucks County. The colors fade as you zoom in so parcel lines stay easy to see.</li>' +
+    '<li>Parcel lines appear when you zoom in. Township and borough names and outlines show at every zoom.</li>' +
+    '<li>The layer list (bottom left) switches between the street map and satellite, and turns layers on and off: zoning colors, parcels, township and county outlines, FEMA flood zones, preserved farmland and open space, municipal parks and open space, and steep slopes.</li></ul>' +
+    '<h3>Click a parcel</h3><ul>' +
+    '<li><b>Owner info:</b> owner, address, parcel number, deed area, land use, assessed values, school district and when the county last updated the record. With extra layers on, it also shows preserved land, parks or steep slopes there.</li>' +
+    '<li><b>Flood zone:</b> asks FEMA and explains the zone in plain language, with a link to FEMA\'s official flood map for that address.</li>' +
+    '<li><b>Print parcel summary:</b> a one-page summary (owner, zoning, flood zone and a small map) to print or save as a PDF.</li>' +
+    '<li><b>Copy link to this parcel:</b> a link that opens the map right to that parcel, to text or email.</li>' +
+    '<li><b>Zoning:</b> the district, a button to that district\'s section of the township\'s ordinance, and a chart of every use: permitted by right, by special exception, by conditional use, depending on conditions, or not permitted, with notes on limits. Type in the filter box to find a use quickly. The chart says where it came from and when it was last checked.</li></ul>' +
+    '<h3>Search (top right)</h3><ul>' +
+    '<li>A zoning type or code: <i>commercial</i>, <i>light industrial</i>, <i>R-2</i>.</li>' +
+    '<li>A use: <i>restaurant</i>, <i>daycare</i>, <i>outdoor storage</i>. This finds every district whose chart allows it, and says how.</li>' +
+    '<li>An address, starting with the house number: <i>55 E Court St</i>.</li>' +
+    '<li>An owner: <i>owner Smith</i>.</li>' +
+    '<li>A ZIP code, school district, or township or borough name: <i>18940</i>, <i>Pennsbury</i>, <i>west rockhill</i>.</li>' +
+    '<li>Mix them to narrow it down: <i>restaurant 18940</i>, <i>outdoor storage bedminster</i>.</li>' +
+    '<li>What you searched for shows in orange and everything else turns gray. Hover over a result in the list to see it in darker orange; click it to zoom there.</li></ul>' +
+    '<h3>Pick where to search</h3><ul>' +
+    '<li>Click townships on the map to select them (blue), or the whole county when zoomed all the way out. Click again to unselect.</li>' +
+    '<li>Draw an area: click corners and click the starting point to close it, or use the pencil and draw around it. Drag corners to adjust, double-click one to remove it, and click the red starting dot to set the drawing aside or delete it.</li></ul>' +
+    '<p class="helpfoot">Owner, parcel, zoning and flood information comes live from Bucks County and FEMA. The charts of uses are summaries of each township\'s ordinance: confirm with the township before relying on them. For reference only: not a survey, title search, official zoning determination or flood determination.</p>';
+  var helpControl = L.control({ position: 'topleft' });
+  helpControl.onAdd = function () {
+    var holder = L.DomUtil.create('div', 'leaflet-control helpctl');
+    var button = L.DomUtil.create('button', '', holder);
+    button.type = 'button';
+    button.textContent = 'How to use this map';
+    L.DomEvent.disableClickPropagation(holder);
+    button.addEventListener('click', function () {
+      var wrap = document.createElement('div');
+      wrap.className = 'helpwrap';
+      wrap.innerHTML = '<div class="helpbox" role="dialog" aria-label="How to use this map">' + HELP_HTML + '</div>';
+      function close() { wrap.remove(); document.removeEventListener('keydown', onKey); }
+      function onKey(e) { if (e.key === 'Escape') { close(); } }
+      wrap.addEventListener('click', function (e) { if (e.target === wrap || e.target.className === 'helpclose') { close(); } });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(wrap);
+    });
+    return holder;
+  };
+  helpControl.addTo(map);
+
   var hint = L.control({ position: 'bottomleft' });
   hint.onAdd = function () {
     var div = L.DomUtil.create('div', 'zoomhint');
