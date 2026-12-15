@@ -1799,9 +1799,12 @@
           '</div></section>' +
         '<section><h2>Zoning and uses</h2>' +
           '<div class="spgrid">' +
-            '<div class="spfield spwide"><label>Zoning type</label><div class="types">' + genNames.map(function (gen) {
-              return '<label class="check"><input type="checkbox" name="type" value="' + esc(gen) + '"> ' + esc(gen) + '</label>';
-            }).join('') + '</div></div>' +
+            '<div class="spfield spwide"><label for="sp-types">Zoning types <small>(press Enter after each)</small></label>' +
+              '<div class="tagrow"><div class="tagbox"><input type="text" id="sp-types" name="types" placeholder="e.g. Commercial"></div>' +
+              '<button type="button" class="dropbtn typedrop" aria-expanded="false" aria-controls="sp-typelist" title="Show the list of zoning types">List &#9662;</button></div>' +
+              '<div class="townpanel typepanel" id="sp-typelist" hidden><div class="types">' + genNames.map(function (gen) {
+                return '<label class="check"><input type="checkbox" name="type" value="' + esc(gen) + '"> ' + esc(gen) + '</label>';
+              }).join('') + '</div></div></div>' +
             '<div class="spfield"><label for="sp-codes">District codes <small>(press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-codes" name="codes" placeholder="e.g. R-1"></div></div>' +
             '<div class="spfield"><label for="sp-uses">Permitted uses <small>(press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-uses" name="uses" placeholder="e.g. restaurant"></div></div>' +
           '</div></section>' +
@@ -1821,6 +1824,22 @@
       form.addEventListener('submit', function (event) { event.preventDefault(); submitSearch(); });
       makeTagField('zips', checkZip);
       makeTagField('schools', matchSchool);
+      // Zoning types: typed with Enter, or picked from the list behind the List button; both stay in step.
+      var typeField = makeTagField('types', function (text) { return matchType(text, genNames); }, null, syncTypeBoxes);
+      var typeButton = page.querySelector('.typedrop');
+      var typePanel = page.querySelector('.typepanel');
+      typeButton.addEventListener('click', function () {
+        typePanel.hidden = !typePanel.hidden;
+        typeButton.setAttribute('aria-expanded', typePanel.hidden ? 'false' : 'true');
+        typeButton.innerHTML = typePanel.hidden ? 'List &#9662;' : 'Hide &#9652;';
+      });
+      Array.prototype.forEach.call(page.querySelectorAll('input[name=type]'), function (box) {
+        box.addEventListener('change', function () {
+          var values = typeField.values.filter(function (v) { return v !== box.value; });
+          if (box.checked) { values.push(box.value); }
+          typeField.set(values);
+        });
+      });
       makeTagField('codes', function (text) { return { name: text.toUpperCase() }; });
       makeTagField('uses', function (text) { return { name: text }; });
       page.querySelector('.spclear').addEventListener('click', clearEverything);
@@ -1908,7 +1927,7 @@
         : { error: '"' + text + '" is not a ZIP code. Type a 5-digit ZIP code, like 18940, and press Enter.' };
     }
     // A store (townships, county) keeps the entries elsewhere: list() gives them, add() and remove() change them.
-    function makeTagField(name, check, store) {
+    function makeTagField(name, check, store, onChange) {
       var input = pageField(name);
       var box = input.parentNode;
       var field = { values: [] };
@@ -1933,7 +1952,7 @@
         });
         input.placeholder = store.list().length ? 'Add another' : input.getAttribute('data-first');
       }
-      function afterChange() { render(); if (store.changed) { store.changed(); } }
+      function afterChange() { render(); if (store.changed) { store.changed(); } if (onChange) { onChange(); } }
       field.render = render;
       // Adds what is typed; returns an error message, or '' when all went in.
       field.commit = function () {
@@ -1948,7 +1967,7 @@
         afterChange();
         return error;
       };
-      field.set = function (values) { field.values = values.slice(); input.value = ''; render(); };
+      field.set = function (values) { field.values = values.slice(); input.value = ''; render(); if (onChange) { onChange(); } };
       input.setAttribute('data-first', input.placeholder);
       input.addEventListener('keydown', function (event) {
         if (event.key === 'Enter') {
@@ -1963,6 +1982,26 @@
       });
       box.addEventListener('click', function (event) { if (event.target === box) { input.focus(); } });
       tagFields[name] = field;
+      return field;
+    }
+    function syncTypeBoxes() {
+      if (!tagFields.types) { return; }
+      Array.prototype.forEach.call(page.querySelectorAll('input[name=type]'), function (box) { box.checked = tagFields.types.values.indexOf(box.value) >= 0; });
+    }
+    // A typed zoning type ("commercial", "industrial") as the county names it.
+    function matchType(text, names) {
+      var words = plainWords(text).filter(function (w) { return !/^(zoning|zone|zoned|district|districts|type)$/.test(w); });
+      if (!words.length) { return { error: '"' + text + '" is not a zoning type.' }; }
+      var exact = [], partial = [];
+      names.forEach(function (name) {
+        var nameWords = plainWords(name);
+        if (nameWords.join(' ') === words.join(' ')) { exact.push(name); return; }
+        if (words.every(function (w) { return nameWords.some(function (n) { return n.indexOf(w) === 0; }); })) { partial.push(name); }
+      });
+      var found = exact.length ? exact : partial;
+      if (found.length === 1) { return { name: found[0] }; }
+      if (found.length > 1) { return { error: '"' + text + '" could be ' + found.join(' or ') + '. Type more of the name.' }; }
+      return { error: 'No zoning type named "' + text + '". The types are: ' + names.join(', ') + '. For a district code like R-1, use District codes; for a use like restaurant, use Permitted uses.' };
     }
     // Reads the search page into a search. Returns an error message when something can't be used.
     function readForm() {
@@ -1977,7 +2016,7 @@
       next.schools = tagFields.schools.values.slice();
       next.address = pageField('address').value.trim();
       next.owner = pageField('owner').value.trim();
-      next.types = Array.prototype.filter.call(page.querySelectorAll('input[name=type]'), function (box) { return box.checked; }).map(function (box) { return box.value; });
+      next.types = tagFields.types.values.slice();
       next.codes = tagFields.codes.values.slice();
       next.uses = tagFields.uses.values.slice();
       var minText = pageField('lotmin').value.trim(), maxText = pageField('lotmax').value.trim();
@@ -2001,7 +2040,7 @@
       tagFields.schools.set(spec.schools);
       pageField('address').value = spec.address;
       pageField('owner').value = spec.owner;
-      Array.prototype.forEach.call(page.querySelectorAll('input[name=type]'), function (box) { box.checked = spec.types.indexOf(box.value) >= 0; });
+      tagFields.types.set(spec.types);
       tagFields.codes.set(spec.codes);
       tagFields.uses.set(spec.uses);
       if (!spec.lot) { pageField('lotmin').value = ''; pageField('lotmax').value = ''; }
@@ -2040,7 +2079,7 @@
       applySelectionStyle();
       if (pageMsg) {
         page.querySelector('form').reset();
-        ['zips', 'schools', 'codes', 'uses'].forEach(function (name) { tagFields[name].set([]); });
+        ['zips', 'schools', 'types', 'codes', 'uses'].forEach(function (name) { tagFields[name].set([]); });
         Array.prototype.forEach.call(page.querySelectorAll('.towns label'), function (label) { label.hidden = false; });
       }
       setCountyMode(false);
@@ -3375,7 +3414,7 @@
     '<h3>The Search tab</h3><ul>' +
     '<li>A full page of choices, like Bright MLS. Fill in as much or as little as you like, then press <b>Search</b> to see the results on the Map tab.</li>' +
     '<li><b>Location:</b> type the county to search all of it, or type townships and boroughs, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
-    '<li><b>Zoning and uses:</b> check zoning types (Commercial, Residential, Industrial/Utility and more), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
+    '<li><b>Zoning and uses:</b> type zoning types (<i>Commercial</i>, Enter; press List beside the box to see them all), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
     '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
     '<li><b>Owner:</b> a last name, a full name or a business name.</li>' +
     '<li>In the ZIP code, school district, district code and use boxes, type one entry and press Enter, then type the next; click a tag&#39;s &times; to remove it. Results can match any entry in a box. Between boxes, results must match every box you filled in. Zoning choices with a lot size, address or owner find the parcels inside those districts (for example, lots of 10 acres or more in Commercial districts).</li>' +
