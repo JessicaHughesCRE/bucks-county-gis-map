@@ -44,7 +44,8 @@ window.COUNTY_CONFIG = {
     // like "22.98000000 AC" or "14956.00000000 SQFT" (a few say "2.14000000 1", also acres); many parcels leave it
     // blank, and those use their size on the map (Shape_Area, in Web Mercator square meters). Leave '' if none.
     lotSize: 'DEED_AREA',
-    mappedArea: 'Shape_Area'
+    mappedArea: 'Shape_Area',
+    buildingValue: 'BUILDING_V'   // assessed building value, searched on the search page (leave '' if none)
   },
   // What the Owner info tab shows: [label, field name], in order. Empty values are skipped.
   ownerInfo: [

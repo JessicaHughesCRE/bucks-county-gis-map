@@ -1741,14 +1741,15 @@
       spec.codes.forEach(function (code) { addChip('District ' + code, function () { dropChoice('codes', code); }, 'term'); });
       spec.uses.forEach(function (use) { addChip('Use: ' + use, function () { dropChoice('uses', use); }, 'term'); });
       if (spec.lot) { addChip('Lot ' + spec.lot.phrase.replace(/^of /, ''), function () { dropChoice('lot'); }, 'term'); }
+      if (spec.building) { addChip('Building value ' + spec.building.phrase, function () { dropChoice('building'); }, 'term'); }
     }
     function anyChoice() { return zoningAsked() || parcelAsked() || spec.zips.length > 0 || spec.schools.length > 0; }
     // Takes one choice off the search (and the search page), then searches again with the rest.
     function dropChoice(kind, value) {
       if (kind === 'zips' || kind === 'schools' || kind === 'types' || kind === 'codes' || kind === 'uses') {
         spec[kind] = spec[kind].filter(function (item) { return item !== value; });
-      } else if (kind === 'lot') {
-        spec.lot = null;
+      } else if (kind === 'lot' || kind === 'building') {
+        spec[kind] = null;
       } else {
         spec[kind] = '';
       }
@@ -1816,7 +1817,11 @@
             '<p class="sphint spwide">Sizes are the deed area from county records, or the size on the map when a parcel has none. Fill in only the minimum for that size or larger.</p>' +
           '</div></section>' +
         '<section><h2>Owner</h2>' +
-          '<div class="spgrid"><div class="spfield"><label for="sp-owner">Owner name</label><input type="text" id="sp-owner" name="owner" placeholder="e.g. Smith, or a business name"></div></div></section>' +
+          '<div class="spgrid"><div class="spfield"><label for="sp-owner">Owner name</label><input type="text" id="sp-owner" name="owner" placeholder="e.g. Smith, or a business name"></div>' +
+            '<div class="spfield"><label for="sp-bldmin">Assessed building value: minimum</label><input type="text" id="sp-bldmin" name="bldmin" inputmode="decimal" placeholder="e.g. $20,000"></div>' +
+            '<div class="spfield"><label for="sp-bldmax">Assessed building value: maximum</label><input type="text" id="sp-bldmax" name="bldmax" inputmode="decimal" placeholder="no limit"></div>' +
+            '<p class="sphint spwide">The building value is the county\'s tax assessment, the same number shown as Assessed building value in a parcel\'s Owner info. It is not market value: Bucks County still uses 1972 values, so it is usually a small fraction of today\'s price. A value of 0 means no building on record.</p>' +
+          '</div></section>' +
         '<div class="spbar"><button type="button" class="spclear">Clear</button><span class="spmsg"></span><button type="button" class="spmap">Map without searching</button><button type="submit" class="primary spgo">Search</button></div>' +
         '</form>';
       pageMsg = page.querySelector('.spmsg');
@@ -2031,6 +2036,15 @@
         next.lot = { min: min != null && min > 0 ? min * scale : null, max: max != null ? max * scale : null, phrase: phrase };
         if (next.lot.min == null && next.lot.max == null) { next.lot = null; }
       }
+      var bMinText = pageField('bldmin').value.trim(), bMaxText = pageField('bldmax').value.trim();
+      if (bMinText || bMaxText) {
+        var money = function (text) { return parseFloat(String(text).replace(/[$,\s]/g, '')); };
+        var bMin = bMinText ? money(bMinText) : null, bMax = bMaxText ? money(bMaxText) : null;
+        if ((bMinText && !(bMin >= 0)) || (bMaxText && !(bMax >= 0))) { return { error: 'Type the building value as a number, like 20000 or $20,000.' }; }
+        if (bMin != null && bMax != null && bMin > bMax) { var bSwap = bMin; bMin = bMax; bMax = bSwap; }
+        next.building = { min: bMin, max: bMax,
+          phrase: bMin != null && bMax != null ? dollars(bMin) + ' to ' + dollars(bMax) : bMin != null ? dollars(bMin) + ' or more' : dollars(bMax) + ' or less' };
+      }
       return { spec: next };
     }
     // Puts a search back on the page (after a tag is removed on the map, or Clear).
@@ -2044,6 +2058,7 @@
       tagFields.codes.set(spec.codes);
       tagFields.uses.set(spec.uses);
       if (!spec.lot) { pageField('lotmin').value = ''; pageField('lotmax').value = ''; }
+      if (!spec.building) { pageField('bldmin').value = ''; pageField('bldmax').value = ''; }
       syncTownBoxes();
     }
     function syncTownBoxes() {
@@ -2671,6 +2686,10 @@
       function whereFor(plainLot) {
         var parts = clauses.slice();
         if (lot) { parts.push(plainLot ? lotWherePlain(lot) : lotWhere(lot)); }
+        if (spec.building && P.buildingValue) {
+          if (spec.building.min != null) { parts.push(P.buildingValue + ' >= ' + spec.building.min); }
+          if (spec.building.max != null) { parts.push(P.buildingValue + ' <= ' + spec.building.max); }
+        }
         if (munis) { parts.push(P.municipality + ' IN (' + munis.map(sqlText).join(',') + ')'); }
         return parts.length ? parts.join(' AND ') : '1=1';
       }
@@ -2685,7 +2704,7 @@
       setMessage('Looking up parcels...');
       function page(index) {
         var query = L.esri.query({ url: BASE + '/' + parcelId }).where(whereFor(plain))
-          .fields(fieldList([P.address, P.municipality, P.parcelNumber, P.owner, P.owner2, P.lotSize, P.mappedArea]))
+          .fields(fieldList([P.address, P.municipality, P.parcelNumber, P.owner, P.owner2, P.lotSize, P.mappedArea, spec.building ? P.buildingValue : '']))
           .limit(PAGE).simplify(map, 0.5);
         if (lot && P.mappedArea) { query = query.orderBy(P.mappedArea, 'DESC'); }
         if (index) { query = query.offset(index * PAGE); }
@@ -2742,6 +2761,11 @@
           }
           var extra = [];
           if (size) { extra.push(lotFormat(size.acres) + (size.deed ? ' (deed)' : ' (size on the map; no deed area on record)')); }
+          if (spec.building && P.buildingValue) {
+            var value = Number(p[P.buildingValue]);
+            if (!isFinite(value) || (spec.building.min != null && value < spec.building.min) || (spec.building.max != null && value > spec.building.max)) { return; }
+            extra.push('building assessed at ' + dollars(value));
+          }
           if (district) { extra.push('zoned ' + district.abbr + (district.name ? ' ' + district.name : '')); }
           hits.push({ feature: feature, score: score, acres: size ? size.acres : 0, extra: extra.join(' - ') });
         });
@@ -2776,6 +2800,7 @@
     function describeParcels() {
       var parts = [];
       if (spec.lot) { parts.push(spec.lot.phrase); }
+      if (spec.building) { parts.push('with a building assessed at ' + spec.building.phrase); }
       if (spec.owner) { parts.push('owned by ' + spec.owner); }
       if (spec.address) { parts.push('at ' + spec.address); }
       return parts.join(' ');
@@ -3050,11 +3075,12 @@
     }
     // ----- running the search -----
     // What the last Search on the search page asked for (see readForm). The townships are in `selected`.
-    function emptySpec() { return { zips: [], schools: [], address: '', owner: '', types: [], codes: [], uses: [], lot: null }; }
+    function emptySpec() { return { zips: [], schools: [], address: '', owner: '', types: [], codes: [], uses: [], lot: null, building: null }; }
+    function dollars(value) { return '$' + Math.round(value).toLocaleString('en-US'); }
     var spec = emptySpec();
     var searched = false;       // a search is showing: changing townships or drawings on the map runs it again
     function zoningAsked() { return !!(spec.types.length || spec.codes.length || spec.uses.length); }
-    function parcelAsked() { return !!(spec.address || spec.owner || spec.lot); }
+    function parcelAsked() { return !!(spec.address || spec.owner || spec.lot || spec.building); }
     function runSearch() {
       clearResults();
       renderChips();
@@ -3416,7 +3442,7 @@
     '<li><b>Location:</b> type the county to search all of it, or type townships and boroughs, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
     '<li><b>Zoning and uses:</b> type zoning types (<i>Commercial</i>, Enter; press List beside the box to see them all), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
     '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
-    '<li><b>Owner:</b> a last name, a full name or a business name.</li>' +
+    '<li><b>Owner:</b> a last name, a full name or a business name, and the assessed building value (a minimum, a maximum or both). That is the county\'s tax assessment, not market value.</li>' +
     '<li>In the ZIP code, school district, district code and use boxes, type one entry and press Enter, then type the next; click a tag&#39;s &times; to remove it. Results can match any entry in a box. Between boxes, results must match every box you filled in. Zoning choices with a lot size, address or owner find the parcels inside those districts (for example, lots of 10 acres or more in Commercial districts).</li>' +
     '<li><b>Clear</b> empties every choice. <b>Map without searching</b> goes to the map without changing anything.</li></ul>' +
     '<h3>Results on the Map tab</h3><ul>' +
