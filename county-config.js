@@ -39,7 +39,12 @@ window.COUNTY_CONFIG = {
     municipality: 'MUNICIPALI',
     parcelNumber: 'PARCEL_NUM',
     owner: 'OWNER1',              // searched by "owner Smith" in the search box
-    owner2: 'OWNER2'              // a second owner name, also searched (leave '' if none)
+    owner2: 'OWNER2',             // a second owner name, also searched (leave '' if none)
+    // Lot size, searched by "10 acres", "5-10 acres" or "under 2 acres". The county writes the deed area as text,
+    // like "22.98000000 AC" or "14956.00000000 SQFT" (a few say "2.14000000 1", also acres); many parcels leave it
+    // blank, and those use their size on the map (Shape_Area, in Web Mercator square meters). Leave '' if none.
+    lotSize: 'DEED_AREA',
+    mappedArea: 'Shape_Area'
   },
   // What the Owner info tab shows: [label, field name], in order. Empty values are skipped.
   ownerInfo: [
