@@ -1643,10 +1643,17 @@
       if (townshipLayer) { townshipLayer.setStyle(townshipStyle); }
       refreshZoningColors();
     }
+    // With words already in the search box, changing which townships (or the whole county) are selected runs the
+    // search again over the new selection.
+    function searchAgainIfTyped() {
+      if (input.value.trim() && dataReady) { scheduleSearch(); return true; }
+      return false;
+    }
     function toggleTown(name) {
       if (selected[name]) { delete selected[name]; } else { selected[name] = true; }
       applySelectionStyle();
       renderChips();
+      searchAgainIfTyped();
     }
     function pickTownAt(latlng) {
       L.esri.query({ url: BASE + '/' + zoningId }).intersects(latlng).fields([Z.municipality]).returnGeometry(false)
@@ -1657,6 +1664,7 @@
             return;
           }
           toggleTown(feature.properties[Z.municipality]);
+          if (input.value.trim()) { return; }   // the search runs again and writes its own message
           var count = Object.keys(selected).length;
           setMessage(count ? count + (count === 1 ? ' township' : ' townships') + ' selected. Click more to add them, click one again to remove it, then type a word or press Search.'
                            : 'No townships selected. Click a township to select it.');
@@ -1675,6 +1683,7 @@
       }
       renderChips();
       refreshButtons();
+      searchAgainIfTyped();
     }
     // Fully zoomed out, a click inside the county selects or unselects the whole county.
     function pickCountyAt(latlng) {
@@ -1683,7 +1692,7 @@
           var inside = !error && collection && collection.features && collection.features.length > 0;
           if (!inside) { setMessage('Click inside ' + CFG.countyName + ' to select the whole county.'); return; }
           setCountyMode(!countyMode);
-          if (!countyMode) { setMessage('Entire county unselected. ' + IDLE_HINT); }
+          if (!countyMode && !input.value.trim()) { setMessage('Entire county unselected. ' + IDLE_HINT); }
         });
     }
 
@@ -2462,6 +2471,7 @@
     cancelButton.addEventListener('click', function () { stopDrawing(); setMessage(IDLE_HINT); });
     clearButton.addEventListener('click', function () {
       if (drawing) { stopDrawing(); }
+      input.value = '';   // first, so clearing the selection below does not run the old search again
       clearTimeout(searchTimer);
       clearResults();
       clearArea();
@@ -2470,7 +2480,7 @@
       applySelectionStyle();
       renderChips();
       setCountyMode(false);
-      input.value = '';
+      clearTimeout(searchTimer);
       setMessage(IDLE_HINT);
     });
     refreshButtons();
