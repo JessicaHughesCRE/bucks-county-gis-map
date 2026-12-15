@@ -45,6 +45,7 @@
   .searchbox .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
   .searchbox .chips:empty { display: none; }
   .searchbox .chip { background: #e3edf8; border: 1px solid #b9cde4; border-radius: 12px; padding: 2px 4px 2px 8px; font-size: 0.78rem; }
+  .searchbox .chip.term { background: #ffedd5; border-color: #fdba74; }
   .searchbox .chip button { flex: none; border: none; background: none; padding: 0 4px; font-size: 0.9rem; line-height: 1; cursor: pointer; color: #17324d; }
   .leaflet-tooltip.twp-label { background: transparent; border: 0; box-shadow: none; padding: 0; white-space: nowrap; color: #0a1929; font-weight: 700; font-size: 12px; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 4px #fff; }
   .hide-twp .leaflet-tooltip.twp-label { display: none; }
@@ -350,7 +351,7 @@
     // under the orange results; every other township shows the plain map. This layer sits under the results.
     if (focus.results) {
       if (chosen || countySelected) {
-        return { color: '#1d6fd8', weight: 4, fill: true, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false };
+        return { color: '#1d6fd8', weight: 4, fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false };
       }
       return { color: '#000000', weight: 3, fill: false, interactive: false };
     }
@@ -360,7 +361,8 @@
     return { color: '#000000', weight: 3, fill: false, interactive: false };
   }
   var countySelected = false;  // true when the whole county is selected for the search
-  var restyleArea = function () {};   // set by the search box: redraws the drawn search area (gray while results show)
+  var restyleArea = function () {};
+  var grayMaskOn = false;      // true while a gray layer with the results cut out shades the selection   // set by the search box: redraws the drawn search area (gray while results show)
   var countyLayer = null;
   function countyStyle() {
     if (countySelected) {
@@ -1522,6 +1524,7 @@
   function initSearch(zoningId) {
     var districts = {};
     var selected = {};
+    var terms = [];             // searches added with Enter, shown as chips; all of them are searched together
     var dataReady = false;
     var countyMode = false;
     var drawMode = 'lines';     // 'lines' (click corners) or 'pencil' (freehand)
@@ -1645,9 +1648,9 @@
     });
 
     // ----- choosing one or more townships by clicking the map -----
-    function addChip(text, onRemove) {
+    function addChip(text, onRemove, kind) {
       var chip = document.createElement('span');
-      chip.className = 'chip';
+      chip.className = 'chip' + (kind ? ' ' + kind : '');
       chip.appendChild(document.createTextNode(text + ' '));
       var remove = document.createElement('button');
       remove.type = 'button';
@@ -1664,6 +1667,36 @@
       Object.keys(selected).sort().forEach(function (name) {
         addChip(String(name).trim(), function () { toggleTown(name); });
       });
+      terms.forEach(function (term, index) {
+        addChip(term, function () { removeTerm(index); }, 'term');
+      });
+    }
+    function anyText() { return !!(input.value.trim() || terms.length); }
+    // Deleting a search term runs the others again; deleting the last one goes back to just what is selected.
+    function removeTerm(index) {
+      terms.splice(index, 1);
+      renderChips();
+      if (anyText()) { runSearch(); return; }
+      clearTimeout(searchTimer);
+      clearResults();
+      var count = Object.keys(selected).length;
+      setMessage(activeArea() ? AREA_HINT
+        : count ? count + (count === 1 ? ' township' : ' townships') + ' selected. Type a word and press Enter to search them.'
+        : countyMode ? 'Entire county selected. Type a word and press Enter to search it.' : IDLE_HINT);
+    }
+    // Enter or Search: a zoning type, use or other words becomes a chip, so several can be searched at once.
+    // Addresses, owners, ZIP codes and school districts run as a single search, as before.
+    function submitSearch() {
+      var text = input.value.trim();
+      if (!text) { runSearch(); return; }
+      var parts = splitZip(text);
+      var single = parts.zip || looksLikeAddress(parts.rest) || splitOwner(parts.rest) !== null ||
+        (schoolNames && splitSchool(parts.rest).school);
+      if (single) { runSearch(); return; }
+      if (terms.map(function (t) { return t.toLowerCase(); }).indexOf(text.toLowerCase()) < 0) { terms.push(text); }
+      input.value = '';
+      renderChips();
+      runSearch();
     }
     function applySelectionStyle() {
       selectedKeys = {};
@@ -1674,7 +1707,7 @@
     // With words already in the search box, changing which townships (or the whole county) are selected runs the
     // search again over the new selection.
     function searchAgainIfTyped() {
-      if (input.value.trim() && dataReady) { scheduleSearch(); return true; }
+      if (anyText() && dataReady) { scheduleSearch(); return true; }
       return false;
     }
     function toggleTown(name) {
@@ -1692,7 +1725,7 @@
             return;
           }
           toggleTown(feature.properties[Z.municipality]);
-          if (input.value.trim()) { return; }   // the search runs again and writes its own message
+          if (anyText()) { return; }   // the search runs again and writes its own message
           var count = Object.keys(selected).length;
           setMessage(count ? count + (count === 1 ? ' township' : ' townships') + ' selected. Click more to add them, click one again to remove it, then type a word or press Search.'
                            : 'No townships selected. Click a township to select it.');
@@ -1720,7 +1753,7 @@
           var inside = !error && collection && collection.features && collection.features.length > 0;
           if (!inside) { setMessage('Click inside ' + CFG.countyName + ' to select the whole county.'); return; }
           setCountyMode(!countyMode);
-          if (!countyMode && !input.value.trim()) { setMessage('Entire county unselected. ' + IDLE_HINT); }
+          if (!countyMode && !anyText()) { setMessage('Entire county unselected. ' + IDLE_HINT); }
         });
     }
 
@@ -1728,7 +1761,7 @@
     // Like a selected township: outlined until you search, then gray inside under the orange results.
     function areaPathStyle(excluded) {
       if (excluded) { return { color: '#6b7280', weight: 2, dashArray: '2 6', fillColor: '#6b7280', fillOpacity: 0.03, interactive: false }; }
-      if (focus.results) { return { color: AREA_COLOR, weight: 2.5, dashArray: '6 4', fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false }; }
+      if (focus.results) { return { color: AREA_COLOR, weight: 2.5, dashArray: '6 4', fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false }; }
       return { color: AREA_COLOR, weight: 2, dashArray: '6 4', fillColor: AREA_COLOR, fillOpacity: 0.08, interactive: false };
     }
     function redrawDrawing() {
@@ -1906,7 +1939,7 @@
       stopDrawing();
       refreshArea(area, false);
       setMessage(areas.length > 1 ? 'Search area added (' + areas.length + ' drawn). ' + AREA_HINT.replace('Search area set. ', '') : AREA_HINT);
-      if (input.value.trim()) { runSearch(); }
+      if (anyText()) { runSearch(); }
     }
 
     // pencil (freehand) drawing
@@ -2001,15 +2034,18 @@
     }
     function clearResults() {
       if (resultsLayer) { map.removeLayer(resultsLayer); resultsLayer = null; }
+      if (grayMask) { map.removeLayer(grayMask); grayMask = null; }
+      grayMaskOn = false;
       resultsBox.innerHTML = '';
       setFocus('results', false);
       setTypedTowns(null);
     }
     function highlightStyle() {
-      return { color: '#c2410c', weight: 2.5, fill: true, fillColor: '#f97316', fillOpacity: 0.8, interactive: false };
+      // See-through, with a strong outline, so streets and labels show inside the results.
+      return { color: '#c2410c', weight: 3, fill: true, fillColor: '#f97316', fillOpacity: 0.4, interactive: false };
     }
     function emphasizeStyle() {
-      return { color: '#7c2d12', weight: 4, fill: true, fillColor: '#c2410c', fillOpacity: 0.85, interactive: false };
+      return { color: '#7c2d12', weight: 4, fill: true, fillColor: '#ea580c', fillOpacity: 0.6, interactive: false };
     }
     function hiddenStyle() {
       return { stroke: false, fill: false, interactive: false };
@@ -2333,6 +2369,44 @@
       return inside;
     }
 
+    // The selected or named townships, the whole county when selected, and the drawn areas turn gray around the
+    // results: one gray layer with the results cut out, so nothing gray sits under the see-through orange. Without
+    // the clipping add-on, or for very large shapes, the townships and areas are shaded gray instead (under the results).
+    var grayMask = null;
+    function polysOf(layer) {
+      var geom = layer.toGeoJSON().geometry;
+      return geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
+    }
+    function buildGrayMask(entries) {
+      if (!window.polygonClipping) { return; }
+      try {
+        var base = [];
+        if (townshipLayer) {
+          townshipLayer.eachLayer(function (layer) {
+            var props = (layer.feature && layer.feature.properties) || {};
+            var key = normName(props.NAME || props.BASENAME);
+            if (countySelected || selectedKeys[key] || typedKeys[key]) { base = base.concat(polysOf(layer)); }
+          });
+        }
+        var drawn = activeArea();
+        if (drawn) { base = base.concat(polysOf(drawn)); }
+        if (!base.length) { return; }
+        var cut = [];
+        entries.forEach(function (entry) { entry.layers.forEach(function (layer) { cut = cut.concat(polysOf(layer)); }); });
+        var points = 0;
+        base.concat(cut).forEach(function (poly) { poly.forEach(function (ring) { points += ring.length; }); });
+        if (points > 150000) { return; }
+        var mask = window.polygonClipping.difference.apply(null, [base].concat(cut.map(function (poly) { return [poly]; })));
+        grayMask = L.polygon(L.GeoJSON.coordsToLatLngs(mask, 2), { pane: 'boundary', stroke: false, fill: true, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false }).addTo(map);
+        grayMaskOn = true;
+        if (townshipLayer) { townshipLayer.setStyle(townshipStyle); }
+        restyleArea();
+      } catch (error) {
+        if (grayMask) { map.removeLayer(grayMask); grayMask = null; }
+        grayMaskOn = false;
+      }
+    }
+
     // Rough area of GeoJSON polygon rings, in square degrees scaled for latitude: only ever used as a ratio.
     function ringsArea(polys) {
       var total = 0;
@@ -2392,20 +2466,28 @@
       var area = activeArea() || zipLayer;
       var areaName = activeArea() ? 'inside your area' : (zipLayer ? 'in ' + placeLabel : '');
       var queryWords = tokenize(parts.rest).filter(function (word) { return STOP_WORDS.indexOf(word) < 0; });
+      // Every chip is its own search; the box's words are one more. Results are all of them together.
+      var phrases = terms.map(function (term) {
+        return { label: term, words: tokenize(term).filter(function (word) { return STOP_WORDS.indexOf(word) < 0; }) };
+      }).filter(function (phrase) { return phrase.words.length; });
+      if (queryWords.length) { phrases.push({ label: parts.rest.trim(), words: queryWords }); }
+      var allWords = [];
+      phrases.forEach(function (phrase) { allWords = allWords.concat(phrase.words); });
       // A drawn area works like selected townships: nothing is searched until something is typed.
-      if (!input.value.trim() && activeArea()) {
+      if (!anyText() && activeArea()) {
         clearTimeout(searchTimer);
         clearResults();
         setMessage(AREA_HINT);
         return;
       }
-      if (!queryWords.length && !hasSelection() && !area && !countyMode) {
+      if (!phrases.length && !hasSelection() && !area && !countyMode) {
         setMessage('Type a word, click townships or the whole county on the map, or draw an area first. ' + IDLE_HINT);
         return;
       }
 
       // A use in a township's uses chart ("outdoor storage") finds the districts whose chart allows it. Districts with
       // no chart are found by best guess from their names, as before, and the results say which is which.
+      function matchPhrase(queryWords) {
       var muniWords = splitMunicipalityWords(queryWords, districts);
       // A zoning type or district code ("commercial", "light industrial", "R-2") finds districts by name. Uses
       // charts are searched only when a word names a use ("commercial school", "restaurant"): otherwise "commercial"
@@ -2441,6 +2523,35 @@
         if (guess >= 0.3) { useInfo[item.muni + '||' + item.abbr] = { guess: true }; }
         return { item: item, score: guess };
       }).filter(function (entry) { return entry.score >= 0.3; });
+      return { matches: matches, useInfo: useInfo, munis: muniWords.munis, chartMode: chartMode, townOnly: townOnly };
+      }
+      // Run each phrase, then put the results together: a district found by several keeps its best score.
+      var runs = (phrases.length ? phrases : [{ label: '', words: [] }]).map(function (phrase) {
+        var run = matchPhrase(phrase.words);
+        run.label = phrase.label;
+        return run;
+      });
+      var useInfo = {}, termsByKey = {}, bestByKey = {}, munisAll = null, chartMode = false;
+      runs.forEach(function (run) {
+        chartMode = chartMode || run.chartMode;
+        if (run.munis) { munisAll = munisAll || {}; Object.keys(run.munis).forEach(function (m) { munisAll[m] = true; }); }
+        run.matches.forEach(function (entry) {
+          var key = entry.item.muni + '||' + entry.item.abbr;
+          if (!bestByKey[key] || entry.score > bestByKey[key].score) { bestByKey[key] = entry; }
+          (termsByKey[key] = termsByKey[key] || []).push(run.label);
+          var info = run.useInfo[key];
+          if (info) {
+            var had = useInfo[key];
+            if (!had) { useInfo[key] = info; }
+            else if (info.lines) { had.lines = (had.lines || []).concat(info.lines).slice(0, 4); delete had.guess; }
+          }
+        });
+      });
+      var matches = Object.keys(bestByKey).map(function (key) { return bestByKey[key]; });
+      var townOnly = runs.length === 1 && runs[0].townOnly;
+      var muniWords = { munis: munisAll };
+      var several = runs.length > 1;
+      queryWords = allWords;
 
       if (!matches.length) { setMessage('No zoning districts matched. Try a simpler word, such as residential or commercial.'); return; }
 
@@ -2478,6 +2589,7 @@
             }
             entry.townOnly = townOnly;
             entry.useInfo = useInfo[key] || null;
+            entry.terms = several ? (termsByKey[key] || []) : null;
             entry.acres += Number(p[Z.acres]) || 0;
             entry.layers.push(layer);
           }
@@ -2522,6 +2634,7 @@
           var bySize = zipMode ? (b.acres * b.zipShare) - (a.acres * a.zipShare) : 0;
           return (b.score - a.score) || bySize || a.muni.localeCompare(b.muni) || a.abbr.localeCompare(b.abbr);
         });
+        if (!townOnly) { buildGrayMask(entries); }
         var towns = {};
         entries.forEach(function (entry) { towns[entry.muni] = true; });
         var townCount = Object.keys(towns).length;
@@ -2548,7 +2661,8 @@
              : entry.areaShare !== undefined && entry.areaShare < 0.97 ? 'about ' + Math.max(1, Math.round(entry.acres * entry.areaShare)) + ' of ' + Math.round(entry.acres) + ' acres in your area'
                                               : Math.round(entry.acres) + ' acres') + '</small>' +
             (entry.useInfo && entry.useInfo.lines ? entry.useInfo.lines.map(function (line) { return '<span class="usehit">' + esc(line) + '</span>'; }).join('')
-              : entry.useInfo && entry.useInfo.guess ? '<span class="usehit guess">Best guess from the district name (no chart yet)</span>' : '');
+              : entry.useInfo && entry.useInfo.guess ? '<span class="usehit guess">Best guess from the district name (no chart yet)</span>' : '') +
+            (entry.terms && entry.terms.length ? '<span class="usehit term">Matches: ' + esc(entry.terms.join(', ')) + '</span>' : '');
           row.addEventListener('mouseenter', function () { emphasize(entry, true); });
           row.addEventListener('mouseleave', function () { emphasize(entry, false); });
           row.addEventListener('click', function () { focusEntry(entry); });
@@ -2560,8 +2674,8 @@
       });
     }
 
-    goButton.addEventListener('click', runSearch);
-    input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { runSearch(); } });
+    goButton.addEventListener('click', submitSearch);
+    input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { submitSearch(); } });
     drawButton.addEventListener('click', function () { startDrawing('lines'); });
     penButton.addEventListener('click', function () { startDrawing('pencil'); });
     undoButton.addEventListener('click', undoPoint);
@@ -2570,6 +2684,7 @@
     clearButton.addEventListener('click', function () {
       if (drawing) { stopDrawing(); }
       input.value = '';   // first, so clearing the selection below does not run the old search again
+      terms = [];
       clearTimeout(searchTimer);
       clearResults();
       clearArea();
@@ -2695,6 +2810,7 @@
     '<li>An owner: <i>owner Smith</i>.</li>' +
     '<li>A ZIP code, school district, or township or borough name: <i>18940</i>, <i>Pennsbury</i>, <i>west rockhill</i>.</li>' +
     '<li>Mix them to narrow it down: <i>restaurant 18940</i>, <i>outdoor storage bedminster</i>.</li>' +
+    '<li>Search several things at once: press Enter after each one (<i>commercial</i>, then <i>daycare</i>). Each becomes a tag under the search box; click its &times; to remove it. Removing the last one goes back to just what you selected.</li>' +
     '<li>What you searched for shows in orange. The rest of a selected or named township turns gray, and everything outside it shows the plain map. Hover over a result in the list to see it in darker orange; click it to zoom there.</li></ul>' +
     '<h3>Pick where to search</h3><ul>' +
     '<li>Click townships on the map to select them (blue), or the whole county when zoomed all the way out. Click again to unselect.</li>' +
