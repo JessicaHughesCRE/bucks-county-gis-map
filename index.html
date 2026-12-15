@@ -1530,9 +1530,9 @@
     var drawLine = null;
     var previewLine = null;
     var drawDots = [];
-    var areaPoints = [];        // corners of the finished search area
-    var areaExcluded = false;   // true when the drawing is kept on the map but ignored by the search
-    var drawnArea = null;
+    // Drawn search areas: each { points: corners, layer: its polygon, excluded: kept on the map but ignored }.
+    var areas = [];
+    var areaUnion = null;       // the included areas as one (multi) polygon, for the search; not on the map
     var vertexLayer = L.layerGroup().addTo(map);
     var midLayer = L.layerGroup().addTo(map);
     var resultsLayer = null;
@@ -1577,10 +1577,34 @@
     var resultsBox = box.querySelector('.results');
 
     var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, a use, such as restaurant or daycare, an address starting with the house number, such as 55 E Court St, owner and a name, such as owner Smith, a ZIP code or a school district. Add a ZIP code or school district to a word, address or owner to search only there. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
-    var AREA_HINT = 'Search area set. Type a zoning type, a use or anything else to search inside it. Drag the dots to adjust it, click a small circle to add a corner, or click the red starting dot to delete the drawing or exclude it from the search.';
+    var AREA_HINT = 'Search area set. Type a zoning type, a use or anything else to search inside it. Press Draw lines or Pencil again to add another area. Drag the dots to adjust it, click a small circle to add a corner, or click the red starting dot to delete the drawing or exclude it from the search.';
     function setMessage(text) { message.textContent = text; }
     function hasSelection() { return Object.keys(selected).length > 0; }
-    function activeArea() { return (drawnArea && !areaExcluded) ? drawnArea : null; }
+    // The included drawn areas together, or null when there are none.
+    function activeArea() {
+      var included = areas.filter(function (area) { return !area.excluded; });
+      if (!included.length) { return null; }
+      if (included.length === 1) { return included[0].layer; }
+      if (!areaUnion || areaUnion.count !== included.length || areaUnion.stamp !== areaStamp) {
+        // Merge overlapping drawings into one shape, so the overlap is not read as a hole.
+        var latlngs = included.map(function (area) { return [area.points]; });
+        if (window.polygonClipping) {
+          try {
+            var polys = included.map(function (area) {
+              var ring = area.points.map(function (p) { return [p.lng, p.lat]; });
+              ring.push(ring[0]);
+              return [ring];
+            });
+            latlngs = L.GeoJSON.coordsToLatLngs(window.polygonClipping.union.apply(null, polys), 2);
+          } catch (error) { /* keep the separate shapes */ }
+        }
+        areaUnion = L.polygon(latlngs);
+        areaUnion.count = included.length;
+        areaUnion.stamp = areaStamp;
+      }
+      return areaUnion;
+    }
+    var areaStamp = 0;          // bumped whenever any area changes, so the union is rebuilt
     function scheduleSearch() {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(runSearch, 400);
@@ -1752,24 +1776,28 @@
       removePreview();
     }
 
-    // dots you can drag to reshape the finished area (the red one is the starting point)
+    // dots you can drag to reshape each finished area (the red one is its starting point)
     function applyAreaStyle() {
-      if (drawnArea) { drawnArea.setStyle(areaPathStyle(areaExcluded)); }
+      areas.forEach(function (area) { area.layer.setStyle(areaPathStyle(area.excluded)); });
     }
     restyleArea = applyAreaStyle;
-    function startMenu() {
+    function areaLabel(area) {
+      return areas.length > 1 ? 'Drawn search area ' + (areas.indexOf(area) + 1) : 'Drawn search area';
+    }
+    function startMenu(area) {
       var wrap = document.createElement('div');
       wrap.className = 'areamenu';
       var title = document.createElement('strong');
-      title.textContent = 'Drawn search area';
+      title.textContent = areaLabel(area);
       var toggle = document.createElement('button');
       toggle.type = 'button';
-      toggle.textContent = areaExcluded ? 'Include in search' : 'Exclude from search';
+      toggle.textContent = area.excluded ? 'Include in search' : 'Exclude from search';
       toggle.addEventListener('click', function () {
-        areaExcluded = !areaExcluded;
+        area.excluded = !area.excluded;
+        areaStamp += 1;
         applyAreaStyle();
         map.closePopup();
-        setMessage(areaExcluded ? 'The drawing is kept on the map but ignored by the search. Click the red dot to include it again.' : 'The drawing is included in the search again.');
+        setMessage(area.excluded ? 'This drawing is kept on the map but ignored by the search. Click its red dot to include it again.' : 'This drawing is included in the search again.');
         scheduleSearch();
       });
       var remove = document.createElement('button');
@@ -1777,8 +1805,8 @@
       remove.textContent = 'Delete drawing';
       remove.addEventListener('click', function () {
         map.closePopup();
-        clearArea();
-        setMessage('Drawing deleted.');
+        removeArea(area);
+        setMessage(areas.length ? 'Drawing deleted. The other drawings are still in the search.' : 'Drawing deleted.');
         scheduleSearch();
       });
       wrap.appendChild(title);
@@ -1788,57 +1816,70 @@
     }
     function rebuildMidpoints() {
       midLayer.clearLayers();
-      areaPoints.forEach(function (point, index) {
-        var next = areaPoints[(index + 1) % areaPoints.length];
-        var middle = L.latLng((point.lat + next.lat) / 2, (point.lng + next.lng) / 2);
-        var mid = L.marker(middle, { icon: L.divIcon({ className: 'mid', iconSize: [10, 10] }), keyboard: false, title: 'Click to add a corner here' });
-        mid.on('click', function () {
-          areaPoints.splice(index + 1, 0, middle);
-          refreshArea(false);
+      areas.forEach(function (area) {
+        area.points.forEach(function (point, index) {
+          var next = area.points[(index + 1) % area.points.length];
+          var middle = L.latLng((point.lat + next.lat) / 2, (point.lng + next.lng) / 2);
+          var mid = L.marker(middle, { icon: L.divIcon({ className: 'mid', iconSize: [10, 10] }), keyboard: false, title: 'Click to add a corner here' });
+          mid.on('click', function () {
+            area.points.splice(index + 1, 0, middle);
+            refreshArea(area, false);
+          });
+          midLayer.addLayer(mid);
         });
-        midLayer.addLayer(mid);
       });
     }
     function rebuildVertices() {
       vertexLayer.clearLayers();
-      areaPoints.forEach(function (point, index) {
-        var isStart = index === 0;
-        var vertex = L.marker(point, { draggable: true, icon: L.divIcon({ className: isStart ? 'vtx start' : 'vtx', iconSize: isStart ? [16, 16] : [14, 14] }), keyboard: false,
-          zIndexOffset: isStart ? 1100 : 1000, title: isStart ? 'Starting point. Click for options, or drag to move.' : 'Drag to move. Double-click to remove.' });
-        vertex.on('drag', function () {
-          areaPoints[index] = vertex.getLatLng();
-          drawnArea.setLatLngs(areaPoints);
-          rebuildMidpoints();
+      areas.forEach(function (area) {
+        area.points.forEach(function (point, index) {
+          var isStart = index === 0;
+          var vertex = L.marker(point, { draggable: true, icon: L.divIcon({ className: isStart ? 'vtx start' : 'vtx', iconSize: isStart ? [16, 16] : [14, 14] }), keyboard: false,
+            zIndexOffset: isStart ? 1100 : 1000, title: isStart ? 'Starting point. Click for options, or drag to move.' : 'Drag to move. Double-click to remove.' });
+          vertex.on('drag', function () {
+            area.points[index] = vertex.getLatLng();
+            area.layer.setLatLngs(area.points);
+            areaStamp += 1;
+            rebuildMidpoints();
+          });
+          vertex.on('dragend', scheduleSearch);
+          function removeCorner() {
+            if (area.points.length <= 3) { setMessage('A search area needs at least 3 corners.'); return; }
+            area.points.splice(index, 1);
+            refreshArea(area, true);
+          }
+          vertex.on('contextmenu', removeCorner);
+          if (isStart) { vertex.bindPopup(function () { return startMenu(area); }, { closeButton: true }); } else { vertex.on('dblclick', removeCorner); }
+          vertexLayer.addLayer(vertex);
         });
-        vertex.on('dragend', scheduleSearch);
-        function removeCorner() {
-          if (areaPoints.length <= 3) { setMessage('A search area needs at least 3 corners.'); return; }
-          areaPoints.splice(index, 1);
-          refreshArea(true);
-        }
-        vertex.on('contextmenu', removeCorner);
-        if (isStart) { vertex.bindPopup(startMenu, { closeButton: true }); } else { vertex.on('dblclick', removeCorner); }
-        vertexLayer.addLayer(vertex);
       });
     }
-    function refreshArea(runAgain) {
-      if (drawnArea) { drawnArea.setLatLngs(areaPoints); } else {
-        drawnArea = L.polygon(areaPoints, Object.assign({ pane: 'boundary' }, areaPathStyle(areaExcluded))).addTo(map);
+    function refreshArea(area, runAgain) {
+      if (area.layer) { area.layer.setLatLngs(area.points); } else {
+        area.layer = L.polygon(area.points, Object.assign({ pane: 'boundary' }, areaPathStyle(area.excluded))).addTo(map);
       }
+      areaStamp += 1;
       rebuildVertices();
       rebuildMidpoints();
       if (runAgain) { scheduleSearch(); }
     }
+    function removeArea(area) {
+      if (area.layer) { map.removeLayer(area.layer); }
+      areas = areas.filter(function (other) { return other !== area; });
+      areaStamp += 1;
+      rebuildVertices();
+      rebuildMidpoints();
+    }
+    // Removes every drawing (the Clear button).
     function clearArea() {
-      if (drawnArea) { map.removeLayer(drawnArea); drawnArea = null; }
-      areaPoints = [];
-      areaExcluded = false;
+      areas.forEach(function (area) { if (area.layer) { map.removeLayer(area.layer); } });
+      areas = [];
+      areaStamp += 1;
       vertexLayer.clearLayers();
       midLayer.clearLayers();
     }
     function startDrawing(mode) {
-      clearArea();
-      drawing = true;
+      drawing = true;   // earlier drawings stay: each new one is added to the search
       drawMode = mode;
       drawPoints = [];
       map.closePopup();
@@ -1860,11 +1901,11 @@
         setMessage('A search area needs at least 3 corners. Press Draw lines or Pencil to try again.');
         return;
       }
-      areaPoints = drawPoints.slice();
-      areaExcluded = false;
+      var area = { points: drawPoints.slice(), layer: null, excluded: false };
+      areas.push(area);
       stopDrawing();
-      refreshArea(false);
-      setMessage(AREA_HINT);
+      refreshArea(area, false);
+      setMessage(areas.length > 1 ? 'Search area added (' + areas.length + ' drawn). ' + AREA_HINT.replace('Search area set. ', '') : AREA_HINT);
       if (input.value.trim()) { runSearch(); }
     }
 
@@ -2657,7 +2698,7 @@
     '<li>What you searched for shows in orange. The rest of a selected or named township turns gray, and everything outside it shows the plain map. Hover over a result in the list to see it in darker orange; click it to zoom there.</li></ul>' +
     '<h3>Pick where to search</h3><ul>' +
     '<li>Click townships on the map to select them (blue), or the whole county when zoomed all the way out. Click again to unselect.</li>' +
-    '<li>Draw an area: click corners and click the starting point to close it, or use the pencil and draw around it. Then type what to look for: only the matches inside your area turn orange, and the rest of the area turns gray. Drag corners to adjust, double-click one to remove it, and click the red starting dot to set the drawing aside or delete it.</li></ul>' +
+    '<li>Draw an area: click corners and click the starting point to close it, or use the pencil and draw around it. Draw as many areas as you like; each new one is added. Then type what to look for: only the matches inside your areas turn orange, and the rest of each area turns gray. Drag corners to adjust, double-click one to remove it, and click the red starting dot to set the drawing aside or delete it.</li></ul>' +
     '<p class="helpfoot">Owner, parcel, zoning and flood information comes live from Bucks County and FEMA. The charts of uses are summaries of each township\'s ordinance: confirm with the township before relying on them. For reference only: not a survey, title search, official zoning determination or flood determination.</p>';
   var helpControl = L.control({ position: 'topleft' });
   helpControl.onAdd = function () {
