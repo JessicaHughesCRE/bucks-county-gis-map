@@ -170,6 +170,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<script src="https://unpkg.com/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js"></script>
 <script src="county-config.js"></script>
 <script>
 (function () {
@@ -316,6 +317,7 @@
     refreshZoningColors();
     if (name === 'results' && townshipLayer) { townshipLayer.setStyle(townshipStyle); }
     if (name === 'results' && countyLayer) { countyLayer.setStyle(countyStyle); }
+    if (name === 'results') { restyleArea(); }
   }
   function zoningDimmed(feature) {
     if (focus.parcel || focus.results) { return true; }
@@ -358,6 +360,7 @@
     return { color: '#000000', weight: 3, fill: false, interactive: false };
   }
   var countySelected = false;  // true when the whole county is selected for the search
+  var restyleArea = function () {};   // set by the search box: redraws the drawn search area (gray while results show)
   var countyLayer = null;
   function countyStyle() {
     if (countySelected) {
@@ -1574,6 +1577,7 @@
     var resultsBox = box.querySelector('.results');
 
     var IDLE_HINT = 'Type a zoning name or type, such as commercial or industrial, a use, such as restaurant or daycare, an address starting with the house number, such as 55 E Court St, owner and a name, such as owner Smith, a ZIP code or a school district. Add a ZIP code or school district to a word, address or owner to search only there. When zoomed out, click townships on the map, or the whole county when fully zoomed out, to search only those.';
+    var AREA_HINT = 'Search area set. Type a zoning type, a use or anything else to search inside it. Drag the dots to adjust it, click a small circle to add a corner, or click the red starting dot to delete the drawing or exclude it from the search.';
     function setMessage(text) { message.textContent = text; }
     function hasSelection() { return Object.keys(selected).length > 0; }
     function activeArea() { return (drawnArea && !areaExcluded) ? drawnArea : null; }
@@ -1697,10 +1701,11 @@
     }
 
     // ----- drawing a search area -----
+    // Like a selected township: outlined until you search, then gray inside under the orange results.
     function areaPathStyle(excluded) {
-      return excluded
-        ? { color: '#6b7280', weight: 2, dashArray: '2 6', fillColor: '#6b7280', fillOpacity: 0.03, interactive: false }
-        : { color: AREA_COLOR, weight: 2, dashArray: '6 4', fillColor: AREA_COLOR, fillOpacity: 0.08, interactive: false };
+      if (excluded) { return { color: '#6b7280', weight: 2, dashArray: '2 6', fillColor: '#6b7280', fillOpacity: 0.03, interactive: false }; }
+      if (focus.results) { return { color: AREA_COLOR, weight: 2.5, dashArray: '6 4', fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false }; }
+      return { color: AREA_COLOR, weight: 2, dashArray: '6 4', fillColor: AREA_COLOR, fillOpacity: 0.08, interactive: false };
     }
     function redrawDrawing() {
       if (drawLine) { map.removeLayer(drawLine); drawLine = null; }
@@ -1751,6 +1756,7 @@
     function applyAreaStyle() {
       if (drawnArea) { drawnArea.setStyle(areaPathStyle(areaExcluded)); }
     }
+    restyleArea = applyAreaStyle;
     function startMenu() {
       var wrap = document.createElement('div');
       wrap.className = 'areamenu';
@@ -1817,7 +1823,7 @@
     }
     function refreshArea(runAgain) {
       if (drawnArea) { drawnArea.setLatLngs(areaPoints); } else {
-        drawnArea = L.polygon(areaPoints, Object.assign({ pane: 'results' }, areaPathStyle(areaExcluded))).addTo(map);
+        drawnArea = L.polygon(areaPoints, Object.assign({ pane: 'boundary' }, areaPathStyle(areaExcluded))).addTo(map);
       }
       rebuildVertices();
       rebuildMidpoints();
@@ -1858,8 +1864,8 @@
       areaExcluded = false;
       stopDrawing();
       refreshArea(false);
-      setMessage('Search area set. Drag the dots to adjust it, click a small circle to add a corner, or click the red starting dot to delete the drawing or exclude it from the search.');
-      runSearch();
+      setMessage(AREA_HINT);
+      if (input.value.trim()) { runSearch(); }
     }
 
     // pencil (freehand) drawing
@@ -2286,6 +2292,46 @@
       return inside;
     }
 
+    // Rough area of GeoJSON polygon rings, in square degrees scaled for latitude: only ever used as a ratio.
+    function ringsArea(polys) {
+      var total = 0;
+      polys.forEach(function (poly) {
+        poly.forEach(function (ring, i) {
+          var a = 0;
+          for (var k = 0, n = ring.length; k < n - 1; k += 1) {
+            var c = Math.cos(ring[k][1] * Math.PI / 180);
+            a += ring[k][0] * c * ring[k + 1][1] - ring[k + 1][0] * c * ring[k][1];
+          }
+          total += (i === 0 ? 1 : -1) * Math.abs(a / 2);
+        });
+      });
+      return total;
+    }
+    // Cuts each result to the drawn area. Without the clipping add-on (or if it fails), the whole districts show.
+    function clipToArea(entries, areaLayer) {
+      if (!window.polygonClipping) { return entries; }
+      try {
+        var areaGeom = areaLayer.toGeoJSON().geometry;
+        var areaPolys = areaGeom.type === 'Polygon' ? [areaGeom.coordinates] : areaGeom.coordinates;
+        return entries.filter(function (entry) {
+          var whole = 0, inside = 0;
+          entry.layers = entry.layers.filter(function (layer) {
+            var geom = layer.toGeoJSON().geometry;
+            var polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
+            var cut = window.polygonClipping.intersection(polys, areaPolys);
+            whole += ringsArea(polys);
+            inside += ringsArea(cut);
+            if (!cut.length) { resultsLayer.removeLayer(layer); return false; }
+            layer.setLatLngs(L.GeoJSON.coordsToLatLngs(cut, 2));
+            return true;
+          });
+          entry.areaShare = whole > 0 ? Math.min(1, inside / whole) : 1;
+          return entry.layers.length > 0;
+        });
+      } catch (error) {
+        return entries;
+      }
+    }
     function runSearch() {
       clearResults();
       // A ZIP code in the search limits it to that ZIP: look up its outline first, then search.
@@ -2305,6 +2351,13 @@
       var area = activeArea() || zipLayer;
       var areaName = activeArea() ? 'inside your area' : (zipLayer ? 'in ' + placeLabel : '');
       var queryWords = tokenize(parts.rest).filter(function (word) { return STOP_WORDS.indexOf(word) < 0; });
+      // A drawn area works like selected townships: nothing is searched until something is typed.
+      if (!input.value.trim() && activeArea()) {
+        clearTimeout(searchTimer);
+        clearResults();
+        setMessage(AREA_HINT);
+        return;
+      }
       if (!queryWords.length && !hasSelection() && !area && !countyMode) {
         setMessage('Type a word, click townships or the whole county on the map, or draw an area first. ' + IDLE_HINT);
         return;
@@ -2389,6 +2442,9 @@
           }
         }).addTo(map);
 
+        // A drawn area: show only the part of each district inside it, and count its acres there.
+        if (activeArea()) { entries = clipToArea(entries, activeArea()); }
+
         // In a ZIP search, leave out districts that only touch the ZIP's edge, and count the acres inside it.
         var zipMode = zipLayer && !activeArea();
         if (zipMode) {
@@ -2448,6 +2504,7 @@
           row.innerHTML = '<strong>' + esc(entry.abbr) + '</strong> ' + esc(entry.name) + '<br><small>' + esc(entry.muni) +
             (entry.gen ? ' - ' + esc(entry.gen) : '') + ' - ' +
             (zipMode && entry.zipShare < 0.97 ? 'about ' + Math.max(1, Math.round(entry.acres * entry.zipShare)) + ' of ' + Math.round(entry.acres) + ' acres in this ' + (zipCode.indexOf('sd:') === 0 ? 'district' : 'ZIP')
+             : entry.areaShare !== undefined && entry.areaShare < 0.97 ? 'about ' + Math.max(1, Math.round(entry.acres * entry.areaShare)) + ' of ' + Math.round(entry.acres) + ' acres in your area'
                                               : Math.round(entry.acres) + ' acres') + '</small>' +
             (entry.useInfo && entry.useInfo.lines ? entry.useInfo.lines.map(function (line) { return '<span class="usehit">' + esc(line) + '</span>'; }).join('')
               : entry.useInfo && entry.useInfo.guess ? '<span class="usehit guess">Best guess from the district name (no chart yet)</span>' : '');
@@ -2600,7 +2657,7 @@
     '<li>What you searched for shows in orange. The rest of a selected or named township turns gray, and everything outside it shows the plain map. Hover over a result in the list to see it in darker orange; click it to zoom there.</li></ul>' +
     '<h3>Pick where to search</h3><ul>' +
     '<li>Click townships on the map to select them (blue), or the whole county when zoomed all the way out. Click again to unselect.</li>' +
-    '<li>Draw an area: click corners and click the starting point to close it, or use the pencil and draw around it. Drag corners to adjust, double-click one to remove it, and click the red starting dot to set the drawing aside or delete it.</li></ul>' +
+    '<li>Draw an area: click corners and click the starting point to close it, or use the pencil and draw around it. Then type what to look for: only the matches inside your area turn orange, and the rest of the area turns gray. Drag corners to adjust, double-click one to remove it, and click the red starting dot to set the drawing aside or delete it.</li></ul>' +
     '<p class="helpfoot">Owner, parcel, zoning and flood information comes live from Bucks County and FEMA. The charts of uses are summaries of each township\'s ordinance: confirm with the township before relying on them. For reference only: not a survey, title search, official zoning determination or flood determination.</p>';
   var helpControl = L.control({ position: 'topleft' });
   helpControl.onAdd = function () {
