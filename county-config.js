@@ -100,9 +100,7 @@ window.COUNTY_CONFIG = {
       info: [['Park or open space', 'Park_Name_']] },
     { label: 'Steep slopes', match: 'Steep Slopes', minZoom: 13, fillOpacity: 0.45, width: 0,
       colorField: 'SlopeCode', colors: { '2': ['#facc15', '8-15%'], '3': ['#f97316', '15-25%'], '4': ['#b91c1c', '25% or more'] },
-      info: [['Steep slope (percent)', 'SlopePerce']] },
-    { label: 'Proposed developments', match: 'Proposed Developments', color: '#db2777', fillOpacity: 0.25, dashed: true,
-      info: [['Proposed development', 'Proposal'], ['Applicant', 'Applicant'], ['Review stage', 'SubLevel'], ['Year', 'Year'], ['County review letter', 'ReviewLett']] }
+      info: [['Steep slope (percent)', 'SlopePerce']] }
   ],
 
   // The Census layer for the township and borough outlines. In most of the Northeast and Midwest this is
