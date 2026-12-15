@@ -203,6 +203,44 @@
   }
   function hideStatus() { statusBox.hidden = true; }
 
+  // The drawn zoning and parcel shapes need only their ID and the fields used to color them: clicking a parcel asks
+  // the county for the full details separately. Asking for less makes each download from the county smaller.
+  // Falls back to every field ('*') if the county's layer list does not name its ID field.
+  function slimFields(layer, names) {
+    var fields = (layer && layer.fields) || [];
+    var oid = layer && layer.objectIdField;
+    fields.forEach(function (field) { if (!oid && field.type === 'esriFieldTypeOID') { oid = field.name; } });
+    if (!oid || !fields.length) { return ['*']; }
+    var have = {};
+    fields.forEach(function (field) { have[field.name] = true; });
+    var wanted = names.filter(function (name) { return name && have[name]; });
+    if (wanted.length < names.filter(Boolean).length) { return ['*']; }
+    return [oid].concat(wanted);
+  }
+
+  // When the county's map service is slow, say so, so people know the map is waiting on the county, not broken.
+  var SLOW_TEXT = 'Waiting for the county\'s map service, which is slow right now. Zoning colors and parcel lines will fill in when it answers.';
+  var slowTimer = null, slowShown = false, slowLoading = 0;
+  function slowStart() {
+    slowLoading += 1;
+    if (slowTimer || slowShown) { return; }
+    slowTimer = setTimeout(function () {
+      slowTimer = null;
+      if (slowLoading > 0 && statusBox.hidden) { showStatus(SLOW_TEXT, false); slowShown = true; }
+    }, 6000);
+  }
+  function slowEnd() {
+    slowLoading = Math.max(0, slowLoading - 1);
+    if (slowLoading > 0) { return; }
+    if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+    if (slowShown && statusBox.textContent === SLOW_TEXT) { hideStatus(); }
+    slowShown = false;
+  }
+  function watchSlow(layer) {
+    layer.on('loading', slowStart);
+    layer.on('load', slowEnd);
+  }
+
   // ---------- Base maps (free) ----------
   var map = L.map('map', { preferCanvas: true, center: CFG.center, zoom: CFG.zoom || 10, minZoom: CFG.minZoom || 9 });
 
@@ -1196,9 +1234,11 @@
   }
 
   // ---------- Find the county layers by name, then draw them ----------
+  slowStart();
   fetch(BASE + '/layers?f=pjson')
     .then(function (response) { return response.json(); })
     .then(function (data) {
+      slowEnd();
       var layers = data.layers || [];
       function find(test) {
         for (var i = 0; i < layers.length; i++) { if (test(layers[i].name)) { return layers[i]; } }
@@ -1226,8 +1266,10 @@
         layerIds.zoning = zoning.id;
         var zoningLayer = L.esri.featureLayer({
           url: BASE + '/' + zoning.id, pane: 'dataPane', style: zoningStyle,
-          minZoom: ZONING_MIN_ZOOM, simplifyFactor: 0.5, precision: 5
+          minZoom: ZONING_MIN_ZOOM, simplifyFactor: 0.5, precision: 5,
+          fields: slimFields(zoning, [Z.municipality, Z.district])
         }).addTo(map);
+        watchSlow(zoningLayer);
         zoningLayerRef = zoningLayer;
         map.on('zoomend', refreshZoningColors);
         overlays['Zoning colors'] = zoningLayer;
@@ -1237,8 +1279,10 @@
         layerIds.parcel = parcels.id;
         overlays['Parcels'] = L.esri.featureLayer({
           url: BASE + '/' + parcels.id, pane: 'dataPane', style: parcelStyle,
-          minZoom: PARCEL_MIN_ZOOM, simplifyFactor: 0.2, precision: 6
+          minZoom: PARCEL_MIN_ZOOM, simplifyFactor: 0.2, precision: 6,
+          fields: slimFields(parcels, [])
         }).addTo(map);
+        watchSlow(overlays['Parcels']);
       }
       Object.keys(overlays).forEach(function (name) { layerControl.addOverlay(overlays[name], name); });
       addExtraLayers(find, matcher);
@@ -1246,6 +1290,7 @@
       openParcelFromHash();
     })
     .catch(function () {
+      slowEnd();
       showStatus('Could not reach the county map service. Check your internet connection, then reload the page.', true);
     });
 
