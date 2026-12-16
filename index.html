@@ -439,6 +439,10 @@
     // Search results showing: the selected or named townships (or all, with the whole county selected) turn gray
     // under the orange results; every other township shows the plain map. This layer sits under the results.
     if (focus.results) {
+      // With parcels in orange, only the gray shows: no blue outline over the township.
+      if ((chosen || countySelected) && parcelResults) {
+        return { color: '#9ca3af', weight: 1, fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false };
+      }
       if (chosen || countySelected) {
         return { color: '#1d6fd8', weight: 4, fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false };
       }
@@ -450,11 +454,13 @@
     return { color: '#000000', weight: 3, fill: false, interactive: false };
   }
   var countySelected = false;  // true when the whole county is selected for the search
+  var parcelResults = false;   // true while the results are parcels (not zoning districts)
   var restyleArea = function () {};
   var grayMaskOn = false;      // true while a gray layer with the results cut out shades the selection   // set by the search box: redraws the drawn search area (gray while results show)
   var countyLayer = null;
   function countyStyle() {
     if (countySelected) {
+      if (focus.results && parcelResults) { return { color: '#9ca3af', weight: 1, fill: false, interactive: false }; }
       return { color: '#1d6fd8', weight: 4, fill: !focus.results, fillColor: '#1d6fd8', fillOpacity: 0.15, interactive: false };
     }
     return { color: '#000000', weight: 4, fill: false, interactive: false };
@@ -2489,6 +2495,7 @@
       if (resultsLayer) { map.removeLayer(resultsLayer); resultsLayer = null; }
       if (grayMask) { map.removeLayer(grayMask); grayMask = null; }
       grayMaskOn = false;
+      parcelResults = false;
       resultsBox.innerHTML = '';
       setFocus('results', false);
       setTypedTowns(null);
@@ -2573,6 +2580,7 @@
     // Lists parcels found by address or owner, outlines them on the map, and opens the parcel when there is only one.
     function showParcelHits(hits, text) {
       var layers = [];
+      parcelResults = true;
       setFocus('results', true);
       resultsLayer = L.geoJSON({ type: 'FeatureCollection', features: hits.map(function (hit) { return hit.feature; }) },
         { pane: 'results', style: highlightStyle }).addTo(map);
