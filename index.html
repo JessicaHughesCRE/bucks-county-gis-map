@@ -37,6 +37,8 @@
   .sp label.check[hidden] { display: none; }
   .sp input[type=text]:disabled { background: #e5e8ec; color: #8a96a3; border-color: #cfd6dd; cursor: not-allowed; }
   .sp .bldfield.locked label { color: #8a96a3; }
+  .sp .bldtown { align-self: end; padding-bottom: 6px; }
+  .sp .bldtown input:disabled { cursor: not-allowed; }
   .sp .bldlock { margin: 0; padding: 6px 10px; background: #fff4d6; border: 1px solid #e6d29a; border-radius: 3px; color: #5a4300; font-size: 0.85rem; }
   .sp .bldlock[hidden] { display: none; }
   .sp .tagbox { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 4px; border: 1px solid #b8c4d0; border-radius: 3px; background: #fff; cursor: text; }
@@ -1763,7 +1765,7 @@
       spec.codes.forEach(function (code) { addChip('District ' + code, function () { dropChoice('codes', code); }, 'term'); });
       spec.uses.forEach(function (use) { addChip('Use: ' + use, function () { dropChoice('uses', use); }, 'term'); });
       if (spec.lot) { addChip('Lot ' + spec.lot.phrase.replace(/^of /, ''), function () { dropChoice('lot'); }, 'term'); }
-      if (spec.building) { addChip('Building value ' + spec.building.phrase, function () { dropChoice('building'); }, 'term'); }
+      if (spec.building) { addChip('Building value ' + spec.building.phrase + (spec.building.withTownship ? ', with township land' : ''), function () { dropChoice('building'); }, 'term'); }
     }
     function anyChoice() { return zoningAsked() || parcelAsked() || spec.zips.length > 0 || spec.schools.length > 0; }
     // Takes one choice off the search (and the search page), then searches again with the rest.
@@ -1842,8 +1844,9 @@
           '<div class="spgrid"><div class="spfield"><label for="sp-owner">Owner name</label><input type="text" id="sp-owner" name="owner" placeholder="e.g. Smith, or a business name"></div>' +
             '<div class="spfield bldfield"><label for="sp-bldmin">Assessed building value: minimum</label><input type="text" id="sp-bldmin" name="bldmin" inputmode="decimal" placeholder="e.g. $20,000" disabled></div>' +
             '<div class="spfield bldfield"><label for="sp-bldmax">Assessed building value: maximum</label><input type="text" id="sp-bldmax" name="bldmax" inputmode="decimal" placeholder="no limit" disabled></div>' +
+            '<div class="spfield bldfield bldtown"><label class="check"><input type="checkbox" name="bldtown" disabled> Include township owned land</label></div>' +
             '<p class="bldlock spwide">To search by building value, first select at least one township or borough in the Location section above (or click one on the map).</p>' +
-            '<p class="sphint spwide">The building value is the county\'s tax assessment, the same number shown as Assessed building value in a parcel\'s Owner info. It is not market value: Bucks County still uses 1972 values, so it is usually a small fraction of today\'s price. A value of 0 means no building on record. Land owned by homeowners or condominium associations (HOA and COA common areas) is left out.</p>' +
+            '<p class="sphint spwide">The building value is the county\'s tax assessment, the same number shown as Assessed building value in a parcel\'s Owner info. It is not market value: Bucks County still uses 1972 values, so it is usually a small fraction of today\'s price. A value of 0 means no building on record. Land owned by homeowners or condominium associations (HOA and COA common areas) is left out, and so is township and borough owned land unless you check Include township owned land.</p>' +
           '</div></section>' +
         '<div class="spbar"><button type="button" class="spclear">Clear</button><span class="spmsg"></span><button type="button" class="spmap">Map without searching</button><button type="submit" class="primary spgo">Search</button></div>' +
         '</form>';
@@ -2065,7 +2068,7 @@
         var bMin = bMinText ? money(bMinText) : null, bMax = bMaxText ? money(bMaxText) : null;
         if ((bMinText && !(bMin >= 0)) || (bMaxText && !(bMax >= 0))) { return { error: 'Type the building value as a number, like 20000 or $20,000.' }; }
         if (bMin != null && bMax != null && bMin > bMax) { var bSwap = bMin; bMin = bMax; bMax = bSwap; }
-        next.building = { min: bMin, max: bMax,
+        next.building = { min: bMin, max: bMax, withTownship: pageField('bldtown').checked,
           phrase: bMin != null && bMax != null ? (bMin === bMax ? dollars(bMin) : dollars(bMin) + ' to ' + dollars(bMax)) : bMin != null ? dollars(bMin) + ' or more' : bMax === 0 ? '$0 (no building on record)' : dollars(bMax) + ' or less' };
       }
       return { spec: next };
@@ -2081,7 +2084,7 @@
       tagFields.codes.set(spec.codes);
       tagFields.uses.set(spec.uses);
       if (!spec.lot) { pageField('lotmin').value = ''; pageField('lotmax').value = ''; }
-      if (!spec.building) { pageField('bldmin').value = ''; pageField('bldmax').value = ''; }
+      if (!spec.building) { pageField('bldmin').value = ''; pageField('bldmax').value = ''; pageField('bldtown').checked = false; }
       syncTownBoxes();
     }
     function syncTownBoxes() {
@@ -2101,6 +2104,8 @@
         box.disabled = locked;
         if (locked) { box.value = ''; }
       });
+      pageField('bldtown').disabled = locked;
+      if (locked) { pageField('bldtown').checked = false; }
       Array.prototype.forEach.call(page.querySelectorAll('.bldfield'), function (field) { field.classList.toggle('locked', locked); });
       page.querySelector('.bldlock').hidden = !locked;
       if (locked && spec.building) { spec.building = null; buildingDropped = true; renderChips(); }
@@ -2733,6 +2738,12 @@
             parts.push('(' + P.owner + ' IS NULL OR NOT (' + ASSOCIATION_OWNERS.map(function (pattern) {
               return 'UPPER(' + P.owner + ') LIKE ' + sqlText(pattern);
             }).join(' OR ') + '))');
+            // And township and borough land, unless "Include township owned land" is checked.
+            if (!spec.building.withTownship) {
+              var like = function (pattern) { return 'UPPER(' + P.owner + ') LIKE ' + sqlText(pattern); };
+              parts.push('(' + P.owner + ' IS NULL OR NOT ((' + MUNICIPAL_OWNERS.map(like).join(' OR ') + ') AND NOT (' +
+                NOT_MUNICIPAL.map(like).join(' OR ') + ')))');
+            }
           }
         }
         if (munis) { parts.push(P.municipality + ' IN (' + munis.map(sqlText).join(',') + ')'); }
@@ -2814,6 +2825,7 @@
           if (size) { extra.push(lotFormat(size.acres) + (size.deed ? ' (deed)' : ' (size on the map; no deed area on record)')); }
           if (spec.building && P.buildingValue) {
             if (isAssociationOwner(p[P.owner])) { return; }
+            if (!spec.building.withTownship && isMunicipalOwner(p[P.owner])) { return; }
             var value = Number(p[P.buildingValue]);
             if (!isFinite(value) || (spec.building.min != null && value < spec.building.min) || (spec.building.max != null && value > spec.building.max)) { return; }
             extra.push('building assessed at ' + dollars(value));
@@ -2876,6 +2888,28 @@
       return pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*');
     }).join('|') + ')$');
     function isAssociationOwner(name) { return ASSOCIATION_RE.test(String(name || '').toUpperCase()); }
+    // How the county writes land owned by a township or borough, its supervisors or its municipal (water and sewer)
+    // authorities: "WARRINGTON TOWNSHIP", "WARRINGTON TWP SUPERVISORS", "TOWNSHIP OF WARMINSTER", "BORO OF BRISTOL",
+    // "BUCKINGHAM, TWP", "DOYLESTOWN TWP MUN AUTH", "HILLTOWN TWP WATER&SEWER AUTH". Left out of building value searches
+    // unless "Include township owned land" is checked. School districts, churches, clubs, businesses
+    // ("NP FALLS TOWNSHIP INDUSTRIAL LLC") and names like Scarborough do not match.
+    var MUNICIPAL_OWNERS = ['TOWNSHIP OF %', 'TWP OF %', 'BOROUGH OF %', 'BORO OF %', 'BOROUGH %', 'BORO COUNCIL%', '%TOWN COUNCIL%',
+      '% TOWNSHIP', '% TWP', '% BOROUGH', '% BORO', '%, TWP', '%, BORO', '% TOWNSHIP SUPERVISOR%', '% TWP SUPERVISOR%',
+      '% TWP BOARD%', '% TWP BRD%', '%SUPERVISORS OF%', '% TWP AUTH%', '% BORO AUTH%', '% TWP BUCKS CO%', '%MUNICIPAL AUTH%',
+      '%MUN AUTH%', '%MUNICIPAL CORP%', '%MUNICIPAL SEWER%', '%SEWER AUTH%', '%SEWAGE%', '%WATER AUTH%', '%WATER & SEWER%',
+      '%WATER&SEWER%', '%BORO, MUNICIPAL%', '% TWP JT %'];
+    var NOT_MUNICIPAL = ['%SCHOOL%', '%SCHL%', '%CHURCH%', '%LLC%', '% INC%', '%HISTORICAL%', '%ATHLETIC%', '%CEMETERY%',
+      '%FISH%', '%SCOUT%', '%SAVINGS%', '%IND DEVT%'];
+    function likeToRe(list) {
+      return new RegExp('^(?:' + list.map(function (pattern) {
+        return pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*');
+      }).join('|') + ')$');
+    }
+    var MUNICIPAL_RE = likeToRe(MUNICIPAL_OWNERS), NOT_MUNICIPAL_RE = likeToRe(NOT_MUNICIPAL);
+    function isMunicipalOwner(name) {
+      var upper = String(name || '').toUpperCase();
+      return MUNICIPAL_RE.test(upper) && !NOT_MUNICIPAL_RE.test(upper);
+    }
     // "of 10 acres or more owned by Smith at 55 Court St", for messages.
     function describeParcels() {
       var parts = [];
@@ -3526,7 +3560,7 @@
     '<li><b>Location:</b> type the county to search all of it, or type townships and boroughs, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
     '<li><b>Zoning and uses:</b> type zoning types (<i>Commercial</i>, Enter; press List beside the box to see them all), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
     '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
-    '<li><b>Owner:</b> a last name, a full name or a business name, and the assessed building value (a minimum, a maximum or both; select at least one township first). That is the county\'s tax assessment, not market value. Building value searches leave out land owned by homeowners and condominium associations.</li>' +
+    '<li><b>Owner:</b> a last name, a full name or a business name, and the assessed building value (a minimum, a maximum or both; select at least one township first). That is the county\'s tax assessment, not market value. Building value searches leave out land owned by homeowners and condominium associations, and township and borough owned land unless Include township owned land is checked.</li>' +
     '<li>In the ZIP code, school district, district code and use boxes, type one entry and press Enter, then type the next; click a tag&#39;s &times; to remove it. Results can match any entry in a box. Between boxes, results must match every box you filled in. Zoning choices with a lot size, address or owner find the parcels inside those districts (for example, lots of 10 acres or more in Commercial districts).</li>' +
     '<li><b>Clear</b> empties every choice. <b>Map without searching</b> goes to the map without changing anything.</li></ul>' +
     '<h3>Results on the Map tab</h3><ul>' +
