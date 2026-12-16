@@ -54,8 +54,11 @@ window.COUNTY_CONFIG = {
     // blank, and those use their size on the map (Shape_Area, in Web Mercator square meters). Leave '' if none.
     lotSize: 'DEED_AREA',
     mappedArea: 'Shape_Area',
-    buildingValue: 'BUILDING_V'   // assessed building value, searched on the search page (leave '' if none)
+    buildingValue: 'BUILDING_V',  // assessed building value, searched on the search page (leave '' if none)
+    landUse: 'LAND_USE_C'         // land use code, used to leave common ground out of building value searches
   },
+  // Land use codes for common ground (HOA and condo open space), left out of building value searches.
+  commonAreaLandUse: ['2106'],
   // What the Owner info tab shows: [label, field name], in order. Empty values are skipped.
   ownerInfo: [
     ['Owner', 'OWNER1'], ['Second owner', 'OWNER2'], ['In care of', 'CARE_OF'],

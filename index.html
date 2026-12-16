@@ -441,10 +441,10 @@
     if (focus.results) {
       // With parcels in orange, only the gray shows: no blue outline over the township.
       if ((chosen || countySelected) && parcelResults) {
-        return { color: '#9ca3af', weight: 1, fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false };
+        return { color: '#9ca3af', weight: 1, fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: GRAY_OPACITY, interactive: false };
       }
       if (chosen || countySelected) {
-        return { color: '#1d6fd8', weight: 4, fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false };
+        return { color: '#1d6fd8', weight: 4, fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: GRAY_OPACITY, interactive: false };
       }
       return { color: '#000000', weight: 3, fill: false, interactive: false };
     }
@@ -455,6 +455,7 @@
   }
   var countySelected = false;  // true when the whole county is selected for the search
   var parcelResults = false;   // true while the results are parcels (not zoning districts)
+  var GRAY_OPACITY = 0.3;      // the gray over what was not found (lighter, so the map shows through)
   var restyleArea = function () {};
   var grayMaskOn = false;      // true while a gray layer with the results cut out shades the selection   // set by the search box: redraws the drawn search area (gray while results show)
   var countyLayer = null;
@@ -1852,7 +1853,7 @@
             '<div class="spfield bldfield"><label for="sp-bldmax">Assessed building value: maximum</label><input type="text" id="sp-bldmax" name="bldmax" inputmode="decimal" placeholder="no limit" disabled></div>' +
             '<div class="spfield bldfield bldtown"><label class="check"><input type="checkbox" name="bldtown" disabled> Include township owned land</label></div>' +
             '<p class="bldlock spwide">To search by building value, first select at least one township or borough in the Location section above (or click one on the map).</p>' +
-            '<p class="sphint spwide">The building value is the county\'s tax assessment, the same number shown as Assessed building value in a parcel\'s Owner info. It is not market value: Bucks County still uses 1972 values, so it is usually a small fraction of today\'s price. A value of 0 means no building on record. Land owned by homeowners or condominium associations (HOA and COA common areas) is left out, and so is township and borough owned land unless you check Include township owned land.</p>' +
+            '<p class="sphint spwide">The building value is the county\'s tax assessment, the same number shown as Assessed building value in a parcel\'s Owner info. It is not market value: Bucks County still uses 1972 values, so it is usually a small fraction of today\'s price. A value of 0 means no building on record. Homeowners and condominium association land (HOA and COA common areas, found by owner name and by the county\'s common-area land use code) is left out, and so is township and borough owned land unless you check Include township owned land.</p>' +
           '</div></section>' +
         '<div class="spbar"><button type="button" class="spclear">Clear</button><span class="spmsg"></span><button type="button" class="spmap">Map without searching</button><button type="submit" class="primary spgo">Search</button></div>' +
         '</form>';
@@ -2220,7 +2221,7 @@
     // Like a selected township: outlined until you search, then gray inside under the orange results.
     function areaPathStyle(excluded) {
       if (excluded) { return { color: '#6b7280', weight: 2, dashArray: '2 6', fillColor: '#6b7280', fillOpacity: 0.03, interactive: false }; }
-      if (focus.results) { return { color: AREA_COLOR, weight: 2.5, dashArray: '6 4', fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false }; }
+      if (focus.results) { return { color: AREA_COLOR, weight: 2.5, dashArray: '6 4', fill: !grayMaskOn, fillColor: '#9ca3af', fillOpacity: GRAY_OPACITY, interactive: false }; }
       return { color: AREA_COLOR, weight: 2, dashArray: '6 4', fillColor: AREA_COLOR, fillOpacity: 0.08, interactive: false };
     }
     function redrawDrawing() {
@@ -2747,10 +2748,14 @@
               return 'UPPER(' + P.owner + ') LIKE ' + sqlText(pattern);
             }).join(' OR ') + '))');
             // And township and borough land, unless "Include township owned land" is checked.
-            if (!spec.building.withTownship) {
-              var like = function (pattern) { return 'UPPER(' + P.owner + ') LIKE ' + sqlText(pattern); };
-              parts.push('(' + P.owner + ' IS NULL OR NOT ((' + MUNICIPAL_OWNERS.map(like).join(' OR ') + ') AND NOT (' +
-                NOT_MUNICIPAL.map(like).join(' OR ') + ')))');
+            var like = function (pattern) { return 'UPPER(' + P.owner + ') LIKE ' + sqlText(pattern); };
+            var municipalSql = '((' + MUNICIPAL_OWNERS.map(like).join(' OR ') + ') AND NOT (' + NOT_MUNICIPAL.map(like).join(' OR ') + '))';
+            if (!spec.building.withTownship) { parts.push('(' + P.owner + ' IS NULL OR NOT ' + municipalSql + ')'); }
+            // And common ground by its land use code (township common ground stays when township land is included).
+            var codes = CFG.commonAreaLandUse || [];
+            if (P.landUse && codes.length) {
+              parts.push('(' + P.landUse + ' IS NULL OR ' + P.landUse + ' NOT IN (' + codes.map(sqlText).join(',') + ')' +
+                (spec.building.withTownship ? ' OR ' + municipalSql : '') + ')');
             }
           }
         }
@@ -2768,7 +2773,7 @@
       setMessage('Looking up parcels...');
       function page(index) {
         var query = L.esri.query({ url: BASE + '/' + parcelId }).where(whereFor(plain))
-          .fields(fieldList([P.address, P.municipality, P.parcelNumber, P.owner, P.owner2, P.lotSize, P.mappedArea, spec.building ? P.buildingValue : '']))
+          .fields(fieldList([P.address, P.municipality, P.parcelNumber, P.owner, P.owner2, P.lotSize, P.mappedArea, spec.building ? P.buildingValue : '', spec.building ? P.landUse : '']))
           .limit(PAGE);
         // Simplify only by about a foot: simplifying for the current zoom (the search often runs zoomed out) turned
         // small parcels into triangles.
@@ -2832,8 +2837,10 @@
           var extra = [];
           if (size) { extra.push(lotFormat(size.acres) + (size.deed ? ' (deed)' : ' (size on the map; no deed area on record)')); }
           if (spec.building && P.buildingValue) {
+            var municipal = isMunicipalOwner(p[P.owner]);
             if (isAssociationOwner(p[P.owner])) { return; }
-            if (!spec.building.withTownship && isMunicipalOwner(p[P.owner])) { return; }
+            if (municipal && !spec.building.withTownship) { return; }
+            if (isCommonArea(p) && !municipal) { return; }
             var value = Number(p[P.buildingValue]);
             if (!isFinite(value) || (spec.building.min != null && value < spec.building.min) || (spec.building.max != null && value > spec.building.max)) { return; }
             extra.push('building assessed at ' + dollars(value));
@@ -2891,11 +2898,22 @@
     // names like "... ASSOCIATES LLC" or "... ASSOC LP" do not match.
     var ASSOCIATION_OWNERS = ['%HOMEOWNER%', '%HOME OWNER%', '%CONDO %', '%CONDOMINIUM%', '%COND ASS%', '% COM ASS%', '%COMM ASS%',
       '%COMMUNITY ASS%', '%PLANNED COM%', '%OWNERS ASS%', '%OWNERS, ASS%', '%RESIDENTS ASS%', '%TOWNHOUSE ASS%', '%TOWNHOME ASS%',
-      '%MASTER ASS%', '% HOA', '% HOA %', '% HOA,%', 'HOA %', '% COA', '% COA %', '% COA,%', 'COA %'];
+      '%MASTER ASS%', '% HOA', '% HOA %', '% HOA,%', 'HOA %', '% COA', '% COA %', '% COA,%', 'COA %',
+      // Long names are split with a comma ("LEGACY OAKS AT WARRINGTON COM, ASSN") or cut short.
+      '% COM, ASS%', '%COMM, ASS%', '%COMMUNITY, ASS%', '%COMM  ASS%', '%RESIDENTS, ASS%', '%HOMES ASS%', '%OPEN SPACE%',
+      '% COMMUNITY', '% COMMUNITY ASSOC%'];
     var ASSOCIATION_RE = new RegExp('^(?:' + ASSOCIATION_OWNERS.map(function (pattern) {
       return pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*');
     }).join('|') + ')$');
-    function isAssociationOwner(name) { return ASSOCIATION_RE.test(String(name || '').toUpperCase()); }
+    function isAssociationOwner(name) {
+      var upper = String(name || '').toUpperCase();
+      return ASSOCIATION_RE.test(upper) || ASSOCIATION_RE.test(upper.replace(/, /g, '').replace(/\s+/g, ' '));
+    }
+    // Most common ground (HOA and condo open space) has this land use code, whoever owns it: often a builder still
+    // holding a development's common ground, or a name with no association word in it.
+    function isCommonArea(p) {
+      return !!P.landUse && (CFG.commonAreaLandUse || []).indexOf(String(p[P.landUse] || '').trim()) >= 0;
+    }
     // How the county writes land owned by a township or borough, its supervisors or its municipal (water and sewer)
     // authorities: "WARRINGTON TOWNSHIP", "WARRINGTON TWP SUPERVISORS", "TOWNSHIP OF WARMINSTER", "BORO OF BRISTOL",
     // "BUCKINGHAM, TWP", "DOYLESTOWN TWP MUN AUTH", "HILLTOWN TWP WATER&SEWER AUTH". Left out of building value searches
@@ -3145,7 +3163,7 @@
         base.concat(cut).forEach(function (poly) { poly.forEach(function (ring) { points += ring.length; }); });
         if (points > 150000) { return; }
         var mask = window.polygonClipping.difference.apply(null, [base].concat(cut.map(function (poly) { return [poly]; })));
-        grayMask = L.polygon(L.GeoJSON.coordsToLatLngs(mask, 2), { pane: 'boundary', stroke: false, fill: true, fillColor: '#9ca3af', fillOpacity: 0.55, interactive: false }).addTo(map);
+        grayMask = L.polygon(L.GeoJSON.coordsToLatLngs(mask, 2), { pane: 'boundary', stroke: false, fill: true, fillColor: '#9ca3af', fillOpacity: GRAY_OPACITY, interactive: false }).addTo(map);
         grayMaskOn = true;
         if (townshipLayer) { townshipLayer.setStyle(townshipStyle); }
         restyleArea();
