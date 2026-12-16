@@ -2750,7 +2750,10 @@
       function page(index) {
         var query = L.esri.query({ url: BASE + '/' + parcelId }).where(whereFor(plain))
           .fields(fieldList([P.address, P.municipality, P.parcelNumber, P.owner, P.owner2, P.lotSize, P.mappedArea, spec.building ? P.buildingValue : '']))
-          .limit(PAGE).simplify(map, 0.5);
+          .limit(PAGE);
+        // Simplify only by about a foot: simplifying for the current zoom (the search often runs zoomed out) turned
+        // small parcels into triangles.
+        query.params.maxAllowableOffset = 0.000003;
         // Largest lots first for a lot size; otherwise by township and address, so a partial list is at least in order.
         if (lot && P.mappedArea) { query = query.orderBy(P.mappedArea, 'DESC'); }
         else { query = query.orderBy(P.municipality, 'ASC').orderBy(P.address, 'ASC'); }
@@ -3291,7 +3294,9 @@
       }).join(' OR ');
 
       setMessage('Searching...');
-      var query = L.esri.query({ url: BASE + '/' + zoningId }).where(where).fields(fieldList([Z.municipality, Z.district, Z.districtName, Z.generalType, Z.acres])).simplify(map, 0.5);
+      var query = L.esri.query({ url: BASE + '/' + zoningId }).where(where).fields(fieldList([Z.municipality, Z.district, Z.districtName, Z.generalType, Z.acres]));
+      // About 2 meters, whatever the zoom, so districts keep their shape when you zoom in on the results.
+      query.params.maxAllowableOffset = 0.00002;
       if (area) { query = query.intersects(area); }
       query.run(function (error, collection, response) {
         if (error || !collection) { setMessage('The search could not finish. Please try again in a moment.'); return; }
