@@ -24,6 +24,15 @@ window.COUNTY_CONFIG = {
   zoningLayer: { match: 'Municipal Zoning' },
   parcelLayer: { match: 'Parcels', exclude: 'Owned|Preserved' },
 
+  // A sharper aerial photo offered in the layer list (leave out for none): the Delaware Valley Regional Planning
+  // Commission's spring 2025 photos, 1 foot per pixel, served by PASDA. layers: which of the service's layers to draw.
+  aerialPhotos: {
+    url: 'https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/DVRPC2025/MapServer',
+    layers: [0],
+    label: 'Aerial photo 2025 (sharper)',
+    credit: 'Aerial photo: DVRPC 2025 (Nearmap), via PASDA'
+  },
+
   // The field names the county uses in the zoning layer.
   zoningFields: {
     municipality: 'Municipali',   // township or borough name

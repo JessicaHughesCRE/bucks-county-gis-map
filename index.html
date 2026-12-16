@@ -328,8 +328,26 @@
       maxZoom: 19
     })
   ]);
+  var baseMaps = { 'Street map': streets, 'Satellite with roads': satellite };
+  // A sharper, newer aerial photo where the county's region publishes one (county-config.js, aerialPhotos). It is drawn
+  // by its server for each view, so it loads a little slower than the satellite tiles, but it stays sharp zoomed in.
+  if (CFG.aerialPhotos && CFG.aerialPhotos.url) {
+    map.createPane('aerialPane').style.zIndex = 250;
+    map.createPane('roadsPane').style.zIndex = 260;
+    map.getPane('roadsPane').style.pointerEvents = 'none';
+    baseMaps[CFG.aerialPhotos.label || 'Aerial photo'] = L.layerGroup([
+      L.esri.dynamicMapLayer({ url: CFG.aerialPhotos.url, layers: CFG.aerialPhotos.layers, format: 'jpg', pane: 'aerialPane',
+        attribution: CFG.aerialPhotos.credit || '' }),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 20, maxNativeZoom: 19, pane: 'roadsPane'
+      })
+    ]);
+    // Let this photo zoom one step closer than the tiles go (they are stretched at that step).
+    map.setMaxZoom(20);
+    [streets].concat(satellite.getLayers()).forEach(function (layer) { layer.options.maxNativeZoom = 19; layer.options.maxZoom = 20; });
+  }
   streets.addTo(map);
-  var layerControl = L.control.layers({ 'Street map': streets, 'Satellite with roads': satellite }, {}, { collapsed: false, position: 'bottomleft' }).addTo(map);
+  var layerControl = L.control.layers(baseMaps, {}, { collapsed: false, position: 'bottomleft' }).addTo(map);
   (function () {
     var box = layerControl.getContainer();
     box.classList.add('layerbox');
@@ -1825,7 +1843,7 @@
             '<div class="spfield bldfield"><label for="sp-bldmin">Assessed building value: minimum</label><input type="text" id="sp-bldmin" name="bldmin" inputmode="decimal" placeholder="e.g. $20,000" disabled></div>' +
             '<div class="spfield bldfield"><label for="sp-bldmax">Assessed building value: maximum</label><input type="text" id="sp-bldmax" name="bldmax" inputmode="decimal" placeholder="no limit" disabled></div>' +
             '<p class="bldlock spwide">To search by building value, first select at least one township or borough in the Location section above (or click one on the map).</p>' +
-            '<p class="sphint spwide">The building value is the county\'s tax assessment, the same number shown as Assessed building value in a parcel\'s Owner info. It is not market value: Bucks County still uses 1972 values, so it is usually a small fraction of today\'s price. A value of 0 means no building on record.</p>' +
+            '<p class="sphint spwide">The building value is the county\'s tax assessment, the same number shown as Assessed building value in a parcel\'s Owner info. It is not market value: Bucks County still uses 1972 values, so it is usually a small fraction of today\'s price. A value of 0 means no building on record. Land owned by homeowners or condominium associations (HOA and COA common areas) is left out.</p>' +
           '</div></section>' +
         '<div class="spbar"><button type="button" class="spclear">Clear</button><span class="spmsg"></span><button type="button" class="spmap">Map without searching</button><button type="submit" class="primary spgo">Search</button></div>' +
         '</form>';
@@ -2710,6 +2728,12 @@
         if (spec.building && P.buildingValue) {
           if (spec.building.min != null) { parts.push(P.buildingValue + ' >= ' + spec.building.min); }
           if (spec.building.max != null) { parts.push(P.buildingValue + ' <= ' + spec.building.max); }
+          // Leave out homeowners and condominium association land (common areas, which have no building).
+          if (P.owner) {
+            parts.push('(' + P.owner + ' IS NULL OR NOT (' + ASSOCIATION_OWNERS.map(function (pattern) {
+              return 'UPPER(' + P.owner + ') LIKE ' + sqlText(pattern);
+            }).join(' OR ') + '))');
+          }
         }
         if (munis) { parts.push(P.municipality + ' IN (' + munis.map(sqlText).join(',') + ')'); }
         return parts.length ? parts.join(' AND ') : '1=1';
@@ -2786,6 +2810,7 @@
           var extra = [];
           if (size) { extra.push(lotFormat(size.acres) + (size.deed ? ' (deed)' : ' (size on the map; no deed area on record)')); }
           if (spec.building && P.buildingValue) {
+            if (isAssociationOwner(p[P.owner])) { return; }
             var value = Number(p[P.buildingValue]);
             if (!isFinite(value) || (spec.building.min != null && value < spec.building.min) || (spec.building.max != null && value > spec.building.max)) { return; }
             extra.push('building assessed at ' + dollars(value));
@@ -2838,6 +2863,16 @@
       }
       page(0);
     }
+    // How the county writes homeowners (HOA) and condominium (COA) association owners: "ORCHARD HILL HOMEOWNERS ASSN",
+    // "YARDLEY POINT CONDO ASSN", "HERITAGE CREEK COM ASSN", "WARRINGTON SPRINGS PLANNED COM ASSN" and so on. Business
+    // names like "... ASSOCIATES LLC" or "... ASSOC LP" do not match.
+    var ASSOCIATION_OWNERS = ['%HOMEOWNER%', '%HOME OWNER%', '%CONDO %', '%CONDOMINIUM%', '%COND ASS%', '% COM ASS%', '%COMM ASS%',
+      '%COMMUNITY ASS%', '%PLANNED COM%', '%OWNERS ASS%', '%OWNERS, ASS%', '%RESIDENTS ASS%', '%TOWNHOUSE ASS%', '%TOWNHOME ASS%',
+      '%MASTER ASS%', '% HOA', '% HOA %', '% HOA,%', 'HOA %', '% COA', '% COA %', '% COA,%', 'COA %'];
+    var ASSOCIATION_RE = new RegExp('^(?:' + ASSOCIATION_OWNERS.map(function (pattern) {
+      return pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*');
+    }).join('|') + ')$');
+    function isAssociationOwner(name) { return ASSOCIATION_RE.test(String(name || '').toUpperCase()); }
     // "of 10 acres or more owned by Smith at 55 Court St", for messages.
     function describeParcels() {
       var parts = [];
@@ -3474,7 +3509,7 @@
     '<h3>The map</h3><ul>' +
     '<li>Zoning districts are color-coded across Bucks County. The colors fade as you zoom in so parcel lines stay easy to see.</li>' +
     '<li>Parcel lines appear when you zoom in. Township and borough names and outlines show at every zoom.</li>' +
-    '<li>The layer list (bottom left) switches between the street map and satellite, and turns layers on and off: zoning colors, parcels, township and county outlines, FEMA flood zones, preserved farmland and open space, municipal parks and open space, and steep slopes.</li></ul>' +
+    '<li>The layer list (bottom left) switches between the street map, satellite and the sharper 2025 aerial photo (best for looking closely at a parcel; it loads a little slower), and turns layers on and off: zoning colors, parcels, township and county outlines, FEMA flood zones, preserved farmland and open space, municipal parks and open space, and steep slopes.</li></ul>' +
     '<h3>Click a parcel</h3><ul>' +
     '<li><b>Owner info:</b> owner, address, parcel number, deed area, land use, assessed values, school district and when the county last updated the record. With extra layers on, it also shows preserved land, parks or steep slopes there.</li>' +
     '<li><b>Flood zone:</b> asks FEMA and explains the zone in plain language, with a link to FEMA\'s official flood map for that address.</li>' +
@@ -3486,7 +3521,7 @@
     '<li><b>Location:</b> type the county to search all of it, or type townships and boroughs, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
     '<li><b>Zoning and uses:</b> type zoning types (<i>Commercial</i>, Enter; press List beside the box to see them all), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
     '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
-    '<li><b>Owner:</b> a last name, a full name or a business name, and the assessed building value (a minimum, a maximum or both; select at least one township first). That is the county\'s tax assessment, not market value.</li>' +
+    '<li><b>Owner:</b> a last name, a full name or a business name, and the assessed building value (a minimum, a maximum or both; select at least one township first). That is the county\'s tax assessment, not market value. Building value searches leave out land owned by homeowners and condominium associations.</li>' +
     '<li>In the ZIP code, school district, district code and use boxes, type one entry and press Enter, then type the next; click a tag&#39;s &times; to remove it. Results can match any entry in a box. Between boxes, results must match every box you filled in. Zoning choices with a lot size, address or owner find the parcels inside those districts (for example, lots of 10 acres or more in Commercial districts).</li>' +
     '<li><b>Clear</b> empties every choice. <b>Map without searching</b> goes to the map without changing anything.</li></ul>' +
     '<h3>Results on the Map tab</h3><ul>' +
