@@ -3058,12 +3058,14 @@
           done(null, fc);
         });
       }
-      if (zipLayerId != null) { query(); return; }
+      findZipLayer(function (ok) { if (ok) { query(); } else { done('The ZIP code lookup could not finish. Please try again in a moment.'); } });
+    }
+    function findZipLayer(then) {
+      if (zipLayerId != null) { then(true); return; }
       fetch(CENSUS_ZIPS + '/layers?f=json').then(function (response) { return response.json(); }).then(function (data) {
         (data.layers || []).forEach(function (layer) { if (zipLayerId == null && /ZIP Code Tabulation Areas/i.test(layer.name)) { zipLayerId = layer.id; } });
-        if (zipLayerId == null) { throw new Error('no ZIP layer'); }
-        query();
-      }).catch(function () { done('The ZIP code lookup could not finish. Please try again in a moment.'); });
+        then(zipLayerId != null);
+      }).catch(function () { then(false); });
     }
     function fetchSchool(name, done) {
       var q = L.esri.query({ url: BASE + '/' + layerIds.school }).where(CFG.schoolDistrict.field + '=' + sqlText(name)).fields([CFG.schoolDistrict.field]);
@@ -3312,6 +3314,9 @@
       renderList();
     }
     var zoningCache = {};         // parcel key -> { abbr, name } or null, once looked up
+    var zipCache = {};            // parcel key -> ZIP code ('' when none found), once looked up
+    // The town a ZIP code's mail goes to (county-config.js postalTowns), like Chalfont for 18914.
+    function townOf(zip) { return zip ? ((CFG.postalTowns || {})[zip] || '') : ''; }
 
     function parcelKey(feature) {
       var p = feature.properties || {};
@@ -3337,6 +3342,8 @@
         acres: size ? size.acres : null, building: P.buildingValue && p[P.buildingValue] != null && p[P.buildingValue] !== '' ? Number(p[P.buildingValue]) : null
       };
     }
+    function zipText(row) { return zipCache[row.key]; }
+    function townText(row) { var zip = zipCache[row.key]; return zip === undefined ? undefined : townOf(zip); }
     function zoningText(row) {
       var district = zoningCache[row.key];
       if (district === undefined) { return null; }
@@ -3376,9 +3383,11 @@
     }
     var SORTS = {
       address: function (r) { return streetSortKey(r.address); },
+      town: function (r) { return (townText(r) || '\uffff') + ' ' + streetSortKey(r.address); },
+      zip: function (r) { return (zipText(r) || '\uffff') + ' ' + streetSortKey(r.address); },
       muni: function (r) { return r.muni + ' ' + streetSortKey(r.address); },
       county: function (r) { return r.county + ' ' + r.muni; },
-      zoning: function (r) { return zoningText(r) || '~'; },
+      zoning: function (r) { return zoningText(r) || '\uffff'; },
       owner: function (r) { return r.owner; },
       acres: function (r) { return r.acres == null ? -1 : r.acres; },
       building: function (r) { return r.building == null ? -1 : r.building; },
@@ -3387,7 +3396,7 @@
     // "12 MAIN ST" sorts by street, then house number.
     function streetSortKey(address) {
       var match = /^(\d+)\S*\s+(.*)$/.exec(address || '');
-      return match ? match[2] + ' ' + ('0000000' + match[1]).slice(-7) : (address || '~');
+      return match ? match[2] + ' ' + ('0000000' + match[1]).slice(-7) : (address || '\uffff');
     }
     function sortRows() {
       var get = SORTS[list.sortKey] || SORTS.muni;
@@ -3405,7 +3414,7 @@
       if (list.page >= pages) { list.page = pages - 1; }
       var start = list.page * LIST_PAGE_SIZE;
       var shown = list.rows.slice(start, start + LIST_PAGE_SIZE);
-      var columns = [['address', 'Address'], ['muni', 'Township'], ['county', 'County'], ['zoning', 'Zoning'], ['owner', 'Owner'], ['acres', 'Lot size']]
+      var columns = [['address', 'Address'], ['town', 'Town'], ['zip', 'ZIP'], ['muni', 'Township'], ['county', 'County'], ['zoning', 'Zoning'], ['owner', 'Owner'], ['acres', 'Lot size']]
         .concat(showBuilding ? [['building', 'Building value']] : []).concat([['parcel', 'Parcel']]);
       var head = '<tr><th class="num">#</th>' + columns.map(function (column) {
         var active = list.sortKey === column[0];
@@ -3416,8 +3425,9 @@
         var zoning = zoningText(row);
         return '<tr data-index="' + (start + i) + '"><td class="num">' + (start + i + 1) + '</td>' +
           '<td><button type="button" class="open" title="Open this parcel on the map">' + esc(row.address || '(no address)') + '</button></td>' +
+          '<td class="town">' + cellText(townText(row)) + '</td><td class="zip">' + cellText(zipText(row)) + '</td>' +
           '<td>' + esc(row.muni) + '</td><td>' + esc(row.county) + '</td>' +
-          '<td>' + (zoning == null ? '<span class="pending">Looking up...</span>' : esc(zoning)) + '</td>' +
+          '<td class="zoning">' + (zoning == null ? '<span class="pending">Looking up...</span>' : esc(zoning)) + '</td>' +
           '<td>' + esc(row.owner) + '</td>' +
           '<td class="numcol">' + (row.acres == null ? '' : esc(lotFormat(row.acres))) + '</td>' +
           (showBuilding ? '<td class="numcol">' + (row.building == null || isNaN(row.building) ? '' : esc(dollars(row.building))) + '</td>' : '') +
@@ -3464,6 +3474,38 @@
         tr.querySelector('.open').addEventListener('click', function () { openRow(row); });
       });
       try { fillZoning(shown); } catch (error) { zoningBusy = false; }
+      try { fillZips(shown); } catch (error) { zipsBusy = false; }
+    }
+    function cellText(value) { return value === undefined ? '<span class="pending">Looking up...</span>' : esc(value); }
+    // The Town and ZIP columns: which Census ZIP code area each parcel on the page sits in, in one request.
+    var zipsBusy = false;
+    function fillZips(rows) {
+      var missing = rows.filter(function (row) { return zipCache[row.key] === undefined; });
+      if (!missing.length || zipsBusy) { return; }
+      zipsBusy = true;
+      findZipLayer(function (ok) {
+        if (!ok) { zipsBusy = false; missing.forEach(function (row) { zipCache[row.key] = ''; }); updateCells(); return; }
+        var points = missing.map(function (row) { row.point = row.point || pointIn(row.feature); return [row.point.lng, row.point.lat]; });
+        var query = L.esri.query({ url: CENSUS_ZIPS + '/' + zipLayerId }).fields(['ZCTA5']);
+        query.params.geometry = { points: points, spatialReference: { wkid: 4326 } };
+        query.params.geometryType = 'esriGeometryMultipoint';
+        query.params.spatialRel = 'esriSpatialRelIntersects';
+        query.params.inSR = 4326;
+        query.params.maxAllowableOffset = 0.0001;
+        query.run(function (error, fc) {
+          zipsBusy = false;
+          var shapes = (!error && fc && fc.features ? fc.features : []).map(function (feature) { return { zip: String(feature.properties.ZCTA5 || ''), layer: featureLayer(feature) }; });
+          missing.forEach(function (row) {
+            var found = '';
+            shapes.some(function (shape) {
+              if (shape.layer && shape.layer.getBounds().contains(row.point) && pointInsideLayer(shape.layer, row.point)) { found = shape.zip; return true; }
+              return false;
+            });
+            zipCache[row.key] = found;
+          });
+          updateCells();
+        });
+      });
     }
     // Opens a listed parcel on the map, with its owner and zoning details.
     function openRow(row) {
@@ -3503,13 +3545,16 @@
       });
     }
     // Updates the Zoning cells without redrawing the page (so a click in progress is not lost).
-    function renderVisibleZoning() {
+    function renderVisibleZoning() { updateCells(); }
+    function updateCells() {
       if (!resultsPage) { return; }
       Array.prototype.forEach.call(resultsPage.querySelectorAll('.rtable tbody tr'), function (tr) {
         var row = list.rows[Number(tr.getAttribute('data-index'))];
-        var cell = tr.children[4];
-        var text = row && zoningText(row);
-        if (cell && text != null) { cell.textContent = text; }
+        if (!row) { return; }
+        var zoning = zoningText(row), town = townText(row), zip = zipText(row);
+        if (zoning != null) { tr.querySelector('.zoning').textContent = zoning; }
+        if (town !== undefined) { tr.querySelector('.town').textContent = town; }
+        if (zip !== undefined) { tr.querySelector('.zip').textContent = zip; }
       });
       // Rows still unknown (the page changed while looking up) get their turn now.
       var start = list.page * LIST_PAGE_SIZE;
