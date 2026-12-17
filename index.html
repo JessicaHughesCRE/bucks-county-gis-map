@@ -1621,7 +1621,14 @@
     var districts = {};
     var selected = {};
     var dataReady = false;
-    var countyMode = false;
+    var countyMode = false;     // the whole county is searched (the county is chosen and no township is)
+    var countyChosen = false;   // the county is entered on the search page or clicked on the map
+    // The county and townships can both be entered: with townships, the search covers those townships; with only the
+    // county, all of it.
+    function applyCounty() {
+      var whole = countyChosen && !hasSelection();
+      if (whole !== countyMode) { setCountyMode(whole, true); }
+    }
     var drawMode = 'lines';     // 'lines' (click corners) or 'pencil' (freehand)
     var penDown = false;
     var drawPoints = [];        // corners while drawing
@@ -1759,7 +1766,7 @@
     // and runs the search again without it.
     function renderChips() {
       chipsBox.innerHTML = '';
-      if (countyMode) { addChip('Entire county', function () { setCountyMode(false); }); }
+      if (countyMode || countyChosen) { addChip(countyMode ? 'Entire county' : String(CFG.countyName || 'County'), function () { setCountyMode(false); }); }
       Object.keys(selected).sort().forEach(function (name) {
         addChip(String(name).trim(), function () { toggleTown(name); });
       });
@@ -1886,16 +1893,16 @@
       // township (or the whole county), and clicking on the map adds or removes its tag.
       makeTagField('towns', matchTown, {
         list: function () { return Object.keys(selected).map(function (n) { return String(n).trim(); }).sort(); },
-        add: function (name) { selected[name] = true; if (countyMode) { setCountyMode(false); } applySelectionStyle(); renderChips(); },
+        add: function (name) { selected[name] = true; applySelectionStyle(); applyCounty(); renderChips(); },
         remove: function (name) {
           Object.keys(selected).forEach(function (key) { if (String(key).trim() === name) { delete selected[key]; } });
-          applySelectionStyle(); renderChips();
+          applySelectionStyle(); applyCounty(); renderChips();
         },
         changed: syncTownBoxes
       });
       makeTagField('county', matchCounty, {
-        list: function () { return countyMode ? [String(CFG.countyName || 'Entire county')] : []; },
-        add: function () { setCountyMode(true); },
+        list: function () { return countyMode || countyChosen ? [String(CFG.countyName || 'Entire county')] : []; },
+        add: function () { countyChosen = true; applyCounty(); syncTownBoxes(); renderChips(); },
         remove: function () { setCountyMode(false); },
         changed: syncTownBoxes
       });
@@ -1921,7 +1928,7 @@
       Array.prototype.forEach.call(page.querySelectorAll('input[name=town]'), function (box) {
         box.addEventListener('change', function () {
           if (box.checked) { selected[box.value] = true; } else { delete selected[box.value]; }
-          if (box.checked && countyMode) { setCountyMode(false); }
+          applyCounty();
           applySelectionStyle();
           syncTownBoxes();
           renderChips();
@@ -1933,7 +1940,7 @@
           var box = label.querySelector('input');
           if (on) { selected[box.value] = true; } else { delete selected[box.value]; }
         });
-        if (on && countyMode) { setCountyMode(false); }
+        applyCounty();
         applySelectionStyle();
         syncTownBoxes();
         renderChips();
@@ -2169,6 +2176,7 @@
     function toggleTown(name) {
       if (selected[name]) { delete selected[name]; } else { selected[name] = true; }
       applySelectionStyle();
+      applyCounty();
       syncTownBoxes();
       renderChips();
       searchAgainIfTyped();
@@ -2190,7 +2198,10 @@
     }
 
     // ----- the whole county -----
-    function setCountyMode(on) {
+    // keepChoice: only switching between the whole county and its townships, with the county still entered.
+    function setCountyMode(on, keepChoice) {
+      if (!keepChoice) { countyChosen = on; }
+      if (countyMode === on && keepChoice) { return; }
       countyMode = on;
       countySelected = on;
       if (countyLayer) { countyLayer.setStyle(countyStyle); }
@@ -2440,7 +2451,6 @@
         clearTimeout(quickPickTimer);
         quickPickTimer = setTimeout(function () {
           if (map.getZoom() < ZONING_MIN_ZOOM) { pickCountyAt(e.latlng); return; }
-          if (countyMode) { setCountyMode(false); }
           pickTownAt(e.latlng);
         }, 300);
         return;
@@ -3583,7 +3593,7 @@
     '<li><b>Zoning:</b> the district, a button to that district\'s section of the township\'s ordinance, and a chart of every use: permitted by right, by special exception, by conditional use, depending on conditions, or not permitted, with notes on limits. Type in the filter box to find a use quickly. The chart says where it came from and when it was last checked.</li></ul>' +
     '<h3>The Search tab</h3><ul>' +
     '<li>A full page of choices, like Bright MLS. Fill in as much or as little as you like, then press <b>Search</b> to see the results on the Map tab.</li>' +
-    '<li><b>Location:</b> type the county to search all of it, or type townships and boroughs, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
+    '<li><b>Location:</b> type the county to search all of it, and type townships and boroughs to search only those, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
     '<li><b>Zoning and uses:</b> type zoning types (<i>Commercial</i>, Enter; press List beside the box to see them all), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
     '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
     '<li><b>Owner:</b> a last name, a full name or a business name, and the assessed building value (a minimum, a maximum or both; select at least one township first). That is the county\'s tax assessment, not market value. Building value searches leave out land owned by homeowners and condominium associations, and township and borough owned land unless Include township owned land is checked.</li>' +
