@@ -1,6 +1,6 @@
 {
  "_help": "Written by tools/check-zoning-links.py, run each week by the Check zoning links workflow. 'result' per municipality: ok (every link that could be tested opens), changed (an ordinance PDF is different from last week: check the page numbers), broken, or untestable (the site blocks automated checks, so only a person can check it).",
- "checked": "2026-12-15",
+ "checked": "2026-12-21",
  "municipalities": {
   "Bedminster Township": {
    "result": "ok",
