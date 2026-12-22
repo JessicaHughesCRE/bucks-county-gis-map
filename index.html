@@ -1810,6 +1810,7 @@
         addChip(String(name).trim(), function () { toggleTown(name); });
       });
       if (!searched) { return; }
+      spec.towns.forEach(function (town) { addChip('Town: ' + town, function () { dropChoice('towns', town); }, 'term'); });
       spec.zips.forEach(function (zip) { addChip('ZIP ' + zip, function () { dropChoice('zips', zip); }, 'term'); });
       spec.schools.forEach(function (name) { addChip(name + ' School District', function () { dropChoice('schools', name); }, 'term'); });
       if (spec.address) { addChip('Address: ' + spec.address, function () { dropChoice('address'); }, 'term'); }
@@ -1820,10 +1821,10 @@
       if (spec.lot) { addChip('Lot ' + spec.lot.phrase.replace(/^of /, ''), function () { dropChoice('lot'); }, 'term'); }
       if (spec.building) { addChip('Building value ' + spec.building.phrase + (spec.building.withTownship ? ', with township land' : ''), function () { dropChoice('building'); }, 'term'); }
     }
-    function anyChoice() { return zoningAsked() || parcelAsked() || spec.zips.length > 0 || spec.schools.length > 0; }
+    function anyChoice() { return zoningAsked() || parcelAsked() || spec.zips.length > 0 || spec.towns.length > 0 || spec.schools.length > 0; }
     // Takes one choice off the search (and the search page), then searches again with the rest.
     function dropChoice(kind, value) {
-      if (kind === 'zips' || kind === 'schools' || kind === 'types' || kind === 'codes' || kind === 'uses') {
+      if (kind === 'zips' || kind === 'towns' || kind === 'schools' || kind === 'types' || kind === 'codes' || kind === 'uses') {
         spec[kind] = spec[kind].filter(function (item) { return item !== value; });
       } else if (kind === 'lot' || kind === 'building') {
         spec[kind] = null;
@@ -1871,6 +1872,7 @@
                 '<div class="towns">' + townNames.map(function (name) {
                   return '<label class="check"><input type="checkbox" name="town" value="' + esc(name) + '"> ' + esc(name) + '</label>';
                 }).join('') + '</div></div></div>' +
+            '<div class="spfield"><label for="sp-ptowns">Towns <small>(mailing town; press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-ptowns" name="ptowns" placeholder="e.g. Chalfont"></div></div>' +
             '<div class="spfield"><label for="sp-zips">ZIP codes <small>(press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-zips" name="zips" placeholder="e.g. 18940"></div></div>' +
             '<div class="spfield"><label for="sp-school">School districts <small>(press Enter after each)</small></label><div class="tagbox"><input type="text" id="sp-school" name="schools" placeholder="e.g. Central Bucks"></div></div>' +
             '<div class="spfield"><label for="sp-address">Address</label><input type="text" id="sp-address" name="address" placeholder="e.g. 55 E Court St, or just Court St"></div>' +
@@ -1907,6 +1909,7 @@
       pageMsg = page.querySelector('.spmsg');
       var form = page.querySelector('form');
       form.addEventListener('submit', function (event) { event.preventDefault(); submitSearch(); });
+      makeTagField('ptowns', matchPostalTown);
       makeTagField('zips', checkZip);
       makeTagField('schools', matchSchool);
       // Zoning types: typed with Enter, or picked from the list behind the List button; both stay in step.
@@ -2098,8 +2101,23 @@
         if (pending) { return { error: pending }; }
       }
       next.zips = tagFields.zips.values.slice();
+      next.towns = tagFields.ptowns.values.slice();
       next.schools = tagFields.schools.values.slice();
       next.address = pageField('address').value.trim();
+      // Parcel addresses have no town or ZIP code, so one typed at the end of the address is searched as a town or ZIP
+      // ("55 Main St, Chalfont PA 18914").
+      var tail = /^(.*?\S)[\s,]+(?:pa\s*)?(\d{5})(?:-\d{4})?$/i.exec(next.address);
+      if (tail) { next.address = tail[1].replace(/[\s,]+(?:pa)?$/i, '').trim(); if (next.zips.indexOf(tail[2]) < 0) { next.zips.push(tail[2]); } }
+      var townNames = postalTownNames().sort(function (a, b) { return b.length - a.length; });
+      for (var t = 0; t < townNames.length; t += 1) {
+        var townRe = new RegExp('^(.*?\\S)[\\s,]+' + townNames[t].replace(/\s+/g, '\\s+') + '(?:[\\s,]+pa)?$', 'i');
+        var townMatch = townRe.exec(next.address);
+        if (townMatch && /\d/.test(townMatch[1])) {
+          next.address = townMatch[1].replace(/,\s*$/, '').trim();
+          if (next.towns.indexOf(townNames[t]) < 0) { next.towns.push(townNames[t]); }
+          break;
+        }
+      }
       next.owner = pageField('owner').value.trim();
       next.types = tagFields.types.values.slice();
       next.codes = tagFields.codes.values.slice();
@@ -2131,6 +2149,7 @@
     function writeForm() {
       if (!pageMsg) { return; }
       tagFields.zips.set(spec.zips);
+      tagFields.ptowns.set(spec.towns);
       tagFields.schools.set(spec.schools);
       pageField('address').value = spec.address;
       pageField('owner').value = spec.owner;
@@ -2192,7 +2211,7 @@
       applySelectionStyle();
       if (pageMsg) {
         page.querySelector('form').reset();
-        ['zips', 'schools', 'types', 'codes', 'uses'].forEach(function (name) { tagFields[name].set([]); });
+        ['ptowns', 'zips', 'schools', 'types', 'codes', 'uses'].forEach(function (name) { tagFields[name].set([]); });
         Array.prototype.forEach.call(page.querySelectorAll('.towns label'), function (label) { label.hidden = false; });
       }
       setCountyMode(false);
@@ -3039,11 +3058,13 @@
     }
     function placeKey(s) {
       var key = s.zips.length ? 'zip:' + s.zips.join(',') : '';
+      if (s.towns.length) { key += (key ? '|' : '') + 'town:' + s.towns.join(','); }
       if (s.schools.length) { key += (key ? '|' : '') + 'sd:' + s.schools.join(','); }
       return key;
     }
     function placeName(s) {
       var parts = [];
+      if (s.towns.length) { parts.push(s.towns.join(', ').replace(/, ([^,]*)$/, ' or $1')); }
       if (s.zips.length) { parts.push((s.zips.length === 1 ? 'ZIP ' : 'ZIP codes ') + s.zips.join(', ')); }
       if (s.schools.length) { parts.push('the ' + s.schools.join(', ').replace(/, ([^,]*)$/, ' and $1') + (s.schools.length === 1 ? ' School District' : ' School Districts')); }
       return parts.join(' and ');
@@ -3093,6 +3114,23 @@
       var zipPolys = [], schoolPolys = null;
       var steps = s.zips.map(function (zip) {
         return function (next) { fetchZip(zip, function (error, fc) { if (error) { next(error); return; } zipPolys = zipPolys.concat(polygonsOf(fc)); next(); }); };
+      });
+      // A town is the ZIP code areas whose mail goes there (some ZIP codes are post office boxes only, with no area).
+      s.towns.forEach(function (town) {
+        var townZips = townZipsOf(town).filter(function (zip) { return s.zips.indexOf(zip) < 0; });
+        var found = 0;
+        townZips.forEach(function (zip, i) {
+          steps.push(function (next) {
+            fetchZip(zip, function (error, fc) {
+              if (!error) { zipPolys = zipPolys.concat(polygonsOf(fc)); found += 1; }
+              if (i === townZips.length - 1 && !found && !s.zips.some(function (z) { return townOf(z) === town; })) {
+                next('Could not find the area for ' + town + '. Its ZIP codes may be post office boxes only. Try the township instead.');
+                return;
+              }
+              next();
+            });
+          });
+        });
       });
       s.schools.forEach(function (name) {
         steps.push(function (next) { fetchSchool(name, function (error, fc) { if (error) { next(error); return; } schoolPolys = (schoolPolys || []).concat(polygonsOf(fc)); next(); }); });
@@ -3166,6 +3204,29 @@
       if (found.length === 1) { return { name: found[0] }; }
       if (found.length > 1) { return { error: '"' + text + '" could be ' + found.sort().join(' or ') + '. Type more of the name, or add Township or Borough.' }; }
       return { error: 'No township or borough named "' + text + '". Press List to see them all.' };
+    }
+    // The mailing towns (from county-config.js postalTowns) and their ZIP codes.
+    function postalTownNames() {
+      var names = {};
+      Object.keys(CFG.postalTowns || {}).forEach(function (zip) { names[CFG.postalTowns[zip]] = true; });
+      return Object.keys(names).sort();
+    }
+    function townZipsOf(town) {
+      return Object.keys(CFG.postalTowns || {}).filter(function (zip) { return CFG.postalTowns[zip] === town; }).sort();
+    }
+    function matchPostalTown(text) {
+      var words = plainWords(text).filter(function (w) { return w !== 'pa'; });
+      if (!words.length) { return { error: '"' + text + '" is not a town name.' }; }
+      var exact = [], partial = [];
+      postalTownNames().forEach(function (name) {
+        var nameWords = plainWords(name);
+        if (nameWords.join(' ') === words.join(' ')) { exact.push(name); return; }
+        if (words.every(function (w) { return nameWords.some(function (n) { return n.indexOf(w) === 0; }); })) { partial.push(name); }
+      });
+      var found = exact.length ? exact : partial;
+      if (found.length === 1) { return { name: found[0] }; }
+      if (found.length > 1) { return { error: '"' + text + '" could be ' + found.join(' or ') + '. Type more of the name.' }; }
+      return { error: 'No mailing town named "' + text + '". For a township or borough, use the Townships and boroughs box.' };
     }
     // A county typed in its box. The box takes several, for when the map has more counties; for now it has one.
     function matchCounty(text) {
@@ -3634,7 +3695,7 @@
 
     // ----- running the search -----
     // What the last Search on the search page asked for (see readForm). The townships are in `selected`.
-    function emptySpec() { return { zips: [], schools: [], address: '', owner: '', types: [], codes: [], uses: [], lot: null, building: null }; }
+    function emptySpec() { return { towns: [], zips: [], schools: [], address: '', owner: '', types: [], codes: [], uses: [], lot: null, building: null }; }
     function dollars(value) { return '$' + Math.round(value).toLocaleString('en-US'); }
     var spec = emptySpec();
     var searched = false;       // a search is showing: changing townships or drawings on the map runs it again
@@ -4007,7 +4068,7 @@
     '<li><b>Zoning:</b> the district, a button to that district\'s section of the township\'s ordinance, and a chart of every use: permitted by right, by special exception, by conditional use, depending on conditions, or not permitted, with notes on limits. Type in the filter box to find a use quickly. The chart says where it came from and when it was last checked.</li></ul>' +
     '<h3>The Search tab</h3><ul>' +
     '<li>A full page of choices, like Bright MLS. Fill in as much or as little as you like, then press <b>Search</b> to see the results on the Map tab.</li>' +
-    '<li><b>Location:</b> type the county to search all of it, and type townships and boroughs to search only those, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
+    '<li><b>Location:</b> type the county to search all of it, and type townships and boroughs to search only those, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type mailing towns (like Chalfont), ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
     '<li><b>Zoning and uses:</b> type zoning types (<i>Commercial</i>, Enter; press List beside the box to see them all), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
     '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
     '<li><b>Owner:</b> a last name, a full name or a business name, and the assessed building value (a minimum, a maximum or both; select at least one township first). That is the county\'s tax assessment, not market value. Building value searches leave out land owned by homeowners and condominium associations, and township and borough owned land unless Include township owned land is checked.</li>' +
