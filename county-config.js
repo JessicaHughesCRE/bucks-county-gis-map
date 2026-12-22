@@ -144,7 +144,7 @@ window.COUNTY_CONFIG = {
   ownerInfo: [
     ['Owner', 'OWNER1'], ['Second owner', 'OWNER2'], ['In care of', 'CARE_OF'],
     ['Property address', 'ADDRESS'], ['Municipality', 'MUNICIPALI'], ['Parcel number', 'PARCEL_NUM'],
-    ['Deed area', 'DEED_AREA'], ['Land use', 'LAND_USE_C'],
+    ['Deed area (county record)', 'DEED_AREA'], ['Land use', 'LAND_USE_C'],
     ['Assessed land value', 'LAND_VALUE'], ['Assessed building value', 'BUILDING_V'], ['Total assessed value', 'TOTAL_VALU'],
     ['County record updated', 'MODIFY_DAT']
   ],
