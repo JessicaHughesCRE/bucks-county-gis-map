@@ -26,6 +26,11 @@ window.COUNTY_CONFIG = {
   // Parcels come from the county's own copy on ArcGIS Online: updated more often than the copy in mapService, and
   // faster. (The copy in mapService is still used for the parcel lines in printed summaries.) Leave '' to use the
   // parcel layer in mapService instead, and change parcelFields, ownerInfo and the field lists below to its names.
+  // Zoning and school districts also come from the county's own ArcGIS Online copies, so the map works when PASDA's
+  // service (mapService) is down; mapService is then only needed for the extra layers and printed parcel lines.
+  // Leave url '' to use the layers in mapService instead (and set zoningFields.municipality back to 'Municipali').
+  zoningService: { url: 'https://services3.arcgis.com/SP47Tddf7RK32lBU/ArcGIS/rest/services/Bucks_County_Municipal_Zoning/FeatureServer/62', idField: 'OBJECTID_12' },
+  schoolService: { url: 'https://services3.arcgis.com/SP47Tddf7RK32lBU/ArcGIS/rest/services/Bucks_County_School_Districts/FeatureServer/0' },
   // Where "Suggest a lot size correction" on a parcel sends its email (leave '' to pick the address each time).
   correctionsEmail: '',
   parcelService: 'https://services3.arcgis.com/SP47Tddf7RK32lBU/ArcGIS/rest/services/Bucks_County_Parcels/FeatureServer/0',
@@ -41,7 +46,7 @@ window.COUNTY_CONFIG = {
 
   // The field names the county uses in the zoning layer.
   zoningFields: {
-    municipality: 'Municipali',   // township or borough name
+    municipality: 'Municipality', // township or borough name ('Municipali' in PASDA's copy)
     district: 'ZoningAbbr',       // district code, like R-1
     districtName: 'Zoning',       // district name, like Residential
     generalType: 'GenZoning',     // broad type, like Residential or Commercial (leave '' if none)
