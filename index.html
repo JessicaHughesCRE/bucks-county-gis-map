@@ -1320,6 +1320,9 @@
   function moreToCome(response) {
     return !!(response && (response.exceededTransferLimit || (response.properties && response.properties.exceededTransferLimit)));
   }
+  // Where zoning and school districts come from: the county's own copies when set, otherwise the layers in mapService.
+  function zoningUrl() { return CFG.zoningService && CFG.zoningService.url ? CFG.zoningService.url : BASE + '/' + layerIds.zoning; }
+  function schoolUrl() { return CFG.schoolService && CFG.schoolService.url ? CFG.schoolService.url : BASE + '/' + layerIds.school; }
   // Where parcels come from: the county's own copy (parcelService) when set, otherwise the parcel layer in mapService.
   function parcelUrl() { return CFG.parcelService || (BASE + '/' + layerIds.parcel); }
   // The map size of a parcel in square feet or Web Mercator square meters, as acres at that latitude.
@@ -1362,21 +1365,21 @@
     ['parcel', 'zoning'].forEach(function (name) {
       if (layerIds[name] == null) { return; }
       waiting += 1;
-      L.esri.query({ url: name === 'parcel' ? parcelUrl() : BASE + '/' + layerIds[name] })
+      L.esri.query({ url: name === 'parcel' ? parcelUrl() : zoningUrl() })
         .intersects(e.latlng)
         .returnGeometry(name === 'parcel')
         .run(function (error, fc) { parts[name] = error ? null : fc; finish(); });
     });
     // The school district always; the extra layers only when turned on.
     var asks = [];
-    if (layerIds.school != null && CFG.schoolDistrict) { asks.push({ key: '0', id: layerIds.school, info: [['School district', CFG.schoolDistrict.field]] }); }
+    if (layerIds.school != null && CFG.schoolDistrict) { asks.push({ key: '0', id: layerIds.school, url: schoolUrl(), info: [['School district', CFG.schoolDistrict.field]] }); }
     extraLayerList.forEach(function (item, index) {
       if (!map.hasLayer(item.layer) || !item.cfg.info || item.id === layerIds.school) { return; }
       asks.push({ key: String(index + 1).padStart(3, '0'), id: item.id, info: item.cfg.info });
     });
     asks.forEach(function (ask) {
       waiting += 1;
-      L.esri.query({ url: BASE + '/' + ask.id }).intersects(e.latlng)
+      L.esri.query({ url: ask.url || BASE + '/' + ask.id }).intersects(e.latlng)
         .fields(ask.info.map(function (pair) { return pair[1]; })).returnGeometry(false)
         .run(function (error, fc) {
           var rows = [];
@@ -1465,63 +1468,82 @@
   }
 
   // ---------- Find the county layers by name, then draw them ----------
+  // Zoning, parcels and school districts come from the county's own ArcGIS Online copies when they are set in
+  // county-config.js; PASDA's service (mapService) is then only needed for the extra layers and printed parcel lines,
+  // so the map still works when PASDA is down or slow.
+  var ownLayers = !!(CFG.parcelService && CFG.zoningService && CFG.zoningService.url);
+  function setUpLayers(layers, pasdaDown) {
+    function find(test) {
+      for (var i = 0; i < layers.length; i++) { if (test(layers[i].name)) { return layers[i]; } }
+      return null;
+    }
+    function matcher(rule) {
+      var match = new RegExp(rule.match, 'i'), exclude = rule.exclude ? new RegExp(rule.exclude, 'i') : null;
+      return function (n) { return match.test(n) && !(exclude && exclude.test(n)); };
+    }
+    var ownZoning = !!(CFG.zoningService && CFG.zoningService.url);
+    var zoning = ownZoning ? { id: 'county' } : find(matcher(CFG.zoningLayer));
+    var parcels = find(matcher(CFG.parcelLayer));
+
+    var missing = [];
+    if (!zoning) { missing.push('zoning'); }
+    if (!parcels && !CFG.parcelService) { missing.push('parcels'); }
+    if (missing.length) { showStatus('Could not find these county layers: ' + missing.join(', ') + '. Tell your helper what this message says.', true); }
+    else if (pasdaDown) { showStatus('PASDA\'s map service is not answering right now, so the extra layers in the layer list and the parcel lines on printed summaries are missing. Zoning, parcels and search work as usual.', false); }
+    else { hideStatus(); }
+
+    if (CFG.schoolService && CFG.schoolService.url) { layerIds.school = 'county'; }
+    else if (CFG.schoolDistrict && CFG.schoolDistrict.match) {
+      var school = find(matcher(CFG.schoolDistrict));
+      if (school) { layerIds.school = school.id; }
+    }
+    var overlays = {};
+    if (zoning) {
+      layerIds.zoning = zoning.id;
+      var zoningLayer = L.esri.featureLayer({
+        url: zoningUrl(), pane: 'dataPane', style: zoningStyle,
+        minZoom: ZONING_MIN_ZOOM, simplifyFactor: 0.5, precision: 5,
+        fields: ownZoning ? [CFG.zoningService.idField || 'OBJECTID', Z.municipality, Z.district] : slimFields(zoning, [Z.municipality, Z.district])
+      }).addTo(map);
+      watchSlow(zoningLayer);
+      zoningLayerRef = zoningLayer;
+      map.on('zoomend', refreshZoningColors);
+      overlays['Zoning colors'] = zoningLayer;
+      initSearch(zoning.id);
+    }
+    if (parcels) { layerIds.pasdaParcel = parcels.id; }
+    if (parcels || CFG.parcelService) {
+      layerIds.parcel = CFG.parcelService ? 'county' : parcels.id;
+      overlays['Parcels'] = L.esri.featureLayer({
+        url: parcelUrl(), pane: 'dataPane', style: parcelStyle,
+        minZoom: PARCEL_MIN_ZOOM, simplifyFactor: 0.2, precision: 6,
+        fields: CFG.parcelService ? ['OBJECTID'] : slimFields(parcels, [])
+      }).addTo(map);
+      watchSlow(overlays['Parcels']);
+    }
+    Object.keys(overlays).forEach(function (name) { layerControl.addOverlay(overlays[name], name); });
+    addExtraLayers(find, matcher);
+    addFloodLayer();
+    openParcelFromHash();
+  }
   slowStart();
+  var layersStarted = false;
+  function startLayers(layers, pasdaDown) {
+    if (layersStarted) { return; }
+    layersStarted = true;
+    slowEnd();
+    setUpLayers(layers, pasdaDown);
+  }
+  // With the county's own copies, don't wait long for PASDA: start without it after 8 seconds.
+  if (ownLayers) { setTimeout(function () { startLayers([], true); }, 8000); }
   fetch(BASE + '/layers?f=pjson')
     .then(function (response) { return response.json(); })
     .then(function (data) {
-      slowEnd();
-      var layers = data.layers || [];
-      function find(test) {
-        for (var i = 0; i < layers.length; i++) { if (test(layers[i].name)) { return layers[i]; } }
-        return null;
-      }
-      function matcher(rule) {
-        var match = new RegExp(rule.match, 'i'), exclude = rule.exclude ? new RegExp(rule.exclude, 'i') : null;
-        return function (n) { return match.test(n) && !(exclude && exclude.test(n)); };
-      }
-      var zoning = find(matcher(CFG.zoningLayer));
-      var parcels = find(matcher(CFG.parcelLayer));
-
-      var missing = [];
-      if (!zoning) { missing.push('zoning'); }
-      if (!parcels && !CFG.parcelService) { missing.push('parcels'); }
-      if (missing.length) { showStatus('Could not find these county layers: ' + missing.join(', ') + '. Tell your helper what this message says.', true); }
-      else { hideStatus(); }
-
-      if (CFG.schoolDistrict && CFG.schoolDistrict.match) {
-        var school = find(matcher(CFG.schoolDistrict));
-        if (school) { layerIds.school = school.id; }
-      }
-      var overlays = {};
-      if (zoning) {
-        layerIds.zoning = zoning.id;
-        var zoningLayer = L.esri.featureLayer({
-          url: BASE + '/' + zoning.id, pane: 'dataPane', style: zoningStyle,
-          minZoom: ZONING_MIN_ZOOM, simplifyFactor: 0.5, precision: 5,
-          fields: slimFields(zoning, [Z.municipality, Z.district])
-        }).addTo(map);
-        watchSlow(zoningLayer);
-        zoningLayerRef = zoningLayer;
-        map.on('zoomend', refreshZoningColors);
-        overlays['Zoning colors'] = zoningLayer;
-        initSearch(zoning.id);
-      }
-      if (parcels) { layerIds.pasdaParcel = parcels.id; }
-      if (parcels || CFG.parcelService) {
-        layerIds.parcel = CFG.parcelService ? 'county' : parcels.id;
-        overlays['Parcels'] = L.esri.featureLayer({
-          url: parcelUrl(), pane: 'dataPane', style: parcelStyle,
-          minZoom: PARCEL_MIN_ZOOM, simplifyFactor: 0.2, precision: 6,
-          fields: CFG.parcelService ? ['OBJECTID'] : slimFields(parcels, [])
-        }).addTo(map);
-        watchSlow(overlays['Parcels']);
-      }
-      Object.keys(overlays).forEach(function (name) { layerControl.addOverlay(overlays[name], name); });
-      addExtraLayers(find, matcher);
-      addFloodLayer();
-      openParcelFromHash();
+      if (data && data.error) { throw new Error(data.error.message || 'service error'); }
+      startLayers(data.layers || [], false);
     })
     .catch(function () {
+      if (ownLayers) { startLayers([], true); return; }
       slowEnd();
       showStatus('Could not reach the county map service. Check your internet connection, then reload the page.', true);
     });
@@ -1718,7 +1740,7 @@
   function loadDistricts(zoningId, done) {
     var rows = [];
     function page(offset) {
-      var url = BASE + '/' + zoningId + '/query?where=' + encodeURIComponent('1=1') +
+      var url = zoningUrl() + '/query?where=' + encodeURIComponent('1=1') +
         '&outFields=' + encodeURIComponent(fieldList([Z.municipality, Z.district, Z.districtName, Z.generalType, Z.acres]).join(',')) +
         '&returnGeometry=false&resultOffset=' + offset + '&resultRecordCount=1000&f=json';
       fetch(url).then(function (response) { return response.json(); }).then(function (data) {
@@ -2338,7 +2360,7 @@
       searchAgainIfTyped();
     }
     function pickTownAt(latlng) {
-      L.esri.query({ url: BASE + '/' + zoningId }).intersects(latlng).fields([Z.municipality]).returnGeometry(false)
+      L.esri.query({ url: zoningUrl() }).intersects(latlng).fields([Z.municipality]).returnGeometry(false)
         .run(function (error, collection) {
           var feature = collection && collection.features && collection.features[0];
           if (error || !feature || !feature.properties || !feature.properties[Z.municipality]) {
@@ -2375,7 +2397,7 @@
     }
     // Fully zoomed out, a click inside the county selects or unselects the whole county.
     function pickCountyAt(latlng) {
-      L.esri.query({ url: BASE + '/' + zoningId }).intersects(latlng).fields([Z.municipality]).returnGeometry(false)
+      L.esri.query({ url: zoningUrl() }).intersects(latlng).fields([Z.municipality]).returnGeometry(false)
         .run(function (error, collection) {
           var inside = !error && collection && collection.features && collection.features.length > 0;
           if (!inside) { setMessage('Click inside ' + CFG.countyName + ' to select the whole county.'); return; }
@@ -3193,7 +3215,7 @@
       }).catch(function () { then(false); });
     }
     function fetchSchool(name, done) {
-      var q = L.esri.query({ url: BASE + '/' + layerIds.school }).where(CFG.schoolDistrict.field + '=' + sqlText(name)).fields([CFG.schoolDistrict.field]);
+      var q = L.esri.query({ url: schoolUrl() }).where(CFG.schoolDistrict.field + '=' + sqlText(name)).fields([CFG.schoolDistrict.field]);
       q.params.maxAllowableOffset = 0.0002;
       q.run(function (error, fc) {
         if (error || !fc || !fc.features || !fc.features.length) { done('The school district lookup could not finish. Please try again in a moment.'); return; }
@@ -3271,7 +3293,7 @@
     var schoolNames = null;     // the county's school district names, once loaded
     function loadSchoolNames(done) {
       if (schoolNames || layerIds.school == null || !CFG.schoolDistrict) { done(); return; }
-      L.esri.query({ url: BASE + '/' + layerIds.school }).where('1=1').fields([CFG.schoolDistrict.field]).returnGeometry(false)
+      L.esri.query({ url: schoolUrl() }).where('1=1').fields([CFG.schoolDistrict.field]).returnGeometry(false)
         .run(function (error, fc) {
           schoolNames = [];
           ((!error && fc && fc.features) || []).forEach(function (f) {
@@ -3685,7 +3707,7 @@
       if (!missing.length || zoningBusy || zoningId == null) { return; }
       zoningBusy = true;
       var points = missing.map(function (row) { var pt = pointIn(row.feature); row.point = pt; return [pt.lng, pt.lat]; });
-      var query = L.esri.query({ url: BASE + '/' + zoningId }).fields(fieldList([Z.municipality, Z.district, Z.districtName]));
+      var query = L.esri.query({ url: zoningUrl() }).fields(fieldList([Z.municipality, Z.district, Z.districtName]));
       // The districts under these points, in one request (set by hand: the query helper takes no multipoints).
       query.params.geometry = { points: points, spatialReference: { wkid: 4326 } };
       query.params.geometryType = 'esriGeometryMultipoint';
@@ -3940,7 +3962,7 @@
       }).join(' OR ');
 
       setMessage('Searching...');
-      var query = L.esri.query({ url: BASE + '/' + zoningId }).where(where).fields(fieldList([Z.municipality, Z.district, Z.districtName, Z.generalType, Z.acres]));
+      var query = L.esri.query({ url: zoningUrl() }).where(where).fields(fieldList([Z.municipality, Z.district, Z.districtName, Z.generalType, Z.acres]));
       // About 2 meters, whatever the zoom, so districts keep their shape when you zoom in on the results.
       query.params.maxAllowableOffset = 0.00002;
       if (area) { query = query.intersects(area); }
@@ -4027,7 +4049,7 @@
         } else if (useWords.length) {
           note += ' These are districts of the kind that usually allow ' + useWords.join(', ') + '. Each township\'s zoning ordinance decides exactly which uses each district allows, so click a district on the map and open its permitted uses to check.';
         }
-        if (response && response.exceededTransferLimit) { note += ' The county limits how many shapes load at once, so select fewer townships or draw a smaller area to see everything.'; }
+        if (moreToCome(response)) { note += ' The county limits how many shapes load at once, so select fewer townships or draw a smaller area to see everything.'; }
         setMessage(note);
 
         entries.slice(0, 200).forEach(function (entry) {
