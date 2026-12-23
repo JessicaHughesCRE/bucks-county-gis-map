@@ -41,6 +41,8 @@
   .rtable tbody tr:nth-child(even) { background: #f7f9fb; }
   .rtable tbody tr:hover { background: #fff4e6; }
   .rtable td.numcol { text-align: right; white-space: nowrap; }
+  .info tr.corrected th, .info tr.corrected td { background: #ecfdf3; }
+  .info a.correctlink { display: block; margin-top: 6px; }
   .rtable .open { font: inherit; font-weight: 600; color: #1d5fa8; text-decoration: underline; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
   .rtable .pending { color: #8a96a3; font-style: italic; }
   .sploading { padding: 24px; color: #44525f; }
@@ -247,7 +249,7 @@
   <div id="resultspage" role="tabpanel" hidden><p class="sploading">No search yet.</p></div>
 </main>
 <footer>
-  Parcel and zoning data: Bucks County Planning Commission (via PASDA). Township and county outlines: U.S. Census Bureau. Verify zoning with the township before relying on it.
+  Parcel data: Bucks County (its own ArcGIS Online copy), with lot size corrections from your office where noted. Zoning data: Bucks County Planning Commission (via PASDA). Township and county outlines: U.S. Census Bureau. Verify zoning with the township before relying on it.
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1132,11 +1134,11 @@
     streetsImg.alt = 'Map of the parcel';
     streetsImg.src = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer' + exportArgs + '&format=jpg';
     box.appendChild(streetsImg);
-    if (layerIds.parcel != null) {
+    if (layerIds.parcel != null && (layerIds.pasdaParcel != null || !CFG.parcelService)) {
       var parcelsImg = doc.createElement('img');
       parcelsImg.alt = '';
       parcelsImg.className = 'over';
-      parcelsImg.src = BASE + exportArgs + '&format=png32&transparent=true&layers=show:' + layerIds.parcel;
+      parcelsImg.src = BASE + exportArgs + '&format=png32&transparent=true&layers=show:' + (layerIds.pasdaParcel != null ? layerIds.pasdaParcel : layerIds.parcel);
       parcelsImg.onerror = function () { parcelsImg.remove(); };
       box.appendChild(parcelsImg);
     }
@@ -1177,6 +1179,18 @@
 
   // Under the deed area: the size measured from the parcel's outline, since the county's deed figure is often old.
   function addMeasuredSize(pane, parcel) {
+    var fix = correctionFor(parcel.properties);
+    var deedLabelFirst = (OWNER_FIELDS.filter(function (pair) { return pair[1] === P.lotSize; })[0] || [])[0];
+    if (fix) {
+      // The office's figure goes first, above the county's.
+      var fixRow = '<tr class="corrected"><th>Lot size (office correction)</th><td>' + esc(Number(fix.acres).toLocaleString('en-US', { maximumFractionDigits: 4 }) +
+        ' acres, from ' + (fix.source || 'office records') + (fix.added ? ', added ' + fix.added : '')) + '</td></tr>';
+      var heads = pane.querySelectorAll('table th');
+      for (var h = 0; h < heads.length; h += 1) {
+        if (deedLabelFirst && heads[h].textContent === deedLabelFirst) { heads[h].parentNode.insertAdjacentHTML('beforebegin', fixRow); break; }
+      }
+    }
+    addCorrectionLink(pane, parcel, fix);
     var acres = measuredAcres(parcel.geometry);
     if (!(acres > 0)) { return; }
     var text = 'About ' + acres.toLocaleString('en-US', { maximumFractionDigits: 2 }) + (acres < 1 ? ' acres (' + Math.round(acres * 43560).toLocaleString('en-US') + ' sq ft)' : ' acres');
@@ -1188,6 +1202,20 @@
     }
     var table = pane.querySelector('table');
     if (table) { table.insertAdjacentHTML('beforeend', row); }
+  }
+  // "Suggest a correction": an email to the office with the parcel's details filled in.
+  function addCorrectionLink(pane, parcel, fix) {
+    var p = parcel.properties || {};
+    var number = String(p[P.parcelNumber] || '').trim();
+    if (!number) { return; }
+    var body = 'Parcel number: ' + number + '\nAddress: ' + String(p[P.address] || '').trim() + '\nMunicipality: ' + String(p[P.municipality] || '').trim() +
+      '\nCounty deed area: ' + (P.lotSize && p[P.lotSize] ? deedAreaText(p[P.lotSize]) : '(none)') +
+      (fix ? '\nCurrent office correction: ' + fix.acres + ' acres (' + (fix.source || '') + ')' : '') +
+      '\n\nCorrect lot size (acres): \nWhere it comes from (survey, recorded deed...): \nNotes: \n';
+    var link = L.DomUtil.create('a', 'linknote correctlink', pane);
+    link.href = 'mailto:' + encodeURIComponent(CFG.correctionsEmail || '') + '?subject=' + encodeURIComponent('Lot size correction for parcel ' + number) +
+      '&body=' + encodeURIComponent(body);
+    link.textContent = 'Suggest a lot size correction';
   }
   function buildPopup(parcelFc, zoningFc, extras) {
     var parcel = parcelFc && parcelFc.features && parcelFc.features[0];
@@ -1279,6 +1307,29 @@
   }
 
   var layerIds = {};
+  // Lot sizes the office knows better than the county (corrections.json, by parcel number).
+  var corrections = {};
+  fetch('corrections.json?v=' + Date.now()).then(function (response) { return response.ok ? response.json() : {}; })
+    .then(function (data) { corrections = data || {}; }).catch(function () {});
+  function correctionFor(props) {
+    var number = String((props || {})[P.parcelNumber] || '').trim();
+    var fix = number && corrections[number];
+    return fix && Number(fix.acres) > 0 ? fix : null;
+  }
+  // Whether the county held back more results than it sent (GeoJSON answers say so under properties).
+  function moreToCome(response) {
+    return !!(response && (response.exceededTransferLimit || (response.properties && response.properties.exceededTransferLimit)));
+  }
+  // Where parcels come from: the county's own copy (parcelService) when set, otherwise the parcel layer in mapService.
+  function parcelUrl() { return CFG.parcelService || (BASE + '/' + layerIds.parcel); }
+  // The map size of a parcel in square feet or Web Mercator square meters, as acres at that latitude.
+  function mappedToAcres(value, lat) {
+    if ((P.mappedAreaUnit || '') === 'sqft') { return value / 43560; }
+    var c = Math.cos(lat * Math.PI / 180);
+    return value * c * c / 4046.8564;
+  }
+  // One acre in mappedArea's units, loosely (for asking the county; the exact size is worked out here).
+  function mappedPerAcre(high) { return (P.mappedAreaUnit || '') === 'sqft' ? 43560 : (high ? 7100 : 6900); }
   var parcelHighlight = null;
   function clearParcelHighlight() {
     if (parcelHighlight) { map.removeLayer(parcelHighlight); parcelHighlight = null; }
@@ -1311,7 +1362,7 @@
     ['parcel', 'zoning'].forEach(function (name) {
       if (layerIds[name] == null) { return; }
       waiting += 1;
-      L.esri.query({ url: BASE + '/' + layerIds[name] })
+      L.esri.query({ url: name === 'parcel' ? parcelUrl() : BASE + '/' + layerIds[name] })
         .intersects(e.latlng)
         .returnGeometry(name === 'parcel')
         .run(function (error, fc) { parts[name] = error ? null : fc; finish(); });
@@ -1353,7 +1404,7 @@
     var match = window.location.hash.match(/^#parcel=(.+)$/);
     if (!match || layerIds.parcel == null) { return; }
     var number = decodeURIComponent(match[1]);
-    L.esri.query({ url: BASE + '/' + layerIds.parcel }).where(P.parcelNumber + '=' + sqlText(number)).limit(1)
+    L.esri.query({ url: parcelUrl() }).where(P.parcelNumber + '=' + sqlText(number)).limit(1)
       .run(function (error, fc) {
         var feature = !error && fc && fc.features && fc.features[0];
         if (!feature) { showStatus('Parcel ' + number + ' from the link was not found.', true); return; }
@@ -1433,7 +1484,7 @@
 
       var missing = [];
       if (!zoning) { missing.push('zoning'); }
-      if (!parcels) { missing.push('parcels'); }
+      if (!parcels && !CFG.parcelService) { missing.push('parcels'); }
       if (missing.length) { showStatus('Could not find these county layers: ' + missing.join(', ') + '. Tell your helper what this message says.', true); }
       else { hideStatus(); }
 
@@ -1455,12 +1506,13 @@
         overlays['Zoning colors'] = zoningLayer;
         initSearch(zoning.id);
       }
-      if (parcels) {
-        layerIds.parcel = parcels.id;
+      if (parcels) { layerIds.pasdaParcel = parcels.id; }
+      if (parcels || CFG.parcelService) {
+        layerIds.parcel = CFG.parcelService ? 'county' : parcels.id;
         overlays['Parcels'] = L.esri.featureLayer({
-          url: BASE + '/' + parcels.id, pane: 'dataPane', style: parcelStyle,
+          url: parcelUrl(), pane: 'dataPane', style: parcelStyle,
           minZoom: PARCEL_MIN_ZOOM, simplifyFactor: 0.2, precision: 6,
-          fields: slimFields(parcels, [])
+          fields: CFG.parcelService ? ['OBJECTID'] : slimFields(parcels, [])
         }).addTo(map);
         watchSlow(overlays['Parcels']);
       }
@@ -2766,18 +2818,18 @@
     }
     function parcelAcres(feature) {
       var p = feature.properties || {};
+      var fix = correctionFor(p);
+      if (fix) { return { acres: Number(fix.acres), corrected: true, source: fix.source || 'office correction' }; }
       var deed = P.lotSize ? deedAcres(p[P.lotSize]) : null;
       if (deed) { return { acres: deed, deed: true }; }
       var mapped = Number(p[P.mappedArea]);
       var center = featureCenter(feature);
       if (!(mapped > 0) || !center) { return null; }
-      // Web Mercator stretches areas by 1 / cos(latitude) squared.
-      var c = Math.cos(center.lat * Math.PI / 180);
-      return { acres: mapped * c * c / 4046.8564, deed: false };
+      return { acres: mappedToAcres(mapped, center.lat), deed: false };
     }
     // The county's search for lots of that size. The deed area is text, so its number is read with CAST (every value
     // has 8 decimals, so the first 9 characters are always a number). Blank deed areas fall back to the map size,
-    // loosely here (Web Mercator square meters per acre at this latitude), and exactly once the lots arrive.
+    // loosely here (by the map size's units), and exactly once the lots arrive.
     function lotWhere(lot) {
       var D = P.lotSize, A = P.mappedArea;
       function within(expr, scale, slackLow, slackHigh) {
@@ -2786,7 +2838,7 @@
         if (lot.max != null) { parts.push(expr + ' <= ' + (lot.max * scale * slackHigh).toFixed(4)); }
         return parts.length ? parts.join(' AND ') : '1=1';
       }
-      if (!D) { return within(A, 6900, 0.95, 1.05 * 7100 / 6900); }
+      if (!D) { return within(A, mappedPerAcre(false), 0.95, 1.05 * mappedPerAcre(true) / mappedPerAcre(false)); }
       var number = 'CAST(SUBSTRING(' + D + ' FROM 1 FOR 9) AS FLOAT)';
       var clauses = [
         "((" + D + " LIKE '% AC' OR " + D + " LIKE '% 1') AND " + within(number, 1, 0.999, 1.001) + ')',
@@ -2794,15 +2846,15 @@
       ];
       if (A) {
         clauses.push('((' + D + ' IS NULL OR (' + D + " NOT LIKE '% AC' AND " + D + " NOT LIKE '% 1' AND " + D + " NOT LIKE '% SQFT')) AND " +
-          within(A, 6900, 0.95, 1.05 * 7100 / 6900) + ')');
+          within(A, mappedPerAcre(false), 0.95, 1.05 * mappedPerAcre(true) / mappedPerAcre(false)) + ')');
       }
       return '(' + clauses.join(' OR ') + ')';
     }
     // In case the county's service ever refuses CAST: ask by map size only, generously, and sort it out here.
     function lotWherePlain(lot) {
       var parts = [];
-      if (lot.min != null) { parts.push(P.mappedArea + ' >= ' + (lot.min * 6900 * 0.4).toFixed(4)); }
-      if (lot.max != null) { parts.push(P.mappedArea + ' <= ' + (lot.max * 7100 * 2.5).toFixed(4)); }
+      if (lot.min != null) { parts.push(P.mappedArea + ' >= ' + (lot.min * mappedPerAcre(false) * 0.4).toFixed(4)); }
+      if (lot.max != null) { parts.push(P.mappedArea + ' <= ' + (lot.max * mappedPerAcre(true) * 2.5).toFixed(4)); }
       return parts.length ? '(' + parts.join(' AND ') + ')' : '1=1';
     }
     // The zoning district a lot is in (by its middle), among the districts a zoning search found.
@@ -2853,7 +2905,15 @@
       }
       function whereFor(plainLot) {
         var parts = clauses.slice();
-        if (lot) { parts.push(plainLot ? lotWherePlain(lot) : lotWhere(lot)); }
+        if (lot) {
+          // Parcels with an office correction are judged by it: those that fit are asked for by number too.
+          var fits = Object.keys(corrections).filter(function (number) {
+            var acres = Number((corrections[number] || {}).acres);
+            return acres > 0 && (lot.min == null || acres >= lot.min) && (lot.max == null || acres <= lot.max);
+          });
+          var lotSql = plainLot ? lotWherePlain(lot) : lotWhere(lot);
+          parts.push(fits.length ? '(' + lotSql + ' OR ' + P.parcelNumber + ' IN (' + fits.map(sqlText).join(',') + '))' : lotSql);
+        }
         if (spec.building && P.buildingValue) {
           if (spec.building.min != null) { parts.push(P.buildingValue + ' >= ' + spec.building.min); }
           if (spec.building.max != null) { parts.push(P.buildingValue + ' <= ' + spec.building.max); }
@@ -2889,7 +2949,7 @@
       var listToken = startList('Looking up parcels...');
       var parcelFields = fieldList([P.address, P.municipality, P.parcelNumber, P.owner, P.owner2, P.lotSize, P.mappedArea, P.buildingValue, spec.building ? P.landUse : '']);
       function page(index) {
-        var query = L.esri.query({ url: BASE + '/' + parcelId }).where(whereFor(plain))
+        var query = L.esri.query({ url: parcelUrl() }).where(whereFor(plain))
           .fields(parcelFields)
           .limit(PAGE);
         // Simplify only by about a foot: simplifying for the current zoom (the search often runs zoomed out) turned
@@ -2910,7 +2970,7 @@
           }
           var got = collection.features || [];
           features = features.concat(got);
-          var full = got.length >= PAGE || !!(response && response.exceededTransferLimit);
+          var full = got.length >= PAGE || moreToCome(response);
           if (full && index + 1 < MAX_PAGES) { page(index + 1); return; }
           pagesFull = full;
           maybeFinish();
@@ -2953,7 +3013,7 @@
             });
           }
           var extra = [];
-          if (size) { extra.push(lotFormat(size.acres) + (size.deed ? ' (deed)' : ' (size on the map; no deed area on record)')); }
+          if (size) { extra.push(lotFormat(size.acres) + (size.corrected ? ' (' + size.source + ', office correction)' : size.deed ? ' (deed)' : ' (size on the map; no deed area on record)')); }
           if (spec.building && P.buildingValue) {
             var municipal = isMunicipalOwner(p[P.owner]);
             if (isAssociationOwner(p[P.owner])) { return; }
@@ -3009,7 +3069,7 @@
       var countDone = !!districtEntries, pagesFull = null;
       function maybeFinish() { if (countDone && pagesFull !== null) { finish(pagesFull); } }
       if (!countDone) {
-        var counter = L.esri.query({ url: BASE + '/' + parcelId }).where(whereFor(false));
+        var counter = L.esri.query({ url: parcelUrl() }).where(whereFor(false));
         if (area) { counter = counter.intersects(area); }
         counter.count(function (error, count) {
           if (!error && count > 0) { total = count; }
@@ -3444,7 +3504,7 @@
         feature: feature, layer: layer || null, key: key,
         address: String(p[P.address] || '').trim(), muni: titleCase(String(p[P.municipality] || '').trim()),
         county: String(CFG.countyName || ''), owner: owner.trim(), parcel: String(p[P.parcelNumber] || ''),
-        acres: size ? size.acres : null, building: P.buildingValue && p[P.buildingValue] != null && p[P.buildingValue] !== '' ? Number(p[P.buildingValue]) : null
+        acres: size ? size.acres : null, corrected: !!(size && size.corrected), building: P.buildingValue && p[P.buildingValue] != null && p[P.buildingValue] !== '' ? Number(p[P.buildingValue]) : null
       };
     }
     function zipText(row) { return zipCache[row.key]; }
@@ -3534,7 +3594,8 @@
           '<td>' + esc(row.muni) + '</td><td>' + esc(row.county) + '</td>' +
           '<td class="zoning">' + (zoning == null ? '<span class="pending">Looking up...</span>' : esc(zoning)) + '</td>' +
           '<td>' + esc(row.owner) + '</td>' +
-          '<td class="numcol">' + (row.acres == null ? '' : esc(lotFormat(row.acres))) + '</td>' +
+          '<td class="numcol"' + (row.corrected ? ' title="Office correction (' + esc(correctionFor(row.feature.properties).source || '') + '); the county\'s record differs"' : '') + '>' +
+          (row.acres == null ? '' : esc(lotFormat(row.acres)) + (row.corrected ? ' *' : '')) + '</td>' +
           (showBuilding ? '<td class="numcol">' + (row.building == null || isNaN(row.building) ? '' : esc(dollars(row.building))) + '</td>' : '') +
           '<td>' + esc(row.parcel) + '</td></tr>';
       }).join('');
@@ -3686,7 +3747,7 @@
           geometry = { type: 'MultiPolygon', coordinates: polys };
         }
         (function page(index) {
-          var query = L.esri.query({ url: BASE + '/' + layerIds.parcel })
+          var query = L.esri.query({ url: parcelUrl() })
             .where('(' + where + ') AND ' + P.municipality + ' = ' + sqlText(munis[i]))
             .fields(options.fields).limit(PAGE);
           query.params.maxAllowableOffset = 0.000003;
@@ -3697,7 +3758,7 @@
             if (error || !fc) { done(error || 'failed'); return; }
             var got = fc.features || [];
             got.forEach(function (feature) { if (!options.keep || options.keep(feature, muniEntries)) { features.push(feature); } });
-            var full = got.length >= PAGE || !!(response && response.exceededTransferLimit);
+            var full = got.length >= PAGE || moreToCome(response);
             if (options.progress) { options.progress(features.length); }
             if (full && features.length < options.cap && index + 1 < options.maxPages) { page(index + 1); return; }
             if (full) { more = true; }
@@ -4114,7 +4175,7 @@
     '<li>A full page of choices, like Bright MLS. Fill in as much or as little as you like, then press <b>Search</b> to see the results on the Map tab.</li>' +
     '<li><b>Location:</b> type the county to search all of it, and type townships and boroughs to search only those, pressing Enter after each (press List next to the box to pick from the list instead; none also searches the whole county), type mailing towns (like Chalfont), ZIP codes or school districts (press Enter after each), or type an address (<i>55 E Court St</i>, or just <i>Court St</i>).</li>' +
     '<li><b>Zoning and uses:</b> type zoning types (<i>Commercial</i>, Enter; press List beside the box to see them all), type district codes (<i>R-1</i>, Enter, <i>C-2</i>, Enter), or type uses (<i>restaurant</i>, Enter, <i>daycare</i>, Enter). A use finds every district whose chart allows it, and says how.</li>' +
-    '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are the deed area from county records, or the size on the map when a parcel has none.</li>' +
+    '<li><b>Lot size:</b> a minimum, a maximum or both, in acres or square feet. Largest lots are listed first. Sizes are your office\'s correction when there is one (marked * in the Results list), otherwise the deed area from county records, or the size on the map when a parcel has none.</li>' +
     '<li><b>Owner:</b> a last name, a full name or a business name, and the assessed building value (a minimum, a maximum or both; select at least one township first). That is the county\'s tax assessment, not market value. Building value searches leave out land owned by homeowners and condominium associations, and township and borough owned land unless Include township owned land is checked.</li>' +
     '<li>In the ZIP code, school district, district code and use boxes, type one entry and press Enter, then type the next; click a tag&#39;s &times; to remove it. Results can match any entry in a box. Between boxes, results must match every box you filled in. Zoning choices with a lot size, address or owner find the parcels inside those districts (for example, lots of 10 acres or more in Commercial districts).</li>' +
     '<li><b>Clear</b> empties every choice. <b>Map without searching</b> goes to the map without changing anything.</li></ul>' +

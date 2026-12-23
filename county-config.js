@@ -23,6 +23,12 @@ window.COUNTY_CONFIG = {
   // How to recognize the two layers by name in that service (a layer whose name matches 'match' and not 'exclude').
   zoningLayer: { match: 'Municipal Zoning' },
   parcelLayer: { match: 'Parcels', exclude: 'Owned|Preserved' },
+  // Parcels come from the county's own copy on ArcGIS Online: updated more often than the copy in mapService, and
+  // faster. (The copy in mapService is still used for the parcel lines in printed summaries.) Leave '' to use the
+  // parcel layer in mapService instead, and change parcelFields, ownerInfo and the field lists below to its names.
+  // Where "Suggest a lot size correction" on a parcel sends its email (leave '' to pick the address each time).
+  correctionsEmail: '',
+  parcelService: 'https://services3.arcgis.com/SP47Tddf7RK32lBU/ArcGIS/rest/services/Bucks_County_Parcels/FeatureServer/0',
 
   // A sharper aerial photo offered in the layer list (leave out for none): the Delaware Valley Regional Planning
   // Commission's spring 2025 photos, 1 foot per pixel, served by PASDA. layers: which of the service's layers to draw.
@@ -45,17 +51,18 @@ window.COUNTY_CONFIG = {
   // The field names the county uses in the parcel layer.
   parcelFields: {
     address: 'ADDRESS',
-    municipality: 'MUNICIPALI',
+    municipality: 'MUNICIPALITY',
     parcelNumber: 'PARCEL_NUM',
     owner: 'OWNER1',              // searched by "owner Smith" in the search box
     owner2: 'OWNER2',             // a second owner name, also searched (leave '' if none)
     // Lot size, searched by "10 acres", "5-10 acres" or "under 2 acres". The county writes the deed area as text,
     // like "22.98000000 AC" or "14956.00000000 SQFT" (a few say "2.14000000 1", also acres); many parcels leave it
-    // blank, and those use their size on the map (Shape_Area, in Web Mercator square meters). Leave '' if none.
+    // blank, and those use their size on the map (Shape__Area). Leave '' if none.
     lotSize: 'DEED_AREA',
-    mappedArea: 'Shape_Area',
-    buildingValue: 'BUILDING_V',  // assessed building value, searched on the search page (leave '' if none)
-    landUse: 'LAND_USE_C'         // land use code, used to leave common ground out of building value searches
+    mappedArea: 'Shape__Area',
+    mappedAreaUnit: 'sqft',       // Shape__Area's unit: 'sqft' (the county's own copy) or 'webmercator' (PASDA's copy)
+    buildingValue: 'BUILDING_VALUE',  // assessed building value, searched on the search page (leave '' if none)
+    landUse: 'LAND_USE_CODE'      // land use code, used to leave common ground out of building value searches
   },
   // The town each ZIP code's mail goes to (the USPS city name), shown in the Results list's Town column. Parcels have no
   // town in the county's data, so the page finds each parcel's ZIP code from the Census ZIP code areas and looks it up
@@ -143,15 +150,15 @@ window.COUNTY_CONFIG = {
   // What the Owner info tab shows: [label, field name], in order. Empty values are skipped.
   ownerInfo: [
     ['Owner', 'OWNER1'], ['Second owner', 'OWNER2'], ['In care of', 'CARE_OF'],
-    ['Property address', 'ADDRESS'], ['Municipality', 'MUNICIPALI'], ['Parcel number', 'PARCEL_NUM'],
-    ['Deed area (county record)', 'DEED_AREA'], ['Land use', 'LAND_USE_C'],
-    ['Assessed land value', 'LAND_VALUE'], ['Assessed building value', 'BUILDING_V'], ['Total assessed value', 'TOTAL_VALU'],
-    ['County record updated', 'MODIFY_DAT']
+    ['Property address', 'ADDRESS'], ['Municipality', 'MUNICIPALITY'], ['Parcel number', 'PARCEL_NUM'],
+    ['Deed area (county record)', 'DEED_AREA'], ['Land use', 'LAND_USE_CODE'],
+    ['Assessed land value', 'LAND_VALUE'], ['Assessed building value', 'BUILDING_VALUE'], ['Total assessed value', 'TOTAL_VALUE'],
+    ['County record updated', 'MODIFY_DATE']
   ],
   // A line shown under the owner details (leave '' for none).
   ownerInfoNote: 'Assessed values are the county\'s values for figuring property taxes, based on 1972 prices. They are not market value.',
-  moneyFields: ['LAND_VALUE', 'BUILDING_V', 'TOTAL_VALU'],  // shown as dollars
-  dateFields: ['MODIFY_DAT'],                                // shown as dates
+  moneyFields: ['LAND_VALUE', 'BUILDING_VALUE', 'TOTAL_VALUE'],  // shown as dollars
+  dateFields: ['MODIFY_DATE'],                                     // shown as dates
 
   // Land use in plain words. The parcel layer has only a number code (like 1001).
   // 'codes' gives the meaning of single codes; it wins over 'groups'.
@@ -161,7 +168,7 @@ window.COUNTY_CONFIG = {
   // group whose parcels were too mixed to name, show only the number. If you get the county assessment office's
   // own list, put its meanings in 'codes' and set 'note' to ''.
   landUse: {
-    field: 'LAND_USE_C',
+    field: 'LAND_USE_CODE',
     codes: {
       '4204': 'Apartment complex', '4205': 'Apartment complex',
       '4259': 'Gas station',

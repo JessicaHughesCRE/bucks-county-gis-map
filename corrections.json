@@ -1,0 +1,4 @@
+{
+  "_about": "Lot sizes your office knows better than the county's records, by parcel number. The map shows these first (with the county's figures under them) and uses them in lot size searches. acres: the correct size. source: where it comes from (Survey, Recorded deed...). added: when it was added.",
+  "01-023-173": { "acres": 1.2104, "source": "Survey", "added": "2026-12-23" }
+}
